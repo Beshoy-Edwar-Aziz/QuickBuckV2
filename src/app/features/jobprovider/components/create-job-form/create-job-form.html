@@ -1,0 +1,44 @@
+
+@if(isEdit() && jobId()){
+  <div class="bg-black/50 h-dvh w-full fixed top-0 left-0" (click)="confirmCloseForm()">
+  <form (click)="$event.stopPropagation()" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-3/4 w-3/4 bg-white  text-gray-500   md:p-6 p-4 text-left text-sm rounded-lg shadow-lg" [formGroup]="createJobForm" (ngSubmit)="confirmEditJobPost(jobId())">
+      <h2 class="text-2xl font-semibold mb-6 text-center text-gray-800">Edit Job Form</h2>
+      <label for="title">Title</label>
+      <input formControlName="title" id="title" class="mb-2 w-full border mt-1 border-gray-500/30 outline-none rounded p-2" type="text" placeholder="Enter your job title.." required>
+      <label for="desc" >Description</label>
+      <textarea formControlName="description" id="desc" class="w-full border h-1/2  resize-none border-gray-500/30 outline-none rounded p-2" placeholder="Your Description..." required></textarea>
+      <label for="requiredSkills">Required Skills</label>
+      <div formArrayName="requiredSkills" class="flex gap-3 flex-wrap">
+      @for(skill of skillsArray.controls;track $index){
+     <div class="flex gap-3">
+      <input [formControlName]="$index" id="requiredSkills" class="mb-2 border mt-1 border-gray-500/30 outline-none rounded p-2" type="text" placeholder="Required Skills e.g. GraphQL or NodeJS etc.">
+      <button (click)="removeSkill($index)" type="button" class="my-3 bg-indigo-500 active:scale-95 transition p-2 rounded text-white">Remove</button>
+    </div>
+    }
+    </div>
+      <button (click)="addSkill()" type="button" class=" my-3 bg-indigo-500 active:scale-95 transition p-2 rounded text-white">Add Skill</button>
+      <button [disabled]="createJobForm.invalid" [class.bg-gray-200]="createJobForm.invalid" [class.bg-indigo-500]="!createJobForm.invalid" type="submit" class="w-full my-3  active:scale-95 transition py-2.5 rounded text-white">Edit Job</button>
+  </form>
+</div>
+}@else {
+<div class="bg-black/50 h-dvh w-full fixed top-0 left-0" (click)="confirmCloseForm()">
+  <form (click)="$event.stopPropagation()" class="fixed top-1/2  left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-3/4 w-3/4 bg-white  text-gray-500   md:p-6 p-4 text-left text-sm rounded-lg shadow-lg" [formGroup]="createJobForm" (ngSubmit)="confirmCreateJobPost()">
+      <h2 class="text-2xl font-semibold mb-6 text-center text-gray-800">Create Job Form</h2>
+      <label for="title">Title*</label>
+      <input formControlName="title" id="title" class="mb-2 w-full border mt-1 border-gray-500/30 outline-none rounded p-2" type="text" placeholder="Enter your job title.." required>
+      <label for="desc" >Description*</label>
+      <textarea formControlName="description" id="desc" class="w-full border h-1/2  resize-none border-gray-500/30 outline-none rounded p-2" placeholder="Your Description..." required></textarea>
+      <label for="requiredSkills">Required Skills</label>
+      <div formArrayName="requiredSkills" class="flex gap-3 flex-wrap">
+      @for(skill of skillsArray.controls;track $index){
+     <div class="flex gap-3">
+      <input [formControlName]="$index" class="mb-2 border mt-1 border-gray-500/30 outline-none rounded p-2" type="text" placeholder="Required Skills e.g. GraphQL or NodeJS etc.">
+      <button (click)="removeSkill($index)" type="button" class="my-3 bg-indigo-500 active:scale-95 transition p-2 rounded text-white">Remove</button>
+    </div>
+    }
+    </div>
+      <button (click)="addSkill()" type="button" class=" my-3 bg-indigo-500 active:scale-95 transition p-2 rounded text-white">Add Skill</button>
+      <button [disabled]="createJobForm.invalid" [class.bg-gray-200]="createJobForm.invalid" [class.bg-indigo-500]="!createJobForm.invalid" type="submit" class="w-full my-3  active:scale-95 transition py-2.5 rounded text-white">Create Job</button>
+  </form>
+</div>
+}

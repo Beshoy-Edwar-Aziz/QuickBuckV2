@@ -1,0 +1,175 @@
+<main class="mt-30 p-10">
+  <h1 class="text-[#0DA89A] text-4xl mb-4 text-center font-bold">Choose Your Role:</h1>
+  <div class="flex justify-center gap-5">
+    <button
+      type="button"
+      (click)="role.set('jobseeker')"
+      aria-pressed="true"
+      [class]="{
+        'bg-[#0DA89A]/5': role() === 'jobseeker',
+        'border-[#0DA89A]': role() === 'jobseeker',
+      }"
+      [class]="{ 'bg-white': role() !== 'jobseeker', 'border-slate-200': role() !== 'jobseeker' }"
+
+      class="group relative flex hover:border-[#0DA89A]/50 hover:shadow-md flex-col justify-between rounded-2xl border-2 p-6 text-left shadow-md shadow-[#0DA89A]/10 transition focus:outline-none focus:ring-4 focus:ring-[#0DA89A]/20"
+    >
+      <div>
+        <div class="flex items-start justify-between">
+          <div
+            [class.bg-[#0DA89A]]="role() === 'jobseeker'"
+            [class.bg-slate-100]="role() !== 'jobseeker'"
+            [class.text-white]="role() === 'jobseeker'"
+            [class.text-slate-700]="role() !== 'jobseeker'"
+            [class]="{'group-hover:':role()!=='jobseeker'?'bg-[#0DA89A]/10 group-hover:text-[#0B8E82]':''}"
+            class="flex h-12 w-12 items-center justify-center rounded-xl  shadow-sm"
+          >
+            <svg
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              />
+            </svg>
+          </div>
+
+          @if (role() !== 'jobseeker') {
+            <span
+              class="h-6 w-6 rounded-full border-2 border-slate-300 transition group-hover:border-[#0DA89A]"
+            ></span>
+          } @else {
+            <span
+              class="flex h-6 w-6 items-center justify-center rounded-full bg-[#0DA89A] text-white"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                <path
+                  fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </span>
+          }
+        </div>
+
+        <h3 class="mt-5 text-xl font-bold text-slate-900">I'm a Job Seeker</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+          Discover relevant roles, showcase your skills, and connect directly with employers.
+        </p>
+      </div>
+
+      <ul
+        class="mt-6 space-y-2.5 border-t border-[#0DA89A]/15 pt-4 text-xs font-medium text-slate-700"
+      >
+        <li class="flex items-center gap-2">
+          <span class="font-bold text-[#0DA89A]">✓</span> Build a verified profile & upload your CV
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="font-bold text-[#0DA89A]">✓</span> Apply to jobs & chat with hiring managers
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="font-bold text-[#0DA89A]">✓</span> Review and accept structured job offers
+        </li>
+      </ul>
+    </button>
+    <button
+      type="button"
+      (click)="role.set('jobprovider')"
+      aria-pressed="false"
+      [class]="{
+        'bg-[#0DA89A]/5': role() === 'jobprovider',
+        'border-[#0DA89A]': role() === 'jobprovider',
+      }"
+      [class]="{
+        'bg-white': role() !== 'jobprovider',
+        'border-slate-200': role() !== 'jobprovider',
+      }"
+      class="group relative flex flex-col justify-between rounded-2xl border-2 p-6 text-left shadow-sm transition hover:border-[#0DA89A]/50 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[#0DA89A]/20"
+    >
+      <div>
+        <div class="flex items-start justify-between">
+          <!-- Icon Badge -->
+          <div
+            [class.bg-[#0DA89A]]="role() === 'jobprovider'"
+            [class.bg-slate-100]="role() !== 'jobprovider'"
+             [class.text-white]="role() === 'jobprovider'"
+            [class.text-slate-700]="role() !== 'jobprovider'"
+            [class]="{'group-hover:':role()!=='jobprovider'?'bg-[#0DA89A]/10 group-hover:text-[#0B8E82]':''}"
+            class="flex h-12 w-12 items-center justify-center rounded-xl text-slate-700 transition "
+          >
+            <svg
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+
+          <!-- Unselected Radio Indicator -->
+          @if (role() !== 'jobprovider') {
+            <span
+              class="h-6 w-6 rounded-full border-2 border-slate-300 transition group-hover:border-[#0DA89A]"
+            ></span>
+          } @else {
+            <span
+              class="flex h-6 w-6 items-center justify-center rounded-full bg-[#0DA89A] text-white"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                <path
+                  fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </span>
+          }
+        </div>
+
+        <h3 class="mt-5 text-xl font-bold text-slate-900">I'm a Job Provider</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+          Post openings, evaluate qualified candidates, and manage hiring in one place.
+        </p>
+      </div>
+
+      <ul
+        class="mt-6 space-y-2.5 border-t border-slate-100 pt-4 text-xs font-medium text-slate-600"
+      >
+        <li class="flex items-center gap-2">
+          <span class="font-bold text-[#0DA89A]">✓</span> Publish job listings & custom applications
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="font-bold text-[#0DA89A]">✓</span> Shortlist applicants & message in real
+          time
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="font-bold text-[#0DA89A]">✓</span> Send formal job offers & track onboarding
+        </li>
+      </ul>
+    </button>
+  </div>
+  <div class="flex justify-center items-center">
+    @if(role()==='jobseeker'){
+      <button (click)="completeStep()" class="flex gap-3 items-center bg-[#0DA89A] mt-4 text-white font-bold text-lg rounded-lg px-5 py-2.5 hover:bg-[#137c74] transition-colors">Continue as Job Seeker <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+</svg>
+</button>
+    }@else if(role()==='jobprovider'){
+      <button (click)="completeStep()" class="flex gap-3 items-center bg-[#0DA89A] mt-4 text-white font-bold text-lg rounded-lg px-5 py-2.5 hover:bg-[#137c74] transition-colors">Continue as Job Provider <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+</svg>
+</button>
+    }
+  </div>
+</main>

@@ -1,0 +1,255 @@
+<nav
+  class="fixed top-0 left-0 bg-black w-full flex items-center justify-between px-4 md:px-16 lg:px-24 xl:px-32 transition-all duration-500 z-50"
+  [class.bg-white/80]="isScrolled"
+  [class.shadow-md]="isScrolled"
+  [class.text-gray-700]="isScrolled"
+  [class.backdrop-blur-lg]="isScrolled"
+  [class.py-3]="isScrolled"
+  [class.md:py-4]="isScrolled"
+  [class.py-4]="!isScrolled"
+  [class.md:py-6]="!isScrolled"
+>
+  <!-- Logo -->
+  <a class="flex items-center gap-2" routerLink="/home">
+    <img src="/images/last.svg" class="w-1/6" alt="Quickbuck" />
+  </a>
+
+  <!-- Desktop Nav -->
+  @if (checkRole() === 'jobseeker') {
+    <div class="hidden md:flex items-center gap-4 lg:gap-8">
+      <a
+        routerLink="/home"
+        class="group flex flex-col gap-0.5 cursor-pointer"
+        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+        [class.text-gray-700]="isScrolled"
+        [class.text-white]="!isScrolled"
+      >
+        Home
+      </a>
+      <a
+        routerLink="/jobseeker/profile"
+        class="group flex flex-col gap-0.5 cursor-pointer"
+        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+        [class.text-gray-700]="isScrolled"
+        [class.text-white]="!isScrolled"
+      >
+        Profile
+        <!-- <div
+                class="h-0.5 w-0 group-hover:w-full transition-all duration-300"
+                [class.bg-gray-700]="isScrolled"
+                [class.bg-white]="!isScrolled"
+              ></div> -->
+      </a>
+    </div>
+
+  }
+  @if (checkRole() === 'jobprovider') {
+    <div class="hidden md:flex items-center gap-4 lg:gap-8">
+      <a
+        routerLink="/home"
+        class="group flex flex-col gap-0.5 cursor-pointer"
+        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+        [class.text-gray-700]="isScrolled"
+        [class.text-white]="!isScrolled"
+      >
+        Home
+      </a>
+      <a
+        routerLink="/jobfeed"
+        class="group flex flex-col gap-0.5 cursor-pointer"
+        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+        [class.text-gray-700]="isScrolled"
+        [class.text-white]="!isScrolled"
+      >
+        Feed
+      </a>
+      <a
+        routerLink="/jobprovider/main"
+        class="group flex flex-col gap-0.5 cursor-pointer"
+        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+        [class.text-gray-700]="isScrolled"
+        [class.text-white]="!isScrolled"
+      >
+        Dashboard
+        <!-- <div
+                class="h-0.5 w-0 group-hover:w-full transition-all duration-300"
+                [class.bg-gray-700]="isScrolled"
+                [class.bg-white]="!isScrolled"
+              ></div> -->
+      </a>
+    </div>
+  }
+  @if(checkRole()==='jobseeker'||checkRole()==='jobprovider'){
+  <div class="relative cursor-pointer" routerLink="/message/inbox">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6 text-white"
+         [class.text-gray-700]="isScrolled"
+        [class.text-white]="!isScrolled"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+        />
+      </svg>
+
+      <button
+        class="absolute -top-2 -right-3 text-xs text-white bg-indigo-500 w-[18px] h-[18px] rounded-full"
+      >
+        {{unreadCounter()}}
+      </button>
+    </div>
+  }
+  <!-- Desktop Right -->
+  @if (layout === 'auth' || !checkAuth()) {
+    <div class="hidden md:flex items-center gap-4">
+      <!-- <svg
+            class="h-6 w-6 text-white transition-all duration-500"
+            [class.invert]="isScrolled"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg> -->
+      <button
+        class="px-8 py-2.5 rounded-full ml-4 transition-all duration-500"
+        routerLink="/auth/login"
+        routerLinkActive="invert-[.25]"
+        [class.text-white]="isScrolled"
+        [class.bg-black]="isScrolled"
+        [class.bg-white]="!isScrolled"
+        [class.text-black]="!isScrolled"
+      >
+        Login
+      </button>
+      <button
+        class="px-8 py-2.5 rounded-full ml-4 transition-all for duration-500"
+        routerLink="/auth/signup"
+        routerLinkActive="invert-[.25]"
+        [class.text-white]="isScrolled"
+        [class.bg-black]="isScrolled"
+        [class.bg-white]="!isScrolled"
+        [class.text-black]="!isScrolled"
+      >
+        Sign Up
+      </button>
+    </div>
+  } @else {
+    <div class="hidden md:flex items-center gap-4">
+      <!-- <svg
+            class="h-6 w-6 text-white transition-all duration-500"
+            [class.invert]="isScrolled"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg> -->
+      <button
+        (click)="logout()"
+        class="px-4 py-2.5 rounded-full ml-4 transition-all cursor-pointer duration-500"
+        [class.text-white]="isScrolled"
+        [class.bg-black]="isScrolled"
+        [class.bg-white]="!isScrolled"
+        [class.text-black]="!isScrolled"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="size-5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15"
+          />
+        </svg>
+      </button>
+    </div>
+  }
+
+  <!-- Mobile Menu Button -->
+  <div class="flex items-center gap-3 md:hidden">
+    <svg
+      (click)="isMenuOpen = !isMenuOpen"
+      class="h-6 w-6 cursor-pointer text-white"
+      [class.invert]="isScrolled"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+    >
+      <line x1="4" y1="6" x2="20" y2="6" />
+      <line x1="4" y1="12" x2="20" y2="12" />
+      <line x1="4" y1="18" x2="20" y2="18" />
+    </svg>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div
+    class="fixed top-0 left-0 w-full h-screen bg-white text-base flex flex-col md:hidden items-center justify-center gap-6 font-medium text-gray-800 transition-all duration-500"
+    [class.translate-x-0]="isMenuOpen"
+    [class.-translate-x-full]="!isMenuOpen"
+  >
+    <button class="absolute top-4 right-4" (click)="isMenuOpen = false">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    <a [href]="" (click)="isMenuOpen = false"> User </a>
+    <a href=""> Main </a>
+    <button class="border px-4 py-1 text-sm font-light rounded-full cursor-pointer transition-all">
+      New Launch
+    </button>
+    @if (layout === 'auth' || !checkAuth()) {
+      <button
+        class="px-8 py-2.5 rounded-full ml-4 transition-all duration-500"
+        routerLink="/auth/login"
+        routerLinkActive="invert-[.25]"
+        [class.text-white]="isScrolled"
+        [class.bg-black]="isScrolled"
+        [class.bg-white]="!isScrolled"
+        [class.text-black]="!isScrolled"
+      >
+        Login
+      </button>
+      <button
+        class="px-8 py-2.5 rounded-full ml-4 transition-all for duration-500"
+        routerLink="/auth/signup"
+        routerLinkActive="invert-[.25]"
+        [class.text-white]="isScrolled"
+        [class.bg-black]="isScrolled"
+        [class.bg-white]="!isScrolled"
+        [class.text-black]="!isScrolled"
+      >
+        Sign Up
+      </button>
+    } @else {
+      <button
+        (click)="logout()"
+        class="px-8 py-2.5 rounded-full ml-4 transition-all duration-500"
+        [class.text-white]="isScrolled"
+        [class.bg-black]="isScrolled"
+        [class.bg-white]="!isScrolled"
+        [class.text-black]="!isScrolled"
+      >
+        Logout
+      </button>
+    }
+  </div>
+</nav>

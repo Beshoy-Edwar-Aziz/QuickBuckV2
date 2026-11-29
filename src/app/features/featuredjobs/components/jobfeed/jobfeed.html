@@ -1,0 +1,21 @@
+<app-navbar [layout]="layout()"></app-navbar>
+<div class="content">
+  <main
+    [class.flex]="!isLoading()"
+    class="mt-30 px-2 md:justify-around flex-wrap flex-col items-center gap-3 md:gap-5 md:flex-row"
+  >
+    @if (isLoading()) {
+      <div class="grid grid-cols-4 gap-2 mt-30">
+        <app-placeholder view="card"></app-placeholder>
+        <app-placeholder view="card"></app-placeholder>
+        <app-placeholder view="card"></app-placeholder>
+        <app-placeholder view="card"></app-placeholder>
+      </div>
+    } @else {
+      @for (job of jobs().jobs; track job._id) {
+        <app-jobcard [job]="job" [showBtn]="showJobFeed"></app-jobcard>
+      }
+    }
+  </main>
+</div>
+<app-footer></app-footer>

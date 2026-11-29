@@ -1,0 +1,690 @@
+<main class="grid grid-cols-1 mt-30 pb-20 px-20 gap-10 bg-[#F8FAFC] plus-jakarta-sans">
+  <section
+    class="relative flex flex-col items-center md:col-span-1 p-3 md:h-[35dvh] h-[80dvh] shadow-lg rounded-3xl"
+  >
+    <div class="bg-[#0DA89A] absolute w-full h-[15dvh] z-0">
+      <div class="absolute top-1/2 left-1/14">
+        <div class="grid grid-cols-12">
+          <img
+            [src]="'http://localhost:8080/' + jobSeeker().imgProfile"
+            class="w-25 h-25 rounded-full md:col-span-1 col-span-12"
+            [alt]="jobSeeker().jobTitle"
+          />
+
+          <div class="flex flex-col md:col-span-4 col-span-12">
+            <p class="text-slate-800 ps-2 font-semibold text-2xl md:mt-5 mt-0">{{ jobSeeker().fullName }}</p>
+            <p class="text-black ps-2 mt-0 font-semibold text-xl">
+              {{ jobSeeker().jobTitle }}
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-between">
+              <div class="flex items-center">
+                <span
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-3"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                    />
+                  </svg>
+                </span>
+                <p class="text-slate-600 md:ps-0.5 ps-0 font-light text-sm">
+                  {{ jobSeeker().address }}
+                </p>
+              </div>
+              <div class="flex items-center">
+                <span class="md:ms-2 ms-0"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-3"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                    />
+                  </svg>
+                </span>
+                <p class="text-slate-600 ps-0.5 font-light text-sm">
+                  {{ jobSeeker().yearsOfExp }} years of experience
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex flex-wrap gap-5 md:my-0 my-3 md:col-span-5 col-span-12 md:justify-end justify-start items-center text-sm"
+          >
+            @if (checkRole() === 'jobseeker') {
+              <button
+              (click)="editMainProfile()"
+                class="bg-[#0DA89A] text-white font-medium rounded-lg p-2 flex items-center cursor-pointer"
+              >
+                <span class="p-1"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-4"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"
+                    />
+                  </svg> </span
+                >Edit Profile
+              </button>
+            } @else {
+              <button
+              (click)="message()"
+                class="bg-[#0DA89A] text-white font-medium rounded-lg p-2 flex items-center cursor-pointer"
+              >
+                <span class="p-1"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-4"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+                    />
+                  </svg> </span
+                >Message Candidate
+              </button>
+            }
+            <a
+              [href]="'http://localhost:8080/' + jobSeeker().resume?.[0]"
+              class="bg-white text-[#334155] rounded-lg font-medium shadow p-2 flex items-center cursor-pointer"
+            >
+              <span class="p-1"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-4"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"
+                  />
+                </svg> </span
+              >Download Resume
+            </a>
+            <button
+              (click)="copyProfileLink()"
+              #shareBtn
+              class="bg-white shadow rounded-lg p-2 text-sm hover:inset-shadow-sm cursor-pointer"
+            >
+              Share
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="bg-[#EEF2FF] p-2 rounded text-[#0DA89A]"
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="size-4"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+              />
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            {{ jobSeeker().viewCount }}
+            <span class="text-xs">Profile Views</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <div class="grid md:grid-cols-3 grid-cols-1 gap-2">
+    <!-- Left Hand Side -->
+    <div class="col-span-2">
+      <section class="p-4 md:col-span-1 rounded-3xl mb-2 md:mb-0 shadow-lg">
+        <div class="flex justify-between">
+          <h2 class="text-xl font-bold">About</h2>
+          @if (checkRole() === 'jobseeker') {
+            <button
+              (click)="editPart('about')"
+              class="text-xs font-medium p-2 text-[#0DA89A] hover:bg-indigo-50 transition-colors rounded-lg cursor-pointer"
+            >
+              Edit Summary
+            </button>
+          }
+        </div>
+        @if (isEdit()) {
+          <form [formGroup]="aboutForm" (ngSubmit)="editProfile()">
+            <textarea
+              [formControlName]="field()"
+              class="bg-indigo-50 w-full text-slate-800 text-sm p-2 rounded-xl focus:bg-white focus:outline-0 focus:border-2 focus:border-indigo-500"
+              rows="5"
+              id="about"
+              >{{ jobSeeker().about }}</textarea>
+            <div class="flex justify-end gap-2">
+              <button
+                type="button"
+                (click)="cancelEdit()"
+                class="text-slate-600 p-2 rounded-lg hover:bg-slate-100 cursor-pointer text-xs transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="p-2 cursor-pointer rounded-lg text-xs text-white bg-[#0DA89A] hover:bg-indigo-700 transition-colors"
+              >
+                Confirm Edit
+              </button>
+            </div>
+          </form>
+        } @else {
+          <p class="mt-2 p-2 text-sm text-slate-600">{{ jobSeeker().about }}</p>
+        }
+      </section>
+      <section class="p-4 md:col-span-1 rounded-3xl mb-2 md:mb-0 shadow-lg">
+        <div class="flex justify-between">
+          <h2 class="text-xl font-bold">Experience</h2>
+          @if (checkRole() === 'jobseeker') {
+            <button
+              (click)="addJobExperience()"
+              class="text-xs font-medium p-2 text-[#0DA89A] hover:bg-indigo-50 transition-colors rounded-lg cursor-pointer"
+            >
+              + Add Experience
+            </button>
+          }
+        </div>
+        <div
+          class="relative space-y-8 rounded-xl before:absolute before:left-4 before:inset-y-2 before:w-0.5 before:bg-slate-200"
+        >
+          @for (exp of workExperience(); track exp._id) {
+            <div class="relative pl-14">
+              <div
+                class="absolute top-0 left-0.5 bg-[#0DA89A] p-2 text-white rounded-lg font-bold text-xs shadow-xs"
+              >
+                {{ exp.companyName.slice(0, 2).toUpperCase() }}
+              </div>
+              <div class="flex justify-between md:mb-0 mb-3">
+                <p class="text-slate-800 font-medium md:text-lg text-sm">{{ exp.position }}</p>
+                <p class="bg-[#0DA89A] p-2 text-xs font-light text-white rounded-lg">
+                  {{ exp.from | date: 'mediumDate' }} - {{ exp.to | date: 'mediumDate' }}
+                </p>
+              </div>
+              <div class="flex items-center gap-3 justify-between">
+                <div class="flex gap-3 items-center">
+                  <p class="text-slate-800 font-medium text-sm">{{ exp.companyName }}</p>
+                  <p class="text-slate-400">.</p>
+                  <p class="bg-slate-200 font-semibold p-2 text-xs text-slate-600 rounded-lg">
+                    full time
+                  </p>
+                </div>
+                <p class="text-slate-500 text-xs font-light">{{ exp.companyLocation }}</p>
+              </div>
+              <ul class="flex flex-col mt-1">
+                <div class="flex flex-col gap-2">
+                  @for (paragraph of exp.responsibilty.split('\n'); track $index) {
+                    @if (paragraph.trim()) {
+                      <div class="flex gap-2 items-center">
+                        <div class="w-2 h-2 rounded-full bg-[#0DA89A]"></div>
+                        <li class="font-light text-sm text-slate-500">
+                          {{ paragraph }}
+                        </li>
+                      </div>
+                    }
+                  }
+                </div>
+              </ul>
+            </div>
+          }
+        </div>
+      </section>
+      <section class="p-4 md:col-span-1 rounded-3xl mb-2 md:mb-0 shadow-lg">
+        <div class="flex justify-between">
+          <h2 class="text-xl font-bold">Education</h2>
+          @if (checkRole() === 'jobseeker') {
+            <button
+              (click)="addEducation()"
+              class="text-xs font-medium p-2 text-[#0DA89A] hover:bg-indigo-50 transition-colors rounded-lg cursor-pointer"
+            >
+              + Add Education
+            </button>
+          }
+        </div>
+        <div class="relative space-y-8 rounded-xl">
+          @for (edu of education(); track edu._id) {
+            <div class="pl-14 bg-slate-100 rounded-xl py-2">
+              <div>
+                <div class="flex gap-3 justify-between">
+                  <div class="flex gap-2">
+                    <svg
+                      class="w-7 h-7 text-[#0DA89A] bg-slate-100 shadow rounded-lg p-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                    >
+                      <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                      <path
+                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"
+                      />
+                    </svg>
+                    <div class="flex flex-col">
+                      <h3 class="text-slate-700 font-semibold text-lg">{{ edu.university }}</h3>
+                      <p class="text-sm">{{ edu.degree }} in {{ edu.field }}</p>
+                      <div class="flex gap-1 text-slate-500">
+                        <p class="text-xs">GPA: {{ edu.gpa }}/{{ edu.totalGpa }}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="text-xs text-slate-600 pr-3">
+                    <span>{{ edu.startYear }}</span>
+                    <span>-</span>
+                    <span>{{ edu.endYear }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+    <!-- Right Hand Side -->
+    <div class="md:col-span-1">
+      <section class="p-4 md:col-span-1 rounded-3xl mb-2 md:mb-0 shadow-lg">
+        <div class="flex justify-between">
+          <div class="flex flex-col">
+            <h2 class="text-xl font-bold">Skills</h2>
+            <p class="text-xs text-slate-400">Manage verified technical competencies</p>
+          </div>
+        </div>
+        <div class="relative space-y-5 rounded-xl">
+          @if (checkRole() === 'jobseeker') {
+            <div class="flex items-center gap-3">
+              <input
+                #skill
+                id="skills"
+                class="border mt-3 text-sm font-medium py-1 mb-4 border-gray-500/30 outline-none rounded px-3"
+                type="text"
+                placeholder="Enter a skill e.g. GraphQL"
+                required
+              />
+              <button
+                (click)="addSkill()"
+                class="bg-[#0DA89A] cursor-pointer text-white font-semibold py-2 px-3 text-sm rounded-lg"
+              >
+                Add
+              </button>
+            </div>
+          }
+          <ul class="flex flex-wrap gap-2">
+            @for (skill of jobSeeker().skills; track $index) {
+              <li
+                class="text-xs rounded-xl flex gap-3 items-center bg-slate-50/70 text-slate-800 p-2"
+              >
+                <span>{{ skill }}</span>
+                @if (checkRole() === 'jobseeker') {
+                  <span
+                    (click)="deleteSkill($index)"
+                    class="hover:text-red-500 transition-colors cursor-pointer"
+                    ><svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="1.5"
+                      stroke="currentColor"
+                      class="size-3"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M6 18 18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </span>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+  @if (addExp()) {
+    <div class="bg-black/50 fixed w-full h-[100vh] top-0 left-0" (click)="closeJobExp()">
+      <form
+        (click)="$event.stopPropagation()"
+        [formGroup]="experienceForm"
+        (ngSubmit)="confirmAddJobExperience()"
+        class="fixed top-1/2 left-1/2 -translate-1/2 bg-white text-gray-500 max-w-[560px] mx-4 p-6 text-left text-sm rounded-xl border border-gray-300/60"
+      >
+        <h2 class="text-slate-800 text-lg mb-5 font-semibold">Add work experience</h2>
+        <label class="font-medium" for="jobTitle">Job Title</label>
+        <input
+          id="jobTitle"
+          class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+          type="text"
+          placeholder="Enter your job title e.g. Senior Frontend Developer"
+          required
+          formControlName="position"
+        />
+        <div class="flex gap-5">
+          <div>
+            <label class="font-medium" for="company">Company</label>
+            <input
+              id="company"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="text"
+              placeholder="e.g Microsoft"
+              required
+              formControlName="companyName"
+            />
+          </div>
+          <div>
+            <label class="font-medium" for="location">Location</label>
+            <input
+              id="location"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="text"
+              placeholder="e.g. California,US"
+              required
+              formControlName="companyLocation"
+            />
+          </div>
+        </div>
+        <div class="flex gap-5">
+          <div>
+            <label class="font-medium" for="from">From</label>
+            <input
+              id="from"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="date"
+              placeholder="e.g 25/11/2025"
+              required
+              formControlName="from"
+            />
+          </div>
+          <div class="pl-5">
+            <label class="font-medium" for="to">To</label>
+            <input
+              id="to"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="date"
+              placeholder="e.g. 25/11/2026"
+              required
+              formControlName="to"
+            />
+          </div>
+        </div>
+        <label class="font-medium" for="content">Key achievements</label>
+        <textarea
+          rows="3"
+          id="content"
+          class="w-full border mt-1.5 border-gray-500/30 outline-none rounded py-2.5 px-3"
+          type="text"
+          placeholder="Describe your position responsibilties or your key achievements..."
+          required
+          formControlName="responsibilty"
+        ></textarea>
+        <div class="flex items-center justify-end gap-5">
+          <button
+            (click)="closeJobExp()"
+            type="button"
+            class="cursor-pointer my-3 py-2 px-5 rounded text-slate-600 font-medium hover:bg-slate-300"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            [disabled]="experienceForm.invalid"
+            [class.opacity-50]="experienceForm.invalid"
+            class="cursor-pointer my-3 bg-indigo-500 py-2 px-5 rounded text-white font-medium"
+          >
+            Post
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+  @if (addEduc()) {
+    <div class="bg-black/50 fixed w-full h-[100vh] top-0 left-0" (click)="closeEduc()">
+      <form
+        (click)="$event.stopPropagation()"
+        [formGroup]="educationForm"
+        (ngSubmit)="confirmAddEducation()"
+        class="fixed top-1/2 left-1/2 -translate-1/2 bg-white text-gray-500 max-w-[560px] mx-4 p-6 text-left text-sm rounded-xl border border-gray-300/60"
+      >
+        <h2 class="text-slate-800 text-lg mb-5 font-semibold">Add Education</h2>
+        <label class="font-medium" for="university">University</label>
+        <input
+          id="university"
+          class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+          type="text"
+          placeholder="Enter the name of your university"
+          required
+          formControlName="university"
+        />
+        <div class="flex gap-5">
+          <div>
+            <label class="font-medium" for="gpa">GPA</label>
+            <input
+              id="gpa"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="text"
+              placeholder="Enter your GPA e.g 3.52"
+              required
+              formControlName="gpa"
+            />
+          </div>
+          <div>
+            <label class="font-medium" for="totalGpa">Overall GPA</label>
+            <input
+              id="totalGpa"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="text"
+              placeholder="Enter your overall GPA e.g. 4 or 5 etc."
+              required
+              formControlName="totalGpa"
+            />
+          </div>
+        </div>
+        <div class="flex gap-5">
+          <div>
+            <label class="font-medium" for="startYear">Start Year</label>
+            <input
+              id="startYear"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="text"
+              placeholder="e.g 2020"
+              required
+              formControlName="startYear"
+            />
+          </div>
+          <div class="pl-5">
+            <label class="font-medium" for="endYear">End Year</label>
+            <input
+              id="endYear"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="text"
+              placeholder="e.g. 2024"
+              required
+              formControlName="endYear"
+            />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2 mb-3">
+          <label class="font-medium" for="degree">Degree</label>
+          <select id="degree" formControlName="degree">
+            <option value="" disabled selected>Your Degree</option>
+            <option value="diploma">Diploma / Associate Degree</option>
+            <option value="bachelor">Bachelor’s Degree</option>
+            <option value="master">Master’s Degree</option>
+            <option value="doctorate">Doctorate / PhD</option>
+          </select>
+        </div>
+        <label class="font-medium" for="field">Field</label>
+        <input
+          id="field"
+          class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+          type="text"
+          placeholder="Which field you got your degree in? e.g. Business Information System || Computer Science & Artifical Intelligence & etc."
+          required
+          formControlName="field"
+        />
+        <div class="flex items-center justify-end gap-5">
+          <button
+            (click)="closeEduc()"
+            type="button"
+            class="cursor-pointer my-3 py-2 px-5 rounded text-slate-600 font-medium hover:bg-slate-300"
+          >
+            Cancel
+          </button>
+          <button
+            [disabled]="educationForm.invalid"
+            [class.opacity-50]="educationForm.invalid"
+            type="submit"
+            class="cursor-pointer my-3 bg-indigo-500 py-2 px-5 rounded text-white font-medium"
+          >
+            Add
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+  @if (editMainProfileInfo()) {
+    <div class="bg-black/50 fixed w-full h-[100vh] top-0 left-0" (click)="closeMainProfile()">
+      <form
+        (click)="$event.stopPropagation()"
+        [formGroup]="editMainProfileForm"
+        (ngSubmit)="confirmEditMainProfileInfo()"
+        class="fixed top-1/2 left-1/2 -translate-1/2 bg-white text-gray-500 max-w-[560px] mx-4 p-6 text-left text-sm rounded-xl border border-gray-300/60"
+      >
+        <h2 class="text-slate-800 text-lg mb-5 font-semibold">Edit Profile</h2>
+        <label class="font-medium" for="fullName">Full Name</label>
+        <input
+          id="fullName"
+          class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+          type="text"
+          [value]="jobSeeker().fullName"
+          required
+          formControlName="fullName"
+        />
+        <div class="flex gap-5">
+          <div>
+            <label class="font-medium" for="jobTitle">Job Title</label>
+            <input
+              id="jobTitle"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="text"
+              [value]="jobSeeker().jobTitle"
+              required
+              formControlName="jobTitle"
+            />
+          </div>
+          <div>
+            <label class="font-medium" for="address">Address</label>
+            <input
+              id="address"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="text"
+              [value]="jobSeeker().address"
+              required
+              formControlName="address"
+            />
+          </div>
+        </div>
+        <div class="flex gap-5">
+          <div>
+            <label class="font-medium" for="yearOfExp">Years of Experience</label>
+            <input
+              id="yearsOfExp"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="text"
+              [value]="jobSeeker().yearsOfExp"
+              required
+              formControlName="yearsOfExp"
+            />
+          </div>
+          <div>
+            <label class="font-medium" for="resume">Resume</label>
+            <input
+              id="resume"
+              (change)="onFilePickedResume($event)"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="file"
+              required
+            />
+          </div>
+          <div>
+            <label class="font-medium" for="imgProfile">imgProfile</label>
+            <input
+              id="imgProfile"
+              (change)="onFilePickedImg($event)"
+              class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
+              type="file"
+              required
+            />
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-5">
+          <button
+            (click)="closeMainProfile()"
+            type="button"
+            class="cursor-pointer my-3 py-2 px-5 rounded text-slate-600 font-medium hover:bg-slate-300"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            [disabled]="editMainProfileForm.invalid"
+            [class.opacity-50]="editMainProfileForm.invalid"
+            class="cursor-pointer my-3 bg-indigo-500 py-2 px-5 rounded text-white font-medium"
+          >
+            Edit
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</main>

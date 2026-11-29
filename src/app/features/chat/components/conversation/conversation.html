@@ -1,0 +1,137 @@
+<main class="mt-20">
+  <div class="flex max-md:flex-col items-center justify-center gap-15 p-10 Geist">
+    <div
+      class="w-full max-w-[415px] bg-white rounded-2xl border border-zinc-300 shadow-[0px_5px_20px_0px_rgba(0,0,0,0.10)] flex flex-col overflow-hidden"
+    >
+      <div class="flex items-center gap-2.5 px-5 py-4 border-b border-zinc-200">
+        <div class="relative">
+          <img
+            [src]="baseUrl+'/'+userInfoDoc().imgProfile"
+            alt="Smith"
+            class="size-9 rounded-full object-cover"
+          />
+          <div class="size-2.5 rounded-full bg-green-600 absolute bottom-0 right-0"></div>
+        </div>
+        <div class="flex-1">
+          @if(checkRole()==='jobseeker'){
+          <p class="text-sm font-medium text-zinc-800">{{userInfoDoc().companyName}}</p>
+          }@else {
+          <p class="text-sm font-medium text-zinc-800">{{userInfoDoc().fullName}}</p>
+          }
+          <!-- <p class="text-sm text-zinc-500">Active 1d ago</p> -->
+        </div>
+        <div class="flex items-center gap-4">
+          <button class="cursor-pointer border-0 bg-transparent">
+            <svg
+              width="13"
+              height="3"
+              viewBox="0 0 13 3"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="1.5" cy="1.5" r="1.5" fill="#71717b" />
+              <circle cx="6.5" cy="1.5" r="1.5" fill="#71717b" />
+              <circle cx="11.5" cy="1.5" r="1.5" fill="#71717b" />
+            </svg>
+          </button>
+          <button class="cursor-pointer border-0 bg-transparent" (click)="closeChatBox()">
+            <svg
+              width="13"
+              height="12"
+              viewBox="0 0 13 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke="#71717b"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                d="m1.061.758 9.986 9.986M1 10.736 10.986.75"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-5 pt-5 w-full max-w-sm h-96 overflow-y-scroll">
+        @for(message of messages();track message._id){
+        <div class="bg-zinc-100 rounded-2xl p-6 text-sm text-zinc-600">
+          <p>{{message.text}}</p>
+        </div>
+
+        <p class="text-right text-xs text-zinc-500 mt-2 pr-4">{{message.createdAt|timeago}}</p>
+        }
+      </div>
+      <div class="p-5 mt-10">
+        <div class="border border-zinc-300 rounded-2xl p-5 overflow-hidden">
+          <div class="flex items-center pr-2 py-1">
+            <input
+            #messageInput
+              type="text"
+              placeholder="Message..."
+              class="flex-1 py-1 text-[13px] text-zinc-800 placeholder:text-zinc-400 outline-none bg-transparent"
+            />
+          </div>
+          <div class="flex items-center justify-end gap-3">
+            <span>😊</span>
+            <button
+            (click)="send()"
+              class="size-8 rounded-full bg-zinc-200 flex items-center justify-center cursor-pointer shrink-0"
+            >
+              <svg
+                width="13"
+                height="10"
+                viewBox="0 0 13 10"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="m.75 4.75 11-.055M7.75.75l4 4-4 4"
+                  stroke="#71717b"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div
+      class="w-full max-w-[340px] bg-white rounded-2xl border border-zinc-300 shadow-[0px_5px_20px_0px_rgba(0,0,0,0.10)] p-4 flex flex-col relative"
+    >
+      <button
+        class="absolute -top-2 -right-2 cursor-pointer size-6 border border-zinc-200 flex items-center justify-center rounded-full bg-white"
+      >
+        <svg width="7" height="7" viewBox="0 0 7 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path stroke="#71717b" stroke-linecap="round" d="m.707.5 4.95 4.95M1 5.449 5.95.499" />
+        </svg>
+      </button>
+      <div class="flex items-center gap-2.5 mb-2.5">
+        <img
+          src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200"
+          alt="Smith"
+          class="size-7.5 rounded-full object-cover"
+        />
+        <p class="text-[13px] text-zinc-600">Glad to have you here! 👍</p>
+      </div>
+      <p class="text-sm text-zinc-600 mb-3 max-w-61 ml-10">
+        Do you need more help? Send your questions to our support team and we will be happy to hep
+        you out!
+      </p>
+      <p class="text-sm text-zinc-600 max-w-67 ml-10">
+        Send an email to
+        <a href="mailto:contact@prebuiltui.com" class="text-zinc-800 underline"
+          >contact@prebuiltui.com</a
+        >
+        and we will reply as soon as possible.
+      </p>
+      <div class="flex items-center gap-1.5 mt-2.5 ml-10">
+        <span class="text-xs text-zinc-500">Smith</span>
+        <span class="size-1.5 rounded-full bg-green-600"></span>
+      </div>
+    </div> -->
+  </div>
+</main>
