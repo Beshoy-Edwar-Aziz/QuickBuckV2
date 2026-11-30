@@ -35,7 +35,7 @@
 
             <div class="w-full flex items-center justify-between mt-8 text-gray-500/80">
 
-                <a class="text-sm underline" href="#">Forgot password?</a>
+                <a class="text-sm underline" routerLink="/auth/resetpassword">Forgot password?</a>
             </div>
 
             <button [disabled]="loginForm.invalid" [class.bg-indigo-500]="!loginForm.invalid" [class.bg-gray-200]="loginForm.invalid" type="submit" class="mt-8 w-full h-11 rounded-full text-white  hover:opacity-90 transition-opacity">

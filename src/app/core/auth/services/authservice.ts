@@ -98,4 +98,33 @@ export class AuthService {
   login(userInfo:Login):Observable<any>{
     return this.httpClient.post('http://localhost:8080/auth/login',userInfo);
   }
+  resetPassword(email:string):Observable<any>{
+    return this.httpClient.post('http://localhost:8080/auth/resetPassword',{
+      email:email
+    })
+  }
+  resetPasswordToken(token:string):Observable<any>{
+    return this.httpClient.get(`http://localhost:8080/auth/reset/${token}`);
+  }
+  confirmNewPassword(userId:string,newPassword:string,token:string):Observable<any>{
+    return this.httpClient.post(`http://localhost:8080/auth/newPassword`,{
+      newPassword:newPassword,
+      token:token,
+      userId:userId
+    })
+  }
+  saveResetPasswordToken(token:string){
+    this.cookieService.set('resetToken',token,{
+      path:'/',
+      expires: new Date(Date.now()+3600000),
+      sameSite:'Strict'
+    });
+  }
+  getResetToken():string|undefined{
+     if(isPlatformBrowser(this.platform)){
+      return this.cookieService.get('resetToken');
+    }else{
+      return this.request?.headers.get('resetToken')?.split('resetToken=')[1];
+    }
+  }
 }

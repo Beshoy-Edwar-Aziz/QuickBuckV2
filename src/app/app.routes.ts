@@ -23,6 +23,8 @@ import { Complete } from './core/auth/components/complete/complete';
 import { SsoCallback } from './core/auth/components/sso-callback/sso-callback';
 import { seekerprofileGuard } from './core/guards/seekerprofile-guard';
 import { seekerGuard } from './core/guards/seeker-guard';
+import { Resetpassword } from './core/auth/components/resetpassword/resetpassword';
+import { Reset } from './core/auth/components/reset/reset';
 
 export const routes: Routes = [
   {path:'',redirectTo:'home',pathMatch:'full'},
@@ -38,7 +40,9 @@ export const routes: Routes = [
     {path:'login',component:Login,title:'Login'},
     {path:'signup',component:Signup,title:'Sign Up'},
     {path:'complete',component:Complete,title:'Complete Your Steps'},
-    {path:'sso-callback',component:SsoCallback}
+    {path:'sso-callback',component:SsoCallback},
+    {path:'resetpassword',component:Resetpassword,title:"Reset Password"},
+    {path:'reset/:token',component:Reset,title:"Confirm Reset"}
   ]},
   {path:'jobseeker',canActivate:[authGuard],component:JobseekerLayout,children:[
     {path:'',redirectTo:'jobfeed',pathMatch:'full'},
