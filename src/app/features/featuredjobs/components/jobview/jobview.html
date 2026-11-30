@@ -12,7 +12,7 @@
       </div>
     } @else {
       <section>
-        <app-jobcard [job]="job()" [showBtn]="showBtn"></app-jobcard>
+        <app-jobcard viewState="home" [job]="job()" [showBtn]="showBtn"></app-jobcard>
         @if (checkRole() === 'jobseeker') {
           <div class="flex justify-center">
             <button

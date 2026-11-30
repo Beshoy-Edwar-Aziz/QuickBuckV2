@@ -9,7 +9,8 @@ export interface Job{
   description:string,
   title:string,
   postedBy:string,
-  jobProvider: [jobProvider]
+  jobProvider: jobProvider[],
+  requiredSkills:string[]
 }
 
 export interface jobProvider{

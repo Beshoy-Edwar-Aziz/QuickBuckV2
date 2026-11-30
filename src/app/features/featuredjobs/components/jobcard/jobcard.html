@@ -1,29 +1,78 @@
-<div class="ms-2 rounded-xl shadow-xl overflow-hidden transition-transform duration-200 ease-out cursor-pointer max-w-80 bg-white"
-              (mousemove)="handleMove($event)"
-            (mouseleave)="tilt.set({x:0,y:0})"
-            [style.transform] = "transform()"
+@if (viewState === 'home') {
+  <div
+    class="ms-2 rounded-xl shadow-xl overflow-hidden transition-transform duration-200 ease-out cursor-pointer max-w-80 bg-white"
+    (mousemove)="handleMove($event)"
+    (mouseleave)="tilt.set({ x: 0, y: 0 })"
+    [style.transform]="transform()"
+  >
+    <div class="flex gap-3">
+      <div>
+        <img
+          [src]="'http://localhost:8080/' + job.jobProvider[0].imgProfile"
+          alt="City skyline"
+          class="w-25 h-25 rounded-full object-cover"
+        />
+      </div>
+      <p class="text-lg">{{ job.jobProvider[0].companyName }}</p>
+    </div>
+    <h3 class="mt-3 px-4 pt-3 mb-1 text-sm font-semibold text-gray-800">
+      {{ job.title }}
+    </h3>
+    <p class="text-sm px-4 pb-6 text-gray-600 w-5/6 line-clamp-2">
+      {{ job.description }}
+    </p>
+    <span class="text-sm px-4 pb-6 text-gray-600 w-5/6">{{ job.createdAt | timeago }}</span>
+    <div class="flex justify-center my-3">
+      @if (showBtn()) {
+        <button
+          [routerLink]="['/jobview/'] + job._id"
+          class="cursor-pointer bg-[#0DA89A] text-white p-1 border-2 border-[#0DA89A] hover:bg-white hover:text-black transition-colors"
         >
-          <div class="flex gap-3">
-            <div>
-              <img [src]="'http://localhost:8080/'+job.jobProvider[0].imgProfile"
-                  alt="City skyline" class="w-25 h-25 rounded-full object-cover"
-              />
-            </div>
-            <p class="text-lg">{{job.jobProvider[0].companyName}}</p>
-
-          </div>
-            <h3 class="mt-3 px-4 pt-3 mb-1 text-sm font-semibold text-gray-800">
-               {{job.title}}
-            </h3>
-            <p class="text-sm px-4 pb-6 text-gray-600 w-5/6 line-clamp-2">
-              {{job.description}}
-            </p>
-            <span class="text-sm px-4 pb-6 text-gray-600 w-5/6">{{job.createdAt|timeago}}</span>
-            <div class="flex justify-center my-3">
-              @if(showBtn()){
-              <button [routerLink]="['/jobview/'] + job._id" class="cursor-pointer bg-[#0DA89A] text-white p-1 border-2 border-[#0DA89A] hover:bg-white hover:text-black transition-colors">
-                View Job
-              </button>
-            }
-            </div>
+          View Job
+        </button>
+      }
+    </div>
+  </div>
+} @else {
+  <div
+  [routerLink]="['/jobview/'] + job._id"
+    class="max-w-7xl cursor-pointer transition-all group hover:border-[#0DA89A]/50 hover:shadow-xl p-5 flex flex-col rounded-xl border-2 border-slate-200"
+  >
+    <div class="flex items-center gap-3">
+      <div>
+        <img
+          [src]="'http://localhost:8080/' + job.jobProvider[0].imgProfile"
+          alt="City skyline"
+          class="w-10 h-10 rounded-full object-cover"
+        />
+      </div>
+      <div>
+        <h2 class="text-lg font-bold text-slate-700 group-hover:text-[#0DA89A]">{{ job.title }}</h2>
+        <div class="flex items-center gap-2">
+          <p>{{ job.jobProvider[0].companyName }}</p>
+          <span class="w-1 h-1 bg-gray-500 rounded-full"></span>
+          <p>{{ job.jobProvider[0].website }}</p>
         </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 mt-3">
+      <p class="bg-gray-200 p-1.5 text-xs rounded-lg font-light">Full Time</p>
+    </div>
+    <div class="mt-2">
+      <p class="text-sm font-light">{{ job.description }}</p>
+      <div class="flex gap-3 mt-2">
+        @for (skill of job.requiredSkills; track $index) {
+          <p class="bg-gray-200 p-1.5 text-xs rounded-lg font-light">{{ skill }}</p>
+        }
+      </div>
+      <div class="flex justify-end">
+        <button
+          [routerLink]="['/jobview/'] + job._id"
+          class="cursor-pointer bg-[#0DA89A] rounded-lg text-white p-1 border-2 border-[#0DA89A] hover:bg-white hover:text-black transition-colors"
+        >
+          View Job
+        </button>
+      </div>
+    </div>
+  </div>
+}

@@ -12,6 +12,7 @@ import { RouterLink } from '@angular/router';
 export class Jobcard {
   @Input({required:true}) job!:Job;
   @Input() showBtn:WritableSignal<boolean|null> = signal(true);
+  @Input({required:true}) viewState!:string;
   tilt = signal({x:0,y:0})
   threshold = 12;
   transform = computed(()=>`perspective(1000px) rotateX(${this.tilt().x}deg) rotateY(${this.tilt().y}deg)`)

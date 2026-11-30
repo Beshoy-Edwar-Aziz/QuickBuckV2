@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, DestroyRef, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
 import { Jobcard } from '../jobcard/jobcard';
 import { JobproviderService } from '../../../jobprovider/services/jobprovider-service';
 import { Jobjobprovider } from '../../../jobprovider/models/jobjobprovider';
