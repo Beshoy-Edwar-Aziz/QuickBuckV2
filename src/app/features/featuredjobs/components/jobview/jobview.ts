@@ -1,6 +1,6 @@
 import { Component, DestroyRef, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { Jobcard } from '../jobcard/jobcard';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { JobproviderService } from '../../../jobprovider/services/jobprovider-service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Job } from '../../../jobprovider/models/jobjobprovider';
@@ -16,7 +16,7 @@ import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-jobview',
-  imports: [Jobcard,TimeagoPipe,Placeholder,Navbar,Footer],
+  imports: [Jobcard,TimeagoPipe,Placeholder,Navbar,Footer,RouterLink],
   templateUrl: './jobview.html',
   styleUrl: './jobview.css',
 })
@@ -33,6 +33,7 @@ export class Jobview implements OnInit {
   showBtn = signal(false);
   isLoading= signal(false);
   layout = signal('');
+  isUserLogged = signal(false);
   getJob(jobId:string){
     this.isLoading.set(true);
     this.jobProvider.getJobById(jobId)

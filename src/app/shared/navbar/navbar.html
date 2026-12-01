@@ -26,6 +26,15 @@
       >
         Home
       </a>
+       <a
+        routerLink="/jobfeed"
+        class="group flex flex-col gap-0.5 cursor-pointer"
+        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+        [class.text-gray-700]="isScrolled"
+        [class.text-white]="!isScrolled"
+      >
+        Feed
+      </a>
       <a
         routerLink="/jobseeker/profile"
         class="group flex flex-col gap-0.5 cursor-pointer"
