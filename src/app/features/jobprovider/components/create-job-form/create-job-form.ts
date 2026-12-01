@@ -72,6 +72,7 @@ export class CreateJobForm implements OnInit{
   }
   confirmCreateJobPost(){
     if(this.createJobForm.valid){
+      console.log(this.createJobForm.value)
       this.jobProviderService.createJobPost(this.createJobForm.value)
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe({

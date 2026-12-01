@@ -14,7 +14,8 @@ export class JobproviderService {
   private readonly httpClient = inject(HttpClient);
   private readonly router = inject(Router)
   userProvider!:WritableSignal<boolean>;
-  baseUrl:string = 'http://localhost:8080'
+  baseUrl:string = 'http://localhost:8080';
+  currentPage = signal(1);
   createJobProvider(companyInfo:any):Observable<any>{
     return this.httpClient.post('http://localhost:8080/jobprovider/create',companyInfo,{
       headers:{
@@ -22,8 +23,8 @@ export class JobproviderService {
       }
     })
   }
-  getJobs():Observable<any>{
-    return this.httpClient.get('http://localhost:8080/job/jobs');
+  getJobs(page:number,query:string=''):Observable<any>{
+    return this.httpClient.get(`http://localhost:8080/job/jobs?page=${page}&search=${query}`);
   }
   getJobProviderById(jobProviderId:string):Observable<any>{
     return this.httpClient.get(`${this.baseUrl}/getJobProvider/${jobProviderId}`)

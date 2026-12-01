@@ -4,17 +4,49 @@
     [class.grid]="!isLoading()"
     class="mt-30 w-full  space-y-4 px-2 justify-center  items-center gap-3 md:gap-5"
   >
+  <div>
+    <h2 class="text-3xl font-extrabold">Discover your next career move</h2>
+    <p class="text-slate-700 font-light">Explore curated roles across engineering, design, and product—apply in one click.</p>
+  <div class="mt-5">
+    <div class="flex items-center border pl-4 gap-2 border-gray-500/30 h-[46px] rounded-full overflow-hidden max-w-md w-full">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 30 30" fill="#6B7280">
+            <path d="M13 3C7.489 3 3 7.489 3 13s4.489 10 10 10a9.95 9.95 0 0 0 6.322-2.264l5.971 5.971a1 1 0 1 0 1.414-1.414l-5.97-5.97A9.95 9.95 0 0 0 23 13c0-5.511-4.489-10-10-10m0 2c4.43 0 8 3.57 8 8s-3.57 8-8 8-8-3.57-8-8 3.57-8 8-8"/>
+        </svg>
+        <input [formControl]="searchInput" type="text" placeholder="Search Job Title" class="w-full h-full outline-none text-gray-500 bg-transparent placeholder-gray-500 text-sm">
+    </div>
+  </div>
+  </div>
     @if (isLoading()) {
-      <div class="grid grid-cols-4 gap-2 mt-30">
-        <app-placeholder view="card"></app-placeholder>
-        <app-placeholder view="card"></app-placeholder>
-        <app-placeholder view="card"></app-placeholder>
-        <app-placeholder view="card"></app-placeholder>
+      <div class=" gap-2 max-w-7xl space-y-4">
+        <app-placeholder view="feed"></app-placeholder>
+        <app-placeholder view="feed"></app-placeholder>
+        <app-placeholder view="feed"></app-placeholder>
+        <app-placeholder view="feed"></app-placeholder>
       </div>
     } @else {
       @for (job of jobs().jobs; track job._id) {
         <app-jobcard viewState="feed" [job]="job" [showBtn]="showJobFeed"></app-jobcard>
       }
+      <div class="flex justify-center pb-3">
+      <div class="flex items-center justify-center gap-5 w-full max-w-80 text-gray-500 font-medium">
+    @if(currentPage()>1){
+        <button (click)="previousPage()" type="button" aria-label="prev" class="rounded-full border border-slate-200 hover:bg-slate-100/70 active:scale-95 transition-all">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.499 12.85a.9.9 0 0 1 .57.205l.067.06a.9.9 0 0 1 .06 1.206l-.06.066-5.585 5.586-.028.027.028.027 5.585 5.587a.9.9 0 0 1 .06 1.207l-.06.066a.9.9 0 0 1-1.207.06l-.066-.06-6.25-6.25a1 1 0 0 1-.158-.212l-.038-.08a.9.9 0 0 1-.03-.606l.03-.083a1 1 0 0 1 .137-.226l.06-.066 6.25-6.25a.9.9 0 0 1 .635-.263Z" fill="#475569" stroke="#475569" stroke-width=".078"/>
+        </svg>
+    </button>
+  }
+
+    <span>Page {{currentPage()}} of {{lastPage()}}</span>
+    @if(currentPage()<lastPage()){
+    <button (click)="nextPage()" type="button" aria-label="next" class="rounded-full border border-slate-200 hover:bg-slate-100/70 active:scale-95 transition-all">
+        <svg class="rotate-180" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.499 12.85a.9.9 0 0 1 .57.205l.067.06a.9.9 0 0 1 .06 1.206l-.06.066-5.585 5.586-.028.027.028.027 5.585 5.587a.9.9 0 0 1 .06 1.207l-.06.066a.9.9 0 0 1-1.207.06l-.066-.06-6.25-6.25a1 1 0 0 1-.158-.212l-.038-.08a.9.9 0 0 1-.03-.606l.03-.083a1 1 0 0 1 .137-.226l.06-.066 6.25-6.25a.9.9 0 0 1 .635-.263Z" fill="#475569" stroke="#475569" stroke-width=".078"/>
+        </svg>
+    </button>
+  }
+</div>
+</div>
     }
   </main>
 </div>

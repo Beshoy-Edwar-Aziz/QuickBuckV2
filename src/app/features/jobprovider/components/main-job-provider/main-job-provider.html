@@ -54,7 +54,7 @@
     <div class="border-2 border-[#292928] rounded p-2 w-full">
       <p class="border-b-2 border-[#292928] p-2">Your Job Listings</p>
       @if (!jobProviderJobs().jobs) {
-        <h2 class="text-white mt-3">No job listings available</h2>
+        <h2 class="text-white text-sm text-center mt-3">No job listings available</h2>
       } @else {
         <ul>
           @for (job of jobProviderJobs().jobs; track job._id) {
@@ -121,6 +121,8 @@
                 </div>
               </div>
             }
+          }@empty {
+              <h2 class="text-white mt-3">No job listings available</h2>
           }
         </ul>
       }
@@ -196,6 +198,8 @@
               </div>
             </div>
           }
+        }@empty {
+              <h2 class="text-slate-50 text-sm text-center pt-3">No Applicants Yet!</h2>
         }
       </ul>
     </div>

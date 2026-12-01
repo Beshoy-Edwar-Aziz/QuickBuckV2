@@ -33,7 +33,7 @@ export class Main implements OnInit {
   }
   getJobs(){
     this.isLoading.set(true);
-    this.jobProviderService.getJobs()
+    this.jobProviderService.getJobs(1)
     .pipe(takeUntilDestroyed(this.destroy),finalize(()=>this.isLoading.set(false)))
     .subscribe({
       next:(res)=>{

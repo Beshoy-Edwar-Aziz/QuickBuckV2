@@ -1,17 +1,18 @@
-import { Component, DestroyRef, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
 import { Jobcard } from '../jobcard/jobcard';
 import { JobproviderService } from '../../../jobprovider/services/jobprovider-service';
 import { Jobjobprovider } from '../../../jobprovider/models/jobjobprovider';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { finalize } from 'rxjs';
+import { debounceTime, distinctUntilChanged, finalize, switchMap } from 'rxjs';
 import { Placeholder } from '../../../../shared/placeholder/placeholder';
 import { AuthService } from '../../../../core/auth/services/authservice';
 import { Navbar } from '../../../../shared/navbar/navbar';
 import { Footer } from '../../../../shared/footer/footer';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-jobfeed',
-  imports: [Jobcard,Placeholder,Navbar,Footer],
+  imports: [Jobcard,Placeholder,Navbar,Footer,ReactiveFormsModule],
   templateUrl: './jobfeed.html',
   styleUrl: './jobfeed.css',
 })
@@ -23,13 +24,18 @@ export class Jobfeed implements OnInit {
   showJobFeed = signal(true);
   isLoading = signal(false);
   layout=signal('');
-  getJobs(){
+  currentPage = computed(()=>this.jobProviderService.currentPage());
+  lastPage = signal(1);
+  searchInput = new FormControl('');
+  getJobs(search:string=''){
     this.isLoading.set(true);
-    this.jobProviderService.getJobs()
+    this.jobProviderService.getJobs(this.currentPage())
     .pipe(takeUntilDestroyed(this.destroy),finalize(()=>this.isLoading.set(false)))
     .subscribe({
       next:(res)=>{
         this.jobs.set(res);
+        const lastPage = Math.ceil(res.total/5)
+        this.lastPage.set(lastPage);
       },
       error:(err)=>{
         console.log(err);
@@ -39,5 +45,31 @@ export class Jobfeed implements OnInit {
   ngOnInit(): void {
     this.getJobs();
     this.layout.set(this.authService.checkRole());
+    this.searchInput.valueChanges.pipe(
+      debounceTime(500),
+      distinctUntilChanged(),
+      switchMap((value)=>{
+        return this.jobProviderService.getJobs(1,value!)
+      })
+    ).subscribe({
+      next:(res)=>{
+        this.jobs.set(res);
+      },
+      error:(err)=>{
+        console.log(err);
+      }
+    })
+  }
+  nextPage(){
+    this.jobProviderService.currentPage.update((value)=>{
+      return value+1
+    })
+    this.getJobs();
+  }
+  previousPage(){
+    this.jobProviderService.currentPage.update((value)=>{
+      return value-1
+    })
+    this.getJobs();
   }
 }
