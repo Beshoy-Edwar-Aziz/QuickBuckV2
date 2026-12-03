@@ -10,9 +10,16 @@ export interface Job{
   title:string,
   postedBy:string,
   jobProvider: jobProvider[],
-  requiredSkills:string[]
+  requiredSkills:string[],
+  questions:Questions[]
 }
-
+export interface Questions{
+  _id:string,
+  questionTitle:string,
+  questionType:string,
+  required:boolean,
+  options:string[]
+}
 export interface jobProvider{
   companyName: string,
   companySize :string,

@@ -16,7 +16,7 @@
         @if (checkRole() === 'jobseeker') {
           <div class="flex justify-center">
             <button
-              (click)="applyForJob()"
+              (click)="openJobApply()"
               [disabled]="isLoading()"
               [class.bg-gray-500]="isLoading()"
               [class.bg-[#0DA89A]]="!isLoading()"
@@ -25,8 +25,9 @@
               Apply
             </button>
           </div>
-        }@else {
-          <button
+        } @else {
+          @if (checkRole() !== 'jobprovider') {
+            <button
               (click)="isUserLogged.set(true)"
               [disabled]="isLoading()"
               [class.bg-gray-500]="isLoading()"
@@ -35,6 +36,7 @@
             >
               Apply
             </button>
+          }
         }
       </section>
       <section class="w-full md:m-0 my-5">
@@ -49,25 +51,61 @@
     }
     @if (isUserLogged()) {
       <div class="bg-black/50 w-full h-screen fixed -translate-1/2 top-1/2 left-1/2">
-      <section
-        class="fixed top-1/2 left-1/2 -translate-1/2 flex flex-col items-center justify-center mx-auto max-md:mx-2 max-md:px-2 max-w-5xl w-full text-center rounded-2xl py-20 md:py-24 bg-[url('https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/banners/image-1.png')] bg-cover bg-center bg-no-repeat"
-      >
-        <h1 class="text-2xl md:text-3xl font-medium text-white max-w-2xl">
-          Empower Your Future With Infinite Possibilties.
-          Here in QuickBuck
-        </h1>
-        <div class="h-0.75 w-32 my-1 bg-linear-to-l from-transparent to-indigo-600"></div>
-        <p class="text-sm md:text-base text-white max-w-xl">
-          Leverage Your Skills & Experience To Reach Your Future Job
-        </p>
-        <button
-          (click)="isUserLogged.set(false)"
-          routerLink="/auth/login"
-          class="px-8 py-2.5 mt-4 text-sm bg-linear-to-r from-indigo-600 to-violet-500 hover:scale-105 transition duration-300 text-white rounded-full"
+        <section
+          class="fixed top-1/2 left-1/2 -translate-1/2 flex flex-col items-center justify-center mx-auto max-md:mx-2 max-md:px-2 max-w-5xl w-full text-center rounded-2xl py-20 md:py-24 bg-[url('https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/banners/image-1.png')] bg-cover bg-center bg-no-repeat"
         >
-          Get Started
+          <h1 class="text-2xl md:text-3xl font-medium text-white max-w-2xl">
+            Empower Your Future With Infinite Possibilties. Here in QuickBuck
+          </h1>
+          <div class="h-0.75 w-32 my-1 bg-linear-to-l from-transparent to-indigo-600"></div>
+          <p class="text-sm md:text-base text-white max-w-xl">
+            Leverage Your Skills & Experience To Reach Your Future Job
+          </p>
+          <button
+            (click)="isUserLogged.set(false)"
+            routerLink="/auth/login"
+            class="px-8 py-2.5 mt-4 text-sm bg-linear-to-r from-indigo-600 to-violet-500 hover:scale-105 transition duration-300 text-white rounded-full"
+          >
+            Get Started
+          </button>
+        </section>
+      </div>
+    }
+    @if (applyToJob()) {
+      <div
+        class="fixed z-20 top-0 right-0 w-1/2 h-screen bg-white text-base flex flex-col items-start ps-2 pt-40 gap-6 font-medium text-gray-800 transition-all duration-500"
+      >
+        <button class="absolute top-1/6 right-1/12 cursor-pointer" (click)="applyToJob.set(false)">
+          <svg
+            class="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
-      </section>
+
+        @for (question of job().questions; track question._id) {
+          <label>{{ question.questionTitle }}</label>
+          @if (question.questionType === 'text') {
+            <div>
+              <div class="relative">
+                <input type="text" placeholder="Your Answer..." class="rounded-lg" />
+                @if (!question.required) {
+                  <span class="text-red-500 absolute -top-3">*</span>
+                }
+              </div>
+            </div>
+          } @else {
+            <select>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          }
+        }
       </div>
     }
   </main>

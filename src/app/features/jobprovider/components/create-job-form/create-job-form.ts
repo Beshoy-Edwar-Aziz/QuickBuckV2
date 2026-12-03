@@ -24,6 +24,29 @@ export class CreateJobForm implements OnInit{
   get skillsArray():FormArray{
     return this.createJobForm.get('requiredSkills') as FormArray;
   }
+  get questionsArray():FormArray{
+    return this.createJobForm.get('questions') as FormArray;
+  }
+  getQuestionOptions(index:number):FormArray{
+    return this.questionsArray.at(index).get('options') as FormArray;
+  }
+  addOption(index:number){
+   this.getQuestionOptions(index).push(this.formBuilder.control('',[Validators.required]))
+  }
+  removeOption(index:number,optionIndex:number){
+    this.getQuestionOptions(index).removeAt(optionIndex);
+  }
+  addQuestion(){
+    this.questionsArray.push(this.formBuilder.group({
+      questionTitle:this.formBuilder.control('',[Validators.required]),
+      questionType:this.formBuilder.control('text',[Validators.required]),
+      required:this.formBuilder.control(false),
+      options:this.formBuilder.array([])
+    }))
+  }
+  removeQuestion(index:number){
+    this.questionsArray.removeAt(index);
+  }
   addSkill(){
     this.skillsArray.push(this.formBuilder.control(null,[Validators.required]));
   }
@@ -37,6 +60,8 @@ export class CreateJobForm implements OnInit{
       title: this.formBuilder.control('',[Validators.required,Validators.minLength(5)]),
       description:this.formBuilder.control('',[Validators.required,Validators.minLength(10)]),
       requiredSkills:this.formBuilder.array([
+      ]),
+      questions:this.formBuilder.array([
       ])
     })
     if(this.isEdit()){

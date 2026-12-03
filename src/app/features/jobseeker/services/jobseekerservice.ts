@@ -15,9 +15,10 @@ export class JobseekerService {
   getJobSeeker():Observable<any>{
     return this.httpClient.get(`${this.baseUrl}/jobseeker/getJobSeeker`);
   }
-  applyForJob(jobId:string):Observable<any>{
+  applyForJob(jobId:string,answers?:{questionId:string,questionTitle:string,answer:any}):Observable<any>{
     return this.httpClient.post(`${this.baseUrl}/jobapplicant/apply`,{
-      jobId:jobId
+      jobId:jobId,
+      answers:answers
     })
   }
   editJobSeeker(FieldToEdit:any):Observable<any>{

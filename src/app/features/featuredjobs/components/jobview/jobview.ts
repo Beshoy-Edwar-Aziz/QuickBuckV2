@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { Jobcard } from '../jobcard/jobcard';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { JobproviderService } from '../../../jobprovider/services/jobprovider-service';
@@ -32,8 +32,13 @@ export class Jobview implements OnInit {
   job:WritableSignal<Job> = signal({} as Job);
   showBtn = signal(false);
   isLoading= signal(false);
+  applyToJob = signal(false);
+
   layout = signal('');
   isUserLogged = signal(false);
+  openJobApply(){
+    this.applyToJob.set(true);
+  }
   getJob(jobId:string){
     this.isLoading.set(true);
     this.jobProvider.getJobById(jobId)
@@ -42,6 +47,7 @@ export class Jobview implements OnInit {
       next:(res)=>{
         this.job.set(res);
         this.titleService.setTitle(this.job().title)
+        console.log(res);
       },
       error:(err)=>{
         console.log(err);

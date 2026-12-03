@@ -28,6 +28,7 @@
     "class-variance-authority": "^0.7.0",
     "cn": "^0.5.2",
     "express": "^5.1.0",
+    "flowbite-datepicker": "^2.0.0",
     "jwt-decode": "^4.0.0",
     "ngx-cookie-service": "^21.3.1",
     "ngx-spinner": "^22.0.1",

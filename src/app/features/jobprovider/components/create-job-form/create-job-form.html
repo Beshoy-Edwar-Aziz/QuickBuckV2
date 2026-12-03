@@ -1,44 +1,212 @@
-
-@if(isEdit() && jobId()){
+@if (isEdit() && jobId()) {
   <div class="bg-black/50 h-dvh w-full fixed top-0 left-0" (click)="confirmCloseForm()">
-  <form (click)="$event.stopPropagation()" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-3/4 w-3/4 bg-white  text-gray-500   md:p-6 p-4 text-left text-sm rounded-lg shadow-lg" [formGroup]="createJobForm" (ngSubmit)="confirmEditJobPost(jobId())">
+    <form
+      (click)="$event.stopPropagation()"
+      class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-7xl  bg-white text-gray-500 md:p-6 p-4 text-left text-sm rounded-lg shadow-lg"
+      [formGroup]="createJobForm"
+      (ngSubmit)="confirmEditJobPost(jobId())"
+    >
       <h2 class="text-2xl font-semibold mb-6 text-center text-gray-800">Edit Job Form</h2>
       <label for="title">Title</label>
-      <input formControlName="title" id="title" class="mb-2 w-full border mt-1 border-gray-500/30 outline-none rounded p-2" type="text" placeholder="Enter your job title.." required>
-      <label for="desc" >Description</label>
-      <textarea formControlName="description" id="desc" class="w-full border h-1/2  resize-none border-gray-500/30 outline-none rounded p-2" placeholder="Your Description..." required></textarea>
+      <input
+        formControlName="title"
+        id="title"
+        class="mb-2 w-full border mt-1 border-gray-500/30 outline-none rounded p-2"
+        type="text"
+        placeholder="Enter your job title.."
+        required
+      />
+      <label for="desc">Description</label>
+      <textarea
+        formControlName="description"
+        id="desc"
+        class="w-full border h-1/2 resize-none border-gray-500/30 outline-none rounded p-2"
+        placeholder="Your Description..."
+        required
+      ></textarea>
       <label for="requiredSkills">Required Skills</label>
       <div formArrayName="requiredSkills" class="flex gap-3 flex-wrap">
-      @for(skill of skillsArray.controls;track $index){
-     <div class="flex gap-3">
-      <input [formControlName]="$index" id="requiredSkills" class="mb-2 border mt-1 border-gray-500/30 outline-none rounded p-2" type="text" placeholder="Required Skills e.g. GraphQL or NodeJS etc.">
-      <button (click)="removeSkill($index)" type="button" class="my-3 bg-indigo-500 active:scale-95 transition p-2 rounded text-white">Remove</button>
-    </div>
-    }
-    </div>
-      <button (click)="addSkill()" type="button" class=" my-3 bg-indigo-500 active:scale-95 transition p-2 rounded text-white">Add Skill</button>
-      <button [disabled]="createJobForm.invalid" [class.bg-gray-200]="createJobForm.invalid" [class.bg-indigo-500]="!createJobForm.invalid" type="submit" class="w-full my-3  active:scale-95 transition py-2.5 rounded text-white">Edit Job</button>
-  </form>
-</div>
-}@else {
-<div class="bg-black/50 h-dvh w-full fixed top-0 left-0" (click)="confirmCloseForm()">
-  <form (click)="$event.stopPropagation()" class="fixed top-1/2  left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-3/4 w-3/4 bg-white  text-gray-500   md:p-6 p-4 text-left text-sm rounded-lg shadow-lg" [formGroup]="createJobForm" (ngSubmit)="confirmCreateJobPost()">
+        @for (skill of skillsArray.controls; track $index) {
+          <div class="flex gap-3">
+            <input
+              [formControlName]="$index"
+              id="requiredSkills"
+              class="mb-2 border mt-1 border-gray-500/30 outline-none rounded p-2"
+              type="text"
+              placeholder="Required Skills e.g. GraphQL or NodeJS etc."
+            />
+            <button
+              (click)="removeSkill($index)"
+              type="button"
+              class="my-3 bg-indigo-500 active:scale-95 transition p-2 rounded text-white"
+            >
+              Remove
+            </button>
+          </div>
+        }
+      </div>
+      <button
+        (click)="addSkill()"
+        type="button"
+        class="my-3 bg-indigo-500 active:scale-95 transition p-2 rounded text-white"
+      >
+        Add Skill
+      </button>
+      <button
+        [disabled]="createJobForm.invalid"
+        [class.bg-gray-200]="createJobForm.invalid"
+        [class.bg-indigo-500]="!createJobForm.invalid"
+        type="submit"
+        class="w-full my-3 active:scale-95 transition py-2.5 rounded text-white"
+      >
+        Edit Job
+      </button>
+    </form>
+  </div>
+} @else {
+  <div class="bg-black/50 h-dvh w-full fixed top-0 left-0 z-50" (click)="confirmCloseForm()">
+    <form
+      (click)="$event.stopPropagation()"
+      class="fixed top-1/2 left-1/2 -translate-x-1/2 h-screen overflow-auto -translate-y-1/2 w-7xl bg-white text-gray-500 md:p-6 p-4 text-left text-sm rounded-lg shadow-lg"
+      [formGroup]="createJobForm"
+      (ngSubmit)="confirmCreateJobPost()"
+    >
       <h2 class="text-2xl font-semibold mb-6 text-center text-gray-800">Create Job Form</h2>
       <label for="title">Title*</label>
-      <input formControlName="title" id="title" class="mb-2 w-full border mt-1 border-gray-500/30 outline-none rounded p-2" type="text" placeholder="Enter your job title.." required>
-      <label for="desc" >Description*</label>
-      <textarea formControlName="description" id="desc" class="w-full border h-1/2  resize-none border-gray-500/30 outline-none rounded p-2" placeholder="Your Description..." required></textarea>
+      <input
+        formControlName="title"
+        id="title"
+        class="mb-2 w-full border mt-1 border-gray-500/30 outline-none rounded p-2"
+        type="text"
+        placeholder="Enter your job title.."
+        required
+      />
+      <label for="desc">Description*</label>
+      <textarea
+        formControlName="description"
+        id="desc"
+        class="w-full border h-1/2 resize-none border-gray-500/30 outline-none rounded p-2"
+        placeholder="Your Description..."
+        required
+      ></textarea>
       <label for="requiredSkills">Required Skills</label>
       <div formArrayName="requiredSkills" class="flex gap-3 flex-wrap">
-      @for(skill of skillsArray.controls;track $index){
-     <div class="flex gap-3">
-      <input [formControlName]="$index" class="mb-2 border mt-1 border-gray-500/30 outline-none rounded p-2" type="text" placeholder="Required Skills e.g. GraphQL or NodeJS etc.">
-      <button (click)="removeSkill($index)" type="button" class="my-3 bg-indigo-500 active:scale-95 transition p-2 rounded text-white">Remove</button>
-    </div>
-    }
-    </div>
-      <button (click)="addSkill()" type="button" class=" my-3 bg-indigo-500 active:scale-95 transition p-2 rounded text-white">Add Skill</button>
-      <button [disabled]="createJobForm.invalid" [class.bg-gray-200]="createJobForm.invalid" [class.bg-indigo-500]="!createJobForm.invalid" type="submit" class="w-full my-3  active:scale-95 transition py-2.5 rounded text-white">Create Job</button>
-  </form>
-</div>
+        @for (skill of skillsArray.controls; track $index) {
+          <div class="flex gap-3">
+            <input
+              [formControlName]="$index"
+              class="mb-2 border mt-1 border-gray-500/30 outline-none rounded p-2"
+              type="text"
+              placeholder="Required Skills e.g. GraphQL or NodeJS etc."
+            />
+            <button
+              (click)="removeSkill($index)"
+              type="button"
+              class="my-3 bg-indigo-500 active:scale-95 transition p-2 rounded text-white text-sm"
+            >
+              Remove
+            </button>
+          </div>
+        }
+      </div>
+      <div formArrayName="questions" class="flex gap-3 flex-wrap">
+        @for (question of questionsArray.controls; track $index) {
+          <div [formGroupName]="$index" class="bg-slate-50 w-full rounded-xl p-2 flex items-center justify-around gap-3">
+            <div class="flex flex-col">
+            <label>Question Title</label>
+            <input
+              type="text"
+              formControlName="questionTitle"
+              placeholder="Write Your Question..."
+              class="mb-2 border mt-1 border-gray-500/30 outline-none rounded p-2"
+            />
+            </div>
+            <div class="flex flex-col gap-2 mb-3">
+              <label class="font-medium" for="type">Question Type</label>
+              <select id="type" formControlName="questionType">
+                <option value="" disabled selected>Question Type</option>
+                <option value="boolean">Boolean</option>
+                <option value="text">Text</option>
+                <option value="textarea">Textarea</option>
+                <option value="select">Select</option>
+              </select>
+            </div>
+            <label class="flex gap-3 items-center cursor-pointer relative">
+              <input type="checkbox" class="hidden peer" formControlName="required" value="true" />
+              <span
+                class="w-5 h-5 border border-slate-300 rounded relative flex items-center justify-center peer-checked:border-blue-600"
+              ></span>
+              <svg
+                class="absolute hidden peer-checked:inline left-1 top-1/2 transform -translate-y-1/2"
+                width="11"
+                height="8"
+                viewBox="0 0 11 8"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="m10.092.952-.005-.006-.006-.005A.45.45 0 0 0 9.43.939L4.162 6.23 1.585 3.636a.45.45 0 0 0-.652 0 .47.47 0 0 0 0 .657l.002.002L3.58 6.958a.8.8 0 0 0 .567.242.78.78 0 0 0 .567-.242l5.333-5.356a.474.474 0 0 0 .044-.65Zm-5.86 5.349V6.3Z"
+                  fill="#2563EB"
+                  stroke="#2563EB"
+                  stroke-width=".4"
+                />
+              </svg>
+              <span class="text-gray-700 select-none">Required</span>
+            </label>
+            @if (question.get('questionType')?.value === 'select') {
+              <div formArrayName="options">
+                @for (
+                  option of getQuestionOptions($index).controls;
+                  track $index;
+                  let optIndex = $index
+                ) {
+                  <input
+                    type="text"
+                    [formControlName]="optIndex"
+                    class="mb-2 border mt-1 border-gray-500/30 outline-none rounded p-2"
+                  />
+                  <button
+                    type="button"
+                    class="text-sm bg-red-500"
+                    (click)="removeOption($index, optIndex)"
+                  >
+                    - Remove Option
+                  </button>
+                }
+              </div>
+              <button type="button" class="text-sm cursor-pointer p-2 rounded-xl bg-indigo-500" (click)="addOption($index)">
+                + Add Option
+              </button>
+            }
+            <div
+              class="text-red-500 text-xs cursor-pointer hover:text-red-700 transition-colors"
+              (click)="removeQuestion($index)"
+            >
+              x
+            </div>
+          </div>
+        }
+
+      </div>
+       <button type="button" class="text-sm p-2 rounded-xl text-white cursor-pointer bg-indigo-500" (click)="addQuestion()">
+          + Add Question
+        </button>
+      <button
+        (click)="addSkill()"
+        type="button"
+        class="my-3 mx-2 bg-indigo-500 active:scale-95 cursor-pointer transition p-2 rounded-xl text-white"
+      >
+        Add Skill
+      </button>
+      <button
+        [disabled]="createJobForm.invalid"
+        [class.bg-gray-200]="createJobForm.invalid"
+        [class.bg-indigo-500]="!createJobForm.invalid"
+        type="submit"
+        class="w-full my-3 active:scale-95 transition py-2.5 rounded text-white"
+      >
+        Create Job
+      </button>
+    </form>
+  </div>
 }

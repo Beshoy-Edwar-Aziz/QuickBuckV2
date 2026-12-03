@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   Component,
   DestroyRef,
   ElementRef,
@@ -7,6 +8,7 @@ import {
   OnInit,
   signal,
   ViewChild,
+  ViewChildren,
   WritableSignal,
 } from '@angular/core';
 import { JobseekerService } from '../../services/jobseekerservice';
@@ -16,17 +18,17 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { JobproviderService } from '../../../jobprovider/services/jobprovider-service';
 import { AppliedJob } from '../../models/job-applied';
-import { DatePipe } from '@angular/common';
+import { DatePipe, formatDate } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../../../../core/auth/services/authservice';
 import { Chatservice } from '../../../chat/services/chatservice';
 import { JobProvider } from '../../../jobprovider/models/jobprovider';
 import { switchMap } from 'rxjs';
-
+import { Daterangepicker } from '../../../../core/Directives/daterangepicker';
 @Component({
   selector: 'app-profile',
-  imports: [DatePipe, ReactiveFormsModule],
+  imports: [DatePipe, ReactiveFormsModule,Daterangepicker],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
@@ -34,6 +36,7 @@ export class Profile implements OnInit {
   @Input() mode!: string;
   @ViewChild('shareBtn') shareBtn!: ElementRef<HTMLButtonElement>;
   @ViewChild('skill') skillInput!: ElementRef<HTMLInputElement>;
+  @ViewChildren('dateInput') dateInput!:ElementRef<HTMLInputElement>;
   private readonly jobSeekerService = inject(JobseekerService);
   private readonly jobProviderService = inject(JobproviderService);
   private readonly chatService = inject(Chatservice);
@@ -78,6 +81,17 @@ export class Profile implements OnInit {
         },
       });
   }
+  onDateChange({start,end}:any){
+    const present = formatDate(Date.now(),'yyyy-MM-dd','en-us');
+    if(end === present){
+      end = 'present';
+    }
+    if(start>end){
+      console.log('its wrong')
+    }
+    new Date(start)
+    this.experienceForm.patchValue({from:start,to:end})
+  }
   checkRole() {
     return this.authService.checkRole();
   }
@@ -116,8 +130,8 @@ export class Profile implements OnInit {
       companyName: this.formBuilder.control('', [Validators.required, Validators.minLength(3)]),
       companyLocation: this.formBuilder.control('', [Validators.minLength(5)]),
       position: this.formBuilder.control('', [Validators.required, Validators.minLength(5)]),
-      from: this.formBuilder.control(new Date(), [Validators.required]),
-      to: this.formBuilder.control(new Date(), [Validators.required]),
+      from: this.formBuilder.control('', [Validators.required]),
+      to: this.formBuilder.control('', [Validators.required]),
       responsibilty: this.formBuilder.control('', [Validators.required, Validators.minLength(5)]),
     });
   }
@@ -331,4 +345,7 @@ export class Profile implements OnInit {
       this.getCurrentJobSeeker();
     }
   }
+
 }
+
+

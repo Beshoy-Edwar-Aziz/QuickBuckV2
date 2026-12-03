@@ -12,7 +12,9 @@
           />
 
           <div class="flex flex-col md:col-span-4 col-span-12">
-            <p class="text-slate-800 ps-2 font-semibold text-2xl md:mt-5 mt-0">{{ jobSeeker().fullName }}</p>
+            <p class="text-slate-800 ps-2 font-semibold text-2xl md:mt-5 mt-0">
+              {{ jobSeeker().fullName }}
+            </p>
             <p class="text-black ps-2 mt-0 font-semibold text-xl">
               {{ jobSeeker().jobTitle }}
             </p>
@@ -72,7 +74,7 @@
           >
             @if (checkRole() === 'jobseeker') {
               <button
-              (click)="editMainProfile()"
+                (click)="editMainProfile()"
                 class="bg-[#0DA89A] text-white font-medium rounded-lg p-2 flex items-center cursor-pointer"
               >
                 <span class="p-1"
@@ -94,7 +96,7 @@
               </button>
             } @else {
               <button
-              (click)="message()"
+                (click)="message()"
                 class="bg-[#0DA89A] text-white font-medium rounded-lg p-2 flex items-center cursor-pointer"
               >
                 <span class="p-1"
@@ -174,7 +176,6 @@
         </div>
       </div>
     </div>
-
   </section>
   <div class="grid md:grid-cols-3 grid-cols-1 gap-2">
     <!-- Left Hand Side -->
@@ -243,9 +244,15 @@
               </div>
               <div class="flex justify-between md:mb-0 mb-3">
                 <p class="text-slate-800 font-medium md:text-lg text-sm">{{ exp.position }}</p>
-                <p class="bg-[#0DA89A] p-2 text-xs font-light text-white rounded-lg">
-                  {{ exp.from | date: 'mediumDate' }} - {{ exp.to | date: 'mediumDate' }}
-                </p>
+                @if (exp.to === 'present') {
+                  <p class="bg-[#0DA89A] p-2 text-xs font-light text-white rounded-lg">
+                    {{ exp.from | date: 'mediumDate' }} - Present
+                  </p>
+                } @else {
+                  <p class="bg-[#0DA89A] p-2 text-xs font-light text-white rounded-lg">
+                    {{ exp.from | date: 'mediumDate' }} - {{ exp.to | date: 'mediumDate' }}
+                  </p>
+                }
               </div>
               <div class="flex items-center gap-3 justify-between">
                 <div class="flex gap-3 items-center">
@@ -433,30 +440,31 @@
             />
           </div>
         </div>
-        <div class="flex gap-5">
+        <div appDaterangepicker (rangeChange)="onDateChange($event)" class="flex gap-5">
           <div>
-            <label class="font-medium" for="from">From</label>
+            <label for="from">From</label>
             <input
               id="from"
               class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
-              type="date"
+              type="text"
               placeholder="e.g 25/11/2025"
               required
               formControlName="from"
             />
           </div>
-          <div class="pl-5">
-            <label class="font-medium" for="to">To</label>
+          <div>
+            <label for="to">To</label>
             <input
               id="to"
               class="w-full border mt-1.5 mb-4 border-gray-500/30 outline-none rounded py-2.5 px-3"
-              type="date"
+              type="text"
               placeholder="e.g. 25/11/2026"
               required
               formControlName="to"
             />
           </div>
         </div>
+
         <label class="font-medium" for="content">Key achievements</label>
         <textarea
           rows="3"

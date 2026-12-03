@@ -14,7 +14,15 @@ export interface JobArr {
     createdAt:Date,
     updatedAt:Date,
     jobCount: [JobCount],
-    jobSeeker:[jobSeekerArr]
+    jobSeeker:[jobSeekerArr],
+    questions:Questions[]
+}
+export interface Questions{
+  _id:string,
+  questionTitle:string,
+  questionType:string,
+  required:boolean,
+  options:string[]
 }
 export interface JobCount{
   jobId:string,
