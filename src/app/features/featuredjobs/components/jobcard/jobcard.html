@@ -59,7 +59,7 @@
       <p class="bg-gray-200 p-1.5 text-xs rounded-lg font-light">Full Time</p>
     </div>
     <div class="mt-2">
-      <p class="text-sm font-light">{{ job.description }}</p>
+      <p class="text-sm font-light line-clamp-2">{{ job.description }}</p>
       <div class="flex gap-3 mt-2">
         @for (skill of job.requiredSkills; track $index) {
           <p class="bg-gray-200 p-1.5 text-xs rounded-lg font-light">{{ skill }}</p>

@@ -1,5 +1,5 @@
 import { Component, DestroyRef, EventEmitter, inject, Input, OnInit, Output, signal, WritableSignal } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { JobproviderService } from '../../services/jobprovider-service';
 import { takeUntil } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -20,7 +20,8 @@ export class CreateJobForm implements OnInit{
   private readonly toastrService = inject(ToastrService);
   private destroy = inject(DestroyRef);
   createJobForm!:FormGroup;
-
+  skills:WritableSignal<string[]> = signal([]);
+  skillInput = new FormControl();
   get skillsArray():FormArray{
     return this.createJobForm.get('requiredSkills') as FormArray;
   }
@@ -48,11 +49,14 @@ export class CreateJobForm implements OnInit{
     this.questionsArray.removeAt(index);
   }
   addSkill(){
-    this.skillsArray.push(this.formBuilder.control(null,[Validators.required]));
+    const value = this.skillInput.value;
+    if(value.trim()){
+    this.skillsArray.push(this.formBuilder.control(value,[Validators.required]));
+     this.skillInput.reset();
+    }
   }
   removeSkill(index:number){
     console.log(index);
-    console.log(this.skillsArray);
     this.skillsArray.removeAt(index);
   }
   forminit(){
@@ -86,8 +90,6 @@ export class CreateJobForm implements OnInit{
           console.log(err);
         }
       })
-    }else{
-      this.skillsArray.push(this.formBuilder.control('',[Validators.required]))
     }
   }
   confirmCloseForm(){
@@ -96,6 +98,7 @@ export class CreateJobForm implements OnInit{
     this.createJobForm.reset();
   }
   confirmCreateJobPost(){
+
     if(this.createJobForm.valid){
       console.log(this.createJobForm.value)
       this.jobProviderService.createJobPost(this.createJobForm.value)

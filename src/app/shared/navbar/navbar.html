@@ -26,7 +26,7 @@
       >
         Home
       </a>
-       <a
+      <a
         routerLink="/jobfeed"
         class="group flex flex-col gap-0.5 cursor-pointer"
         routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
@@ -50,7 +50,6 @@
               ></div> -->
       </a>
     </div>
-
   }
   @if (checkRole() === 'jobprovider') {
     <div class="hidden md:flex items-center gap-4 lg:gap-8">
@@ -88,8 +87,8 @@
       </a>
     </div>
   }
-  @if(checkRole()==='jobseeker'||checkRole()==='jobprovider'){
-  <div class="relative cursor-pointer" routerLink="/message/inbox">
+  @if (checkRole() === 'jobseeker' || checkRole() === 'jobprovider') {
+    <div class="relative cursor-pointer" routerLink="/message/inbox">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
@@ -97,7 +96,7 @@
         stroke-width="1.5"
         stroke="currentColor"
         class="size-6 text-white"
-         [class.text-gray-700]="isScrolled"
+        [class.text-gray-700]="isScrolled"
         [class.text-white]="!isScrolled"
       >
         <path
@@ -110,7 +109,7 @@
       <button
         class="absolute -top-2 -right-3 text-xs text-white bg-indigo-500 w-[18px] h-[18px] rounded-full"
       >
-        {{unreadCounter()}}
+        {{ unreadCounter() }}
       </button>
     </div>
   }

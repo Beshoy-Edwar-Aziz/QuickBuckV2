@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, computed, DestroyRef, ElementRef, inject, OnInit, signal, ViewChild, WritableSignal } from '@angular/core';
 import { Jobcard } from '../jobcard/jobcard';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { JobproviderService } from '../../../jobprovider/services/jobprovider-service';
@@ -13,10 +13,11 @@ import { Navbar } from '../../../../shared/navbar/navbar';
 import { Footer } from '../../../../shared/footer/footer';
 import { JobseekerService } from '../../../jobseeker/services/jobseekerservice';
 import { ToastrService } from 'ngx-toastr';
+import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-jobview',
-  imports: [Jobcard,TimeagoPipe,Placeholder,Navbar,Footer,RouterLink],
+  imports: [Jobcard,TimeagoPipe,Placeholder,Navbar,Footer,RouterLink,ReactiveFormsModule],
   templateUrl: './jobview.html',
   styleUrl: './jobview.css',
 })
@@ -27,17 +28,19 @@ export class Jobview implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly titleService = inject(Title);
   private readonly toastrService = inject(ToastrService);
+  private readonly formBuilder = inject(FormBuilder);
   private destroy = inject(DestroyRef);
   jobId:WritableSignal<string> = signal('');
   job:WritableSignal<Job> = signal({} as Job);
   showBtn = signal(false);
   isLoading= signal(false);
   applyToJob = signal(false);
-
   layout = signal('');
   isUserLogged = signal(false);
-  openJobApply(){
-    this.applyToJob.set(true);
+  answerForm!:FormGroup;
+
+  get answersArray():FormArray{
+    return this.answerForm.get('answers') as FormArray;
   }
   getJob(jobId:string){
     this.isLoading.set(true);
@@ -54,10 +57,15 @@ export class Jobview implements OnInit {
       }
     })
   }
+  openJob(){
+    this.applyToJob.set(!this.applyToJob());
+    this.buildForm();
+  }
   applyForJob(){
     this.isLoading.set(true);
-    if(this.checkRole()==='jobseeker'){
-      this.jobSeekerService.applyForJob(this.jobId())
+    if(this.checkRole()==='jobseeker' && this.answerForm.valid){
+      console.log(this.answerForm.value)
+      this.jobSeekerService.applyForJob(this.jobId(),this.answerForm.value)
       .pipe(takeUntilDestroyed(this.destroy),finalize(()=>this.isLoading.set(false)))
       .subscribe({
         next:(res)=>{
@@ -73,7 +81,13 @@ export class Jobview implements OnInit {
   checkRole(){
     return this.authService.checkRole()
   }
+  formInit(){
+    this.answerForm = this.formBuilder.group({
+      answers:this.formBuilder.array([])
+    })
+  }
   ngOnInit(): void {
+    this.formInit();
     this.router.paramMap.subscribe({
       next:(currentRoute)=>{
         this.jobId.set(currentRoute.get('jobId')!);
@@ -84,5 +98,18 @@ export class Jobview implements OnInit {
     })
     this.getJob(this.jobId());
     this.layout.set(this.checkRole());
+  }
+  private buildForm(){
+    this.job().questions.forEach((q)=>{
+      const initialValue = q.questionType === 'boolean' ? 'checkbox' : '';
+      const validator = q.required?[q.questionType==='boolean'?Validators.requiredTrue:Validators.required]:
+      []
+      const answerGroup = this.formBuilder.group({
+        questionId:q._id,
+        questionTitle:q.questionTitle,
+        answer:this.formBuilder.control(initialValue,validator)
+      })
+      this.answersArray.push(answerGroup);
+    })
   }
 }
