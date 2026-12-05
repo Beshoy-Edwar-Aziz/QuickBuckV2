@@ -13,7 +13,7 @@ import { Navbar } from '../../../../shared/navbar/navbar';
 import { Footer } from '../../../../shared/footer/footer';
 import { JobseekerService } from '../../../jobseeker/services/jobseekerservice';
 import { ToastrService } from 'ngx-toastr';
-import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-jobview',
@@ -38,7 +38,10 @@ export class Jobview implements OnInit {
   layout = signal('');
   isUserLogged = signal(false);
   answerForm!:FormGroup;
-
+  fileInput = new FormControl('',[Validators.required]);
+  booleanAnswer = signal('');
+  selectedTab = signal('questions');
+  resumeName = signal('');
   get answersArray():FormArray{
     return this.answerForm.get('answers') as FormArray;
   }
@@ -51,21 +54,52 @@ export class Jobview implements OnInit {
         this.job.set(res);
         this.titleService.setTitle(this.job().title)
         console.log(res);
+    this.buildForm();
+
       },
       error:(err)=>{
         console.log(err);
       }
     })
   }
+  setAnswer(event:Event,index:number){
+    const button = event.currentTarget as HTMLButtonElement;
+    this.booleanAnswer.set(button.name);
+    this.answersArray.controls[index].patchValue({
+      answer:button.value
+    })
+  }
+   onFilePickedResume(event: any) {
+    if (event.target.files && event.target.files.length > 0) {
+      const file = event.target.files[0];
+
+      this.fileInput.patchValue(file);
+      this.fileInput.updateValueAndValidity();
+      this.resumeName.set(file.name);
+    }
+  }
+  openFirstTab(){
+    this.selectedTab.set('step1');
+  }
+  openSecondTab(){
+    this.selectedTab.set('step2');
+  }
+  openThirdTab(){
+    this.selectedTab.set('questions');
+  }
   openJob(){
     this.applyToJob.set(!this.applyToJob());
-    this.buildForm();
   }
   applyForJob(){
     this.isLoading.set(true);
-    if(this.checkRole()==='jobseeker' && this.answerForm.valid){
-      console.log(this.answerForm.value)
-      this.jobSeekerService.applyForJob(this.jobId(),this.answerForm.value)
+      console.log(this.answerForm.value.answers)
+    if(this.checkRole()==='jobseeker' && this.answerForm.valid&&this.fileInput.valid){
+      const formData = new FormData();
+      formData.append('resume',this.fileInput.value!)
+      formData.append('answers',JSON.stringify(this.answerForm.value));
+      formData.append('jobId',this.jobId());
+      console.log(this.fileInput.value);
+      this.jobSeekerService.applyForJob(formData)
       .pipe(takeUntilDestroyed(this.destroy),finalize(()=>this.isLoading.set(false)))
       .subscribe({
         next:(res)=>{

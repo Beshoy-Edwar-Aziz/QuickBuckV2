@@ -34,7 +34,6 @@ export class MainJobProvider implements OnInit {
     this.getCurrentJobProviderJobs();
   }
   updateNewAppCount(jobSeekerId:string,jobId:string){
-    console.log('confirm')
     this.jobProviderService.updateNewAppCount(jobSeekerId,jobId);
   }
   confirmEditJob(jobId:string){

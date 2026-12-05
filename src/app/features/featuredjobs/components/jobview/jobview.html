@@ -48,8 +48,8 @@
           <p class="mt-3">{{ job().description }}</p>
           <h3 class="text-xl font-semibold my-1">Required Skills</h3>
           <ul class="flex gap-3">
-            @for(skill of job().requiredSkills; track $index){
-              <li class="p-2 bg-slate-100 text-slate-500 rounded-lg">{{skill}}</li>
+            @for (skill of job().requiredSkills; track $index) {
+              <li class="p-2 bg-slate-100 text-slate-500 rounded-lg">{{ skill }}</li>
             }
           </ul>
         </div>
@@ -79,11 +79,11 @@
     }
     @if (applyToJob()) {
       <div
-      animate.enter ="fade-in"
-      animate.leave="fade-out"
-        class="fixed z-20 top-0 right-0 md:w-1/2 w-full h-screen bg-white text-base flex flex-col items-start ps-2 pt-40 gap-6 font-medium text-gray-800 transition-all duration-500"
+        animate.enter="fade-in"
+        animate.leave="fade-out"
+        class="fixed z-20 top-0 right-0 w-full h-screen overflow-y-auto bg-slate-200 text-base flex flex-col items-start px-2 space-y-4 pt-40 gap-6 font-medium text-gray-800 transition-all duration-500"
       >
-        <button class="absolute top-1/6 right-1/12 cursor-pointer" (click)="applyToJob.set(false)">
+        <button class="absolute top-1/6 right-0 cursor-pointer" (click)="applyToJob.set(false)">
           <svg
             class="h-6 w-6"
             fill="none"
@@ -95,41 +95,236 @@
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
-          <h2 class="text-center font-bold text-2xl ps-2">Screening Questions</h2>
-        <form [formGroup]="answerForm" (ngSubmit)="applyForJob()" class="ms-3">
-          <div formArrayName="answers">
-        @for (question of answersArray.controls; track $index; let i =$index) {
-          <div [formGroupName]="i" class="flex flex-col">
-          <label>{{ job().questions[i].questionTitle }}</label>
-          @if (job().questions[i].questionType === 'text') {
-            <div>
-              <div class="relative">
-                <input type="text" formControlName="answer" placeholder="Your Answer..." class="rounded-lg" />
-                @if (job().questions[i].required) {
-                  <span class="text-red-500 absolute -top-3">*</span>
-                }
+        <section class="bg-white rounded-xl p-5 w-full border-2 border-slate-200/90">
+          <div class="flex gap-3 items-center">
+            <button
+              (click)="openSecondTab()"
+              [class]="{
+                'bg-[#0DA89A]/[0.07]': selectedTab() === 'step2',
+                'border-[#0DA89A]': selectedTab() === 'step2',
+                'border-slate-200/90': selectedTab() !== 'step2',
+                'bg-slate-50/90': selectedTab() !== 'step2',
+              }"
+              class="w-full border flex gap-3 items-center px-5 py-2.5 rounded-xl transition"
+            >
+              <span
+                [class]="{
+                  'bg-[#0DA89A]': selectedTab() === 'step2',
+                  'bg-slate-200': selectedTab() !== 'step2',
+                  'text-white': selectedTab() === 'step2',
+                  'text-slate-600': selectedTab() !== 'step2',
+                }"
+                class="w-7 h-7 flex items-center justify-center rounded-lg text-xs"
+                >1</span
+              >
+              <div class="flex flex-col items-start">
+                <h4 class="font-bold text-slate-400 text-sm">Step 1</h4>
+                <p
+                  [class]="{
+                    'text-slate-700': selectedTab() !== 'step2',
+                    'text-[#0DA89A]': selectedTab() === 'step2',
+                  }"
+                  class="text-xs sm:text-sm font-semibold"
+                >
+                  Experience & CV
+                </p>
               </div>
-            </div>
-          } @else if(job().questions[i].questionType==='select') {
-            <select formControlName="answer">
-              <option disabled selected>Select Option</option>
-              @for(opt of job().questions[i].options;track $index){
-              <option [value]="opt">{{opt}}</option>
-              }
-            </select>
-          }@else {
-            <input type="checkbox" formControlName="answer">
-          }
+            </button>
+            <button
+              (click)="openThirdTab()"
+              [class]="{
+                'bg-[#0DA89A]/[0.07]': selectedTab() === 'questions',
+                'border-[#0DA89A]': selectedTab() === 'questions',
+                'border-slate-200/90': selectedTab() !== 'questions',
+                'bg-slate-50/90': selectedTab() !== 'questions',
+              }"
+              class="w-full border flex gap-3 items-center px-5 py-2.5 rounded-xl transition"
+            >
+              <span
+                [class]="{
+                  'bg-[#0DA89A]': selectedTab() === 'questions',
+                  'bg-slate-200': selectedTab() !== 'questions',
+                  'text-white': selectedTab() === 'questions',
+                  'text-slate-600': selectedTab() !== 'questions',
+                }"
+                class="w-7 h-7 flex items-center justify-center rounded-lg text-xs"
+                >2</span
+              >
+              <div class="flex flex-col items-start">
+                <h4 class="font-bold text-slate-400 text-sm">Step 2</h4>
+                <p
+                  [class]="{
+                    'text-slate-700': selectedTab() !== 'questions',
+                    'text-[#0DA89A]': selectedTab() === 'questions',
+                  }"
+                  class="text-xs sm:text-sm font-semibold"
+                >
+                  Screening Questions
+                </p>
+              </div>
+            </button>
           </div>
-        }
+        </section>
+        <section
+          [class.hidden]="selectedTab() !== 'step2'"
+          class="bg-white transition rounded-xl p-5 w-full border-2 border-slate-200/90"
+        >
+          <h2 class="font-extrabold text-slate-900 text-lg">1. Resume</h2>
+          <p class="font-light text-slate-500 text-sm mt-0.5">Upload your latest CV.</p>
+          <div
+            class="rounded-2xl border-2 border-dashed p-6 text-center transition bg-slate-50/80 border-slate-300 hover:bg-[#0DA89A]/[0.03] hover:border-[#0DA89A]"
+          >
+            <div
+              class="w-11 h-11 rounded-2xl bg-[#0DA89A]/15 text-[#0B8E82] mx-auto flex items-center justify-center mb-3"
+            >
+              <svg
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.2"
+                class="w-5 h-5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-sm font-bold text-slate-800">
+              Drag &amp; drop your resume here, or
+              <label class="text-[#0B8E82] underline hover:text-[#086E65] cursor-pointer">
+                browse files
+                <input
+                  (change)="onFilePickedResume($event)"
+                  type="file"
+                  accept=".pdf,.doc,.docx"
+                  class="hidden"
+                />
+              </label>
+            </p>
+            <p class="text-xs text-slate-400 mt-1">Supports PDF or DOCX up to 5 MB</p>
+            <div class="mt-3 pt-3 border-t border-slate-200/70">
+              {{ resumeName() }}
+            </div>
+          </div>
+        </section>
+        <section
+          [class.hidden]="selectedTab() !== 'questions'"
+          class="bg-white transition rounded-xl p-5 w-full border-2 border-slate-200/90"
+        >
+          <h2 class="font-extrabold text-slate-900 text-lg">
+            2. Screening Questions & Final Review
+          </h2>
+          <p class="font-light text-slate-500 text-sm mt-0.5">
+            Answer TechCorp’s role-specific questions and review your application before submitting.
+          </p>
+          <form [formGroup]="answerForm" (ngSubmit)="applyForJob()">
+            <div formArrayName="answers" class="space-y-2.5">
+              @for (question of answersArray.controls; track $index; let i = $index) {
+                <div
+                  [formGroupName]="i"
+                  class="flex flex-col rounded-2xl bg-slate-50/60 border border-slate-200/90 p-4 sm:p-5"
+                >
+                  <div class="flex gap-3">
+                    <span class="block text-xs sm:text-sm text-slate-900 font-bold mb-0.5">{{
+                      $index + 1
+                    }}</span>
+                    <div class="relative">
+                      <label class="block text-xs sm:text-sm text-slate-900 font-bold mb-0.5">{{
+                        job().questions[i].questionTitle
+                      }}</label>
+                      @if (job().questions[i].required) {
+                        <span class="text-red-500 absolute -top-1 -right-3">*</span>
+                      }
+                    </div>
+                  </div>
 
-        </div>
-        <button [disabled]="answerForm.invalid" [class.opacity-50]="answerForm.invalid" type="submit" class="p-2 rounded-lg border-2 border-indigo-500 mt-3 text-white bg-indigo-500 cursor-pointer hover:bg-white hover:text-black transition-colors">Apply</button>
-        </form>
+                  @if (job().questions[i].questionType === 'text') {
+                    <input
+                      type="text"
+                      formControlName="answer"
+                      placeholder="Your Answer..."
+                      class="rounded-xl text-sm"
+                    />
+                  } @else if (job().questions[i].questionType === 'select') {
+                    <select formControlName="answer" class="rounded-xl text-sm">
+                      <option disabled selected>Select Option</option>
+                      @for (opt of job().questions[i].options; track $index) {
+                        <option [value]="opt">{{ opt }}</option>
+                      }
+                    </select>
+                  } @else if (job().questions[i].questionType === 'boolean') {
+                    <div class="flex items-center gap-3">
+                      <button
+                        value="true"
+                        type="button"
+                        (click)="setAnswer($event, i)"
+                        name="yes"
+                        [class]="{
+                          'bg-[#0DA89A]': booleanAnswer() === 'yes',
+                          'bg-white': booleanAnswer() !== 'yes',
+                          'border-[#0DA89A]': booleanAnswer() === 'yes',
+                          'border-slate-200': booleanAnswer() !== 'yes',
+                          'text-white': booleanAnswer() === 'yes',
+                          'text-slate-700': booleanAnswer() !== 'yes',
+                        }"
+                        class="px-6 py-2.5 rounded-xl hover:border-[#0DA89A]/50 cursor-pointer transition border font-semibold"
+                      >
+                        Yes
+                      </button>
+                      <button
+                        (click)="setAnswer($event, i)"
+                        type="button"
+                        name="no"
+                        value="false"
+                        [class]="{
+                          'bg-[#0DA89A]': booleanAnswer() === 'no',
+                          'bg-white': booleanAnswer() !== 'no',
+                          'border-[#0DA89A]': booleanAnswer() === 'no',
+                          'border-slate-200': booleanAnswer() !== 'no',
+                          'text-white': booleanAnswer() === 'no',
+                          'text-slate-700': booleanAnswer() !== 'no',
+                        }"
+                        class="px-6 py-2.5 rounded-xl hover:border-[#0DA89A]/50 cursor-pointer transition border font-semibold"
+                      >
+                        No
+                      </button>
+                    </div>
+                  } @else {
+                    <textarea
+                      rows="5"
+                      class="rounded-xl"
+                      formControlName="answer"
+                      placeholder="Enter your answer..."
+                    ></textarea>
+                  }
+                </div>
+              }
+            </div>
+            <div class="flex justify-end ">
+            <button
+              [disabled]="answerForm.invalid && fileInput.invalid"
+              [class.opacity-50]="answerForm.invalid && fileInput.invalid"
+              type="submit"
+              class="flex items-center justify-center gap-1 font-bold text-sm p-2 rounded-lg border-2 border-[#0DA89A] mt-3 text-white bg-[#0DA89A] cursor-pointer hover:bg-white hover:text-black transition-colors"
+            >
+              Submit Application
+              <svg
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.4"
+                class="w-4 h-4"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </button>
+            </div>
+          </form>
+        </section>
       </div>
-
     }
-
   </main>
 </div>
 <app-footer></app-footer>
