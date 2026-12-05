@@ -23,7 +23,10 @@ export interface Questions{
 export interface jobProvider{
   companyName: string,
   companySize :string,
-  imgProfile:string,
+  imgProfile:{
+    url:string,
+    publicId:string
+  },
   user: string,
   website:string,
   _id: string

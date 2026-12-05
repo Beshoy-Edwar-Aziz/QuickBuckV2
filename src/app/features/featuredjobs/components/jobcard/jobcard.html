@@ -8,7 +8,7 @@
     <div class="flex gap-3">
       <div>
         <img
-          [src]="'http://localhost:8080/' + job.jobProvider[0].imgProfile"
+          [src]="job.jobProvider[0].imgProfile.url"
           alt="City skyline"
           class="w-25 h-25 rounded-full object-cover"
         />
@@ -41,7 +41,7 @@
     <div class="flex items-center gap-3">
       <div>
         <img
-          [src]="'http://localhost:8080/' + job.jobProvider[0].imgProfile"
+          [src]="job.jobProvider[0].imgProfile.url"
           alt="City skyline"
           class="w-10 h-10 rounded-full object-cover"
         />

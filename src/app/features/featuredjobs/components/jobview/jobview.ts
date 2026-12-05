@@ -40,7 +40,7 @@ export class Jobview implements OnInit {
   answerForm!:FormGroup;
   fileInput = new FormControl('',[Validators.required]);
   booleanAnswer = signal('');
-  selectedTab = signal('questions');
+  selectedTab = signal('step2');
   resumeName = signal('');
   get answersArray():FormArray{
     return this.answerForm.get('answers') as FormArray;
@@ -78,9 +78,7 @@ export class Jobview implements OnInit {
       this.resumeName.set(file.name);
     }
   }
-  openFirstTab(){
-    this.selectedTab.set('step1');
-  }
+
   openSecondTab(){
     this.selectedTab.set('step2');
   }
@@ -135,7 +133,7 @@ export class Jobview implements OnInit {
   }
   private buildForm(){
     this.job().questions.forEach((q)=>{
-      const initialValue = q.questionType === 'boolean' ? 'checkbox' : '';
+      const initialValue = q.questionType === 'boolean' ? '' : '';
       const validator = q.required?[q.questionType==='boolean'?Validators.requiredTrue:Validators.required]:
       []
       const answerGroup = this.formBuilder.group({

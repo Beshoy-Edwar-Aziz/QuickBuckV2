@@ -285,8 +285,8 @@ export class Profile implements OnInit {
       yearsOfExp: this.jobSeeker().yearsOfExp,
       address: this.jobSeeker().address,
       jobTitle: this.jobSeeker().jobTitle,
-      resume: this.jobSeeker().resume[0],
-      imgProfile: this.jobSeeker().imgProfile,
+      resume: JSON.stringify(this.jobSeeker().resume),
+      imgProfile: JSON.stringify(this.jobSeeker().imgProfile),
     });
     console.log(this.editMainProfileForm.value);
   }

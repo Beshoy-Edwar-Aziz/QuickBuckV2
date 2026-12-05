@@ -5,6 +5,7 @@ import { AuthService } from '../../../core/auth/services/authservice';
 import { Job } from '../models/jobs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { env } from '../../../../enviroments/enviroments';
 
 @Injectable({
   providedIn: 'root',
@@ -14,32 +15,32 @@ export class JobproviderService {
   private readonly httpClient = inject(HttpClient);
   private readonly router = inject(Router)
   userProvider!:WritableSignal<boolean>;
-  baseUrl:string = 'http://localhost:8080';
+  baseUrl:string = env.base_url;
   currentPage = signal(1);
   createJobProvider(companyInfo:any):Observable<any>{
-    return this.httpClient.post('http://localhost:8080/jobprovider/create',companyInfo,{
+    return this.httpClient.post(`${this.baseUrl}/jobprovider/create`,companyInfo,{
       headers:{
         Authorization: `Bearer ${this.authService.getToken()}`
       }
     })
   }
   getJobs(page:number,query:string=''):Observable<any>{
-    return this.httpClient.get(`http://localhost:8080/job/jobs?page=${page}&search=${query}`);
+    return this.httpClient.get(`${this.baseUrl}/job/jobs?page=${page}&search=${query}`);
   }
   getJobProviderById(jobProviderId:string):Observable<any>{
     return this.httpClient.get(`${this.baseUrl}/getJobProvider/${jobProviderId}`)
   }
   getJobProviderData():Observable<any>{
-    return this.httpClient.get('http://localhost:8080/jobprovider/getJobProvider');
+    return this.httpClient.get(`${this.baseUrl}/jobprovider/getJobProvider`);
   }
   getCurrentProviderJobs():Observable<any>{
-    return this.httpClient.get('http://localhost:8080/job/getCurrentProviderJobs');
+    return this.httpClient.get(`${this.baseUrl}/job/getCurrentProviderJobs`);
   }
   getJobById(jobId:string):Observable<any>{
-    return this.httpClient.get(`http://localhost:8080/job/job/${jobId}`);
+    return this.httpClient.get(`${this.baseUrl}/job/job/${jobId}`);
   }
   createJobPost(jobInfo:Job):Observable<any>{
-    return this.httpClient.post('http://localhost:8080/job/createJob',jobInfo);
+    return this.httpClient.post(`${this.baseUrl}/job/createJob`,jobInfo);
   }
   updateNewAppCount(jobSeekerId:string,jobId:string){
     this.httpClient.patch(`${this.baseUrl}/jobapplicant/updateNewAppCount`,{
@@ -54,16 +55,21 @@ export class JobproviderService {
       }
     });
   }
+  updateJobStatus(status:string,jobId:string):Observable<any>{
+    return this.httpClient.put(`${this.baseUrl}/job/updateJobStatus?status=${status}`,{
+     jobId: jobId
+    });
+  }
   deleteJobPost(jobId:string):Observable<any>{
-    return this.httpClient.delete(`http://localhost:8080/job/deleteJob/${jobId}`);
+    return this.httpClient.delete(`${this.baseUrl}/job/deleteJob/${jobId}`);
   }
   editJobPost(jobId:string,jobInfo:Job):Observable<any>{
-    return this.httpClient.put(`http://localhost:8080/job/editJob/${jobId}`,jobInfo);
+    return this.httpClient.put(`${this.baseUrl}/job/editJob/${jobId}`,jobInfo);
   }
   checkUserProvider():Observable<any>{
-      return this.httpClient.get("http://localhost:8080/jobprovider/checkProvider");
+      return this.httpClient.get(`${this.baseUrl}/jobprovider/checkProvider`);
   }
   getJobSeekerById(jobSeekerId:string):Observable<any>{
-    return this.httpClient.get(`http://localhost:8080/jobseeker/getJobSeeker/${jobSeekerId}`)
+    return this.httpClient.get(`${this.baseUrl}/jobseeker/getJobSeeker/${jobSeekerId}`)
   }
 }

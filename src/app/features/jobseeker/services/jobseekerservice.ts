@@ -2,13 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Education, WorkExperience } from '../models/jobseeker';
+import { env } from '../../../../enviroments/enviroments';
 
 @Injectable({
   providedIn: 'root',
 })
 export class JobseekerService {
   private readonly httpClient = inject(HttpClient);
-  baseUrl:string = 'http://localhost:8080';
+  baseUrl:string = env.base_url;
   createJobSeeker(jobSeekerInfo:any):Observable<any>{
     return this.httpClient.post(`${this.baseUrl}/jobseeker/create`,jobSeekerInfo);
   }

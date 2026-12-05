@@ -2,18 +2,19 @@ import { Component, computed, DestroyRef, inject, OnDestroy, OnInit, signal, Wri
 import { JobproviderService } from '../../services/jobprovider-service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { JobProvider } from '../../models/jobprovider';
-import { Jobs } from '../../models/jobs';
+import { Jobs, jobSeekerArr } from '../../models/jobs';
 import { CreateJobForm } from '../create-job-form/create-job-form';
 import { TimeagoPipe } from '../../../../core/pipes/timeago-pipe';
 import { ToastrService } from 'ngx-toastr';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Placeholder } from '../../../../shared/placeholder/placeholder';
-import { finalize } from 'rxjs';
+import { finalize, switchMap } from 'rxjs';
 import { Chatservice } from '../../../chat/services/chatservice';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-main-job-provider',
-  imports: [CreateJobForm,TimeagoPipe,RouterLink,Placeholder],
+  imports: [CreateJobForm,TimeagoPipe,RouterLink,Placeholder,ReactiveFormsModule],
   templateUrl: './main-job-provider.html',
   styleUrl: './main-job-provider.css',
 })
@@ -21,6 +22,7 @@ export class MainJobProvider implements OnInit {
   private readonly jobProviderService = inject(JobproviderService);
   private readonly chatService = inject(Chatservice);
   private readonly toastrService = inject(ToastrService);
+  private readonly reroute = inject(Router);
   private destroy = inject(DestroyRef);
   jobProviderData:WritableSignal<JobProvider> = signal({} as JobProvider);
   jobProviderJobs:WritableSignal<Jobs> = signal({} as Jobs);
@@ -29,12 +31,29 @@ export class MainJobProvider implements OnInit {
   jobId:WritableSignal<string> = signal('');
   unreadMsg = computed(()=>this.chatService.unreadCount())
   isLoading = signal(false);
+  viewJobSeeker = signal(false);
+  seeker = signal({} as jobSeekerArr);
+  stat= signal('');
   confirmJobCreation(data:boolean){
     this.isFormOpen.set(data);
     this.getCurrentJobProviderJobs();
   }
   updateNewAppCount(jobSeekerId:string,jobId:string){
     this.jobProviderService.updateNewAppCount(jobSeekerId,jobId);
+  }
+  updateJobStatus(jobId:string,event:Event){
+    const status = event.currentTarget as HTMLSelectElement;
+    this.stat.set(status.value);
+    this.jobProviderService.updateJobStatus(status.value,jobId)
+    .pipe(takeUntilDestroyed(this.destroy))
+    .subscribe({
+      next:(res)=>{
+        this.toastrService.success(res.message,"Success");
+      },
+      error:(err)=>{
+        this.toastrService.error(err.error.message,"Error Occured")
+      }
+    })
   }
   confirmEditJob(jobId:string){
     this.isFormOpen.set(true);
@@ -69,6 +88,24 @@ export class MainJobProvider implements OnInit {
       }
     })
   }
+  message(jobSeekerId:string) {
+      console.log('yes')
+        this.jobProviderService.getJobProviderData().pipe(
+          takeUntilDestroyed(this.destroy),
+          switchMap((jobProvider: any) => {
+            console.log(jobSeekerId,jobProvider)
+            return this.chatService.createConversation(jobSeekerId, jobProvider.jobProvider._id);
+          }),
+        ).subscribe({
+          next:(res)=>{
+            this.reroute.navigate([`/message/conversation/${res._id}/${jobSeekerId}`])
+          },
+          error:(err)=>{
+            console.log(err);
+          }
+        });
+
+    }
   ngOnInit(): void {
     this.isLoading.set(true);
     this.jobProviderService.getJobProviderData()

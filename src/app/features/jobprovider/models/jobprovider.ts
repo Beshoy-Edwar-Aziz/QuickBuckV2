@@ -1,7 +1,10 @@
 export interface JobProvider {
   _id: string
   user: string
-  imgProfile: string
+  imgProfile: {
+    url:string,
+    publicId:string
+  }
   companyName: string
   website: string
   companySize: string

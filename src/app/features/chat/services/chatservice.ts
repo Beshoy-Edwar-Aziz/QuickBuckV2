@@ -6,6 +6,7 @@ import { AuthService } from '../../../core/auth/services/authservice';
 import { ChatMessage } from '../models/chatmessage';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { jwtDecode } from 'jwt-decode';
+import { env } from '../../../../enviroments/enviroments';
 @Injectable({
   providedIn: 'root',
 })
@@ -14,7 +15,7 @@ export class Chatservice implements OnDestroy {
   private readonly authService = inject(AuthService);
   private destroy = inject(DestroyRef);
   private socket!:Socket;
-  baseUrl:string = 'http://localhost:8080';
+  baseUrl:string = env.base_url;
   conversationId = signal('');
   unreadCount = signal(0);
   createConversation(jobSeekerId:string,jobProviderId:string):Observable<any>{

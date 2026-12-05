@@ -1,8 +1,14 @@
 export interface Jobseeker {
   _id:string,
   user:User,
-  imgProfile:string,
-  resume:[string],
+  imgProfile:{
+    url:string,
+    publicId:string
+  },
+  resume:{
+    url:string,
+    publicId:string
+  },
   skills:[string],
   jobTitle:string,
   yearsOfExp:string,

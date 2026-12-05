@@ -13,6 +13,7 @@ export interface JobArr {
     postedBy:User,
     createdAt:Date,
     updatedAt:Date,
+    status:string,
     jobCount: [JobCount],
     jobSeeker:[jobSeekerArr],
     questions:Questions[]
@@ -26,7 +27,8 @@ export interface Questions{
 }
 export interface JobCount{
   jobId:string,
-  noOfApplicants:number
+  noOfApplicants:number,
+  newAppPerJob:number
 }
 export interface User{
   email:string,
@@ -34,10 +36,20 @@ export interface User{
 }
 export interface Job{
   title:string,
-  description:string
+  description:string,
 }
 export interface jobSeekerArr{
   jobId:string,
   jobSeeker:Jobseeker,
-  status:string
+  status:string,
+  appliedAt:Date,
+  resume:{
+    fileUrl:string,
+    fileName:string
+  },
+  answers:[{
+    questionId:string,
+    questionTitle:string,
+    answer:string
+  }]
 }

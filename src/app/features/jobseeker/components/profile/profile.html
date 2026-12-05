@@ -6,7 +6,7 @@
       <div class="absolute top-1/2 left-1/14">
         <div class="grid grid-cols-12">
           <img
-            [src]="'http://localhost:8080/' + jobSeeker().imgProfile"
+            [src]="jobSeeker().imgProfile.url"
             class="w-25 h-25 rounded-full md:col-span-1 col-span-12"
             [alt]="jobSeeker().jobTitle"
           />
@@ -118,7 +118,7 @@
               </button>
             }
             <a
-              [href]="'http://localhost:8080/' + jobSeeker().resume?.[0]"
+              [href]="jobSeeker().resume.url"
               class="bg-white text-[#334155] rounded-lg font-medium shadow p-2 flex items-center cursor-pointer"
             >
               <span class="p-1"
