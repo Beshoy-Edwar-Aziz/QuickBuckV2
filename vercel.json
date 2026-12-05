@@ -1,0 +1,6 @@
+{
+  "functions":{
+    "api/index.js":{"includeFiles":"dist/QuickBuckv2/**"}
+  },
+  "rewrites":[{"source":"/(.*)","destination":"/api/index.js"}]
+}
