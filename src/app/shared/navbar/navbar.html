@@ -190,7 +190,7 @@
   }
 
   <!-- Mobile Menu Button -->
-  <div class="flex items-center gap-3 md:hidden">
+  <div class="flex items-center md:ms-0 ms-5 gap-3 md:hidden">
     <svg
       (click)="isMenuOpen = !isMenuOpen"
       class="h-6 w-6 cursor-pointer text-white"
@@ -219,11 +219,104 @@
       </svg>
     </button>
 
-    <a [href]="" (click)="isMenuOpen = false"> User </a>
-    <a href=""> Main </a>
-    <button class="border px-4 py-1 text-sm font-light rounded-full cursor-pointer transition-all">
-      New Launch
-    </button>
+     @if (checkRole() === 'jobseeker') {
+    <div class="flex flex-col items-center justify-center gap-4 lg:gap-8">
+      <a
+        routerLink="/home"
+        class="group flex flex-col gap-0.5 cursor-pointer"
+        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+        [class.text-gray-700]="isScrolled"
+        [class.text-slate-700]="!isScrolled"
+      >
+        Home
+      </a>
+      <a
+        routerLink="/jobfeed"
+        class="group flex flex-col gap-0.5 cursor-pointer"
+        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+        [class.text-gray-700]="isScrolled"
+        [class.text-slate-700]="!isScrolled"
+      >
+        Feed
+      </a>
+      <a
+        routerLink="/jobseeker/profile"
+        class="group flex flex-col gap-0.5 cursor-pointer"
+        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+        [class.text-gray-700]="isScrolled"
+        [class.text-slate-700]="!isScrolled"
+      >
+        Profile
+        <!-- <div
+                class="h-0.5 w-0 group-hover:w-full transition-all duration-300"
+                [class.bg-gray-700]="isScrolled"
+                [class.bg-white]="!isScrolled"
+              ></div> -->
+      </a>
+    </div>
+  }
+  @if (checkRole() === 'jobprovider') {
+    <div class="flex flex-col items-center justify-center gap-4 lg:gap-8">
+      <a
+        routerLink="/home"
+        class="group flex flex-col gap-0.5 cursor-pointer"
+        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+        [class.text-gray-700]="isScrolled"
+        [class.text-slate-700]="!isScrolled"
+      >
+        Home
+      </a>
+      <a
+        routerLink="/jobfeed"
+        class="group flex flex-col gap-0.5 cursor-pointer"
+        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+        [class.text-gray-700]="isScrolled"
+        [class.text-slate-700]="!isScrolled"
+      >
+        Feed
+      </a>
+      <a
+        routerLink="/jobprovider/main"
+        class="group flex flex-col gap-0.5 cursor-pointer"
+        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+        [class.text-gray-700]="isScrolled"
+        [class.text-slate-700]="!isScrolled"
+      >
+        Dashboard
+        <!-- <div
+                class="h-0.5 w-0 group-hover:w-full transition-all duration-300"
+                [class.bg-gray-700]="isScrolled"
+                [class.bg-white]="!isScrolled"
+              ></div> -->
+      </a>
+    </div>
+  }
+  @if (checkRole() === 'jobseeker' || checkRole() === 'jobprovider') {
+    <div class="relative cursor-pointer" routerLink="/message/inbox">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6 text-black"
+        [class.text-gray-700]="isScrolled"
+        [class.text-slate-700]="!isScrolled"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+        />
+      </svg>
+
+      <button
+        class="absolute -top-2 -right-3 text-xs text-white bg-indigo-500 w-[18px] h-[18px] rounded-full"
+      >
+        {{ unreadCounter() }}
+      </button>
+    </div>
+  }
     @if (layout === 'auth' || !checkAuth()) {
       <button
         class="px-8 py-2.5 rounded-full ml-4 transition-all duration-500"
