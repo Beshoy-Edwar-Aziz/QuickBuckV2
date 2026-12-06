@@ -11,10 +11,10 @@
         </div>
       </div>
     } @else {
-      <section>
+      <section class="md:block flex items-center flex-col">
         <app-jobcard viewState="home" [job]="job()" [showBtn]="showBtn"></app-jobcard>
         @if (checkRole() === 'jobseeker') {
-          <div class="flex justify-center">
+          <div class="flex w-full justify-center">
             <button
               (click)="openJob()"
               [disabled]="isLoading()"
@@ -41,7 +41,7 @@
       </section>
       <section class="w-full md:m-0 my-5">
         <div class="shadow-2xl p-5">
-          <div class="flex justify-between">
+          <div class="flex flex-wrap items-center justify-between">
             <h2 class="text-3xl font-bold">{{ job().title }}</h2>
             <span>{{ job().createdAt | timeago }}</span>
           </div>
