@@ -1,59 +1,89 @@
 # QuickBuckv2
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+A job platform where employers post openings and job seekers search and apply.
+This is a rebuilt, improved version of my original QuickBuck project.
 
-## Development server
+![Demo](docs/demo.gif)
 
-To start a local development server, run:
+**Live demo:** [add link here]
 
+## Features
+**Authentication**
+- Secure JWT-based sessions
+- Single sign-on with Google via Auth0
+
+**For employers (job providers)**
+- Create, edit, and delete job posts
+- Pause a post to hide it from the job feed, and reactivate it anytime
+- Specify required skills for each job
+- Build custom screening questions: choose the question type and mark each as required or optional
+
+**For job seekers**
+- Search jobs by title
+- Apply and answer the employer's screening questions
+
+**Real-time chat (Socket.IO)**
+- Employers can message candidates who applied to their jobs
+- Seekers can reply in real time
+- Unread message counter in the navbar
+
+
+
+## Tech Stack
+- **Frontend:** Angular 22
+- **Backend:** Node.js (Express)
+- **Database:** MongoDB with Mongoose
+
+## What's New in v2
+- The Performance has been optimized greatly in compare to v1 which had older version of Angular as well also created reusable components that enhanced the site's rendering on front end.
+- The chatting system has been greatly overhauled in compare to v1 which had a lot of visual and logical errors and bugs, as well as fixing connection issues.
+- The site has been redesigned to suit the site's main aesthetic and to create a more visually appealing job platform.
+
+## Getting Started
+  **Live demo:** https://quick-buck-v2.vercel.app
+  **Demo accounts**
+  | Role | Email | Password |
+  |------|-------|----------|
+  | Job provider | JobProvider@demo.com | beshoyEdwar@22 |
+  | Job seeker | JobSeeker@demo.com | beshoyEdwar@22 |
+
+  > The backend runs on a free tier, so the first request may take a few seconds to wake up.
+  > Token expires within an hour.
+### Prerequisites
+- Node.js and npm
+- MongoDB (local or Atlas)
+
+### Setup
 ```bash
-ng serve
+git clone https://github.com/your-username/QuickBuckv2.git
+cd QuickBuckv2
+
+# Backend
+cd server
+npm install
+cp .env.example .env   # add your MongoDB URI and JWT secret
+npm start
+
+# Frontend (in a new terminal)
+cd client
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The app runs at http://localhost:4200
 
-## Code scaffolding
+## What I Learned
+- Dealing with MongoDB felt like a true eye-opening experience and trying to optimize the response time for each query and request was quite challenging and knowing your way around Mongoose as well was not easy to master as it comes with a huge set of options.
+- Learned the importance of reusable components and functions as well in both Node and Angular and that proven to be way more essential than just being lazy.
+- The true challenge was optimizing the response time for each request.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Roadmap
+**For employers (job providers)**
+- Review applicants and update each application's status (pending, accepted, or rejected)
+- Sending job offers. 
 
-```bash
-ng generate component component-name
-```
+**For job seekers**
+- Track the status of each application (pending, accepted, or rejected)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## License
+MIT
