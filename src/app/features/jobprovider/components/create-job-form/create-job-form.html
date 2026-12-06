@@ -1,12 +1,15 @@
 @if (isEdit() && jobId()) {
-  <div class="bg-black/50 h-dvh w-full fixed top-0 left-0" (click)="confirmCloseForm()">
+  <div class="bg-black/50 h-dvh w-full fixed top-0 left-0 z-50" (click)="confirmCloseForm()">
     <form
       (click)="$event.stopPropagation()"
-      class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-7xl bg-white text-gray-500 md:p-6 p-4 text-left text-sm rounded-lg shadow-lg"
+      class="fixed top-1/2 left-1/2 overflow-auto h-screen -translate-x-1/2 -translate-y-1/2 w-full bg-white text-gray-500 md:p-6 p-4 text-left text-sm rounded-lg shadow-lg"
       [formGroup]="createJobForm"
       (ngSubmit)="confirmEditJobPost(jobId())"
     >
-      <h2 class="text-2xl font-semibold mb-6 text-center text-gray-800">Edit Job Form</h2>
+       <div class="flex justify-between items-center">
+      <h2 class="text-2xl font-semibold  text-center text-gray-800">Edit Job Form</h2>
+      <button class="text-slate-800 font-bold cursor-pointer" (click)="confirmCloseForm()">X</button>
+      </div>
       <label for="title">Title</label>
       <input
         formControlName="title"
@@ -67,11 +70,14 @@
   <div class="bg-black/50 h-dvh w-full fixed top-0 left-0 z-50" (click)="confirmCloseForm()">
     <form
       (click)="$event.stopPropagation()"
-      class="fixed top-1/2 left-1/2 space-y-3 -translate-x-1/2 h-screen overflow-auto -translate-y-1/2 w-7xl bg-slate-200 text-gray-500 md:p-6 p-4 text-left text-sm rounded-lg shadow-lg"
+      class="fixed top-1/2 left-1/2 space-y-3 -translate-x-1/2 h-screen overflow-auto -translate-y-1/2 w-full bg-slate-200 text-gray-500 md:p-6 p-4 text-left text-sm rounded-lg shadow-lg"
       [formGroup]="createJobForm"
       (ngSubmit)="confirmCreateJobPost()"
     >
-      <h2 class="text-2xl font-semibold mb-6 text-center text-gray-800">Create Job Form</h2>
+      <div class="flex justify-between items-center">
+      <h2 class="text-2xl font-semibold  text-center text-gray-800">Create Job Form</h2>
+      <button class="text-slate-800 font-bold cursor-pointer" (click)="confirmCloseForm()">X</button>
+      </div>
       <section class="bg-white rounded-xl p-5 border-2 border-slate-200/90">
         <div class="flex items-center gap-4 mb-3">
           <span class="rounded-lg py-1.5 px-3 bg-[#E6F6F5] text-[#0B8E82] font-extrabold">1</span>
@@ -198,11 +204,11 @@
         </div>
       </section>
       <section class="bg-white rounded-xl p-5 border-2 border-slate-200/90">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-4 mb-3">
+        <div class="flex flex-wrap items-center justify-between">
+          <div class="flex flex-wrap items-center gap-4 mb-3">
             <span class="rounded-lg py-1.5 px-3 bg-[#E6F6F5] text-[#0B8E82] font-extrabold">4</span>
             <div>
-              <div class="flex items-center gap-3 mb-2">
+              <div class="flex flex-wrap items-center gap-3 mb-2">
                 <h3 class="text-2xl font-bold text-black">Screening Questions</h3>
                 <p class="bg-[#E6F6F5] rounded-xl p-2 text-[#0B8E82] text-xs font-bold">
                   {{ questionsArray.controls.length }} Questions

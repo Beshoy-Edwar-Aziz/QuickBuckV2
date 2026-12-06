@@ -10,9 +10,10 @@
   [class.md:py-6]="!isScrolled"
 >
   <!-- Logo -->
-  <a class="flex items-center gap-2" routerLink="/home">
-    <img src="/images/last.svg" class="w-1/6" alt="Quickbuck" />
+  <a class="flex w-10 h-10" routerLink="/home">
+    <img src="/images/last.svg" class="w-full" alt="Quickbuck" />
   </a>
+
 
   <!-- Desktop Nav -->
   @if (checkRole() === 'jobseeker') {
