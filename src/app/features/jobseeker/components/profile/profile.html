@@ -242,7 +242,7 @@
               >
                 {{ exp.companyName.slice(0, 2).toUpperCase() }}
               </div>
-              <div class="flex justify-between md:mb-0 mb-3">
+              <div class="flex flex-wrap md:mt-0 mt-3 justify-between md:mb-0 mb-3">
                 <p class="text-slate-800 font-medium md:text-lg text-sm">{{ exp.position }}</p>
                 @if (exp.to === 'present') {
                   <p class="bg-[#0DA89A] p-2 text-xs font-light text-white rounded-lg">
@@ -254,7 +254,7 @@
                   </p>
                 }
               </div>
-              <div class="flex items-center gap-3 justify-between">
+              <div class="flex md:flex-row  flex-wrap items-center gap-3 justify-between">
                 <div class="flex gap-3 items-center">
                   <p class="text-slate-800 font-medium text-sm">{{ exp.companyName }}</p>
                   <p class="text-slate-400">.</p>
@@ -296,9 +296,9 @@
         </div>
         <div class="relative space-y-8 rounded-xl">
           @for (edu of education(); track edu._id) {
-            <div class="pl-14 bg-slate-100 rounded-xl py-2">
+            <div class="md:pl-14 pl-5 bg-slate-100 rounded-xl py-2">
               <div>
-                <div class="flex gap-3 justify-between">
+                <div class="flex md:flex-row flex-col gap-3 md:justify-between items-center md:items-start">
                   <div class="flex gap-2">
                     <svg
                       class="w-7 h-7 text-[#0DA89A] bg-slate-100 shadow rounded-lg p-1"
@@ -348,18 +348,18 @@
         </div>
         <div class="relative space-y-5 rounded-xl">
           @if (checkRole() === 'jobseeker') {
-            <div class="flex items-center gap-3">
+            <div class="flex sm:flex-row flex-col  items-center gap-3">
               <input
                 #skill
                 id="skills"
-                class="border mt-3 text-sm font-medium py-1 mb-4 border-gray-500/30 outline-none rounded px-3"
+                class="border w-full md:w-fit mt-3 text-sm font-medium py-1 mb-4 border-gray-500/30 outline-none rounded px-3"
                 type="text"
                 placeholder="Enter a skill e.g. GraphQL"
                 required
               />
               <button
                 (click)="addSkill()"
-                class="bg-[#0DA89A] cursor-pointer text-white font-semibold py-2 px-3 text-sm rounded-lg"
+                class="bg-[#0DA89A] w-full md:w-fit cursor-pointer text-white font-semibold py-2 px-3 text-sm rounded-lg"
               >
                 Add
               </button>
