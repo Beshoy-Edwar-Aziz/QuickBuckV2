@@ -20,7 +20,10 @@ export interface InboxInterface {
 
 export interface Other {
   _id: string
-  imgProfile: string
+  imgProfile: {
+    url:string,
+    publicId:string
+  }
   fullName: string,
   companyName:string
 }
