@@ -5,7 +5,7 @@ This is a rebuilt, improved version of my original QuickBuck project.
 
 ![Demo](docs/demo.gif)
 
-**Live demo:** [add link here]
+**Live demo:**  https://quick-buck-v2.vercel.app
 
 ## Features
 **Authentication**
