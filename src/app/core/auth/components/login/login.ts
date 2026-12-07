@@ -7,6 +7,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Chatservice } from '../../../../features/chat/services/chatservice';
 import { AuthService } from '@auth0/auth0-angular';
 import { filter, switchMap, take } from 'rxjs';
+import { Notificationservice } from '../../../../features/Notifications/services/notificationservice';
 
 @Component({
   selector: 'app-login',
@@ -18,6 +19,7 @@ export class Login implements OnInit {
   private readonly authService = inject(auth);
   protected auth = inject(AuthService,{optional:true});
   private readonly chatService = inject(Chatservice);
+  private readonly notificationService = inject(Notificationservice);
   private readonly formBuilder = inject(FormBuilder);
   private destroy = inject(DestroyRef);
   private readonly toastrService = inject(ToastrService);
@@ -46,6 +48,7 @@ export class Login implements OnInit {
           }
           this.chatService.connect();
           this.chatService.unreadInit();
+          this.notificationService.refreshInit();
           this.toastrService.success("You've Successfully Logged in","Welcome Aboard");
         },
         error:(err)=>{

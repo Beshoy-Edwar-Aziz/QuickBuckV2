@@ -1,4 +1,3 @@
-import { Jobseeker } from "../../jobseeker/models/jobseeker"
 
 export interface Jobs {
   jobCount:number,
@@ -40,7 +39,7 @@ export interface Job{
 }
 export interface jobSeekerArr{
   jobId:string,
-  jobSeeker:Jobseeker,
+  jobSeeker:JobSeeker,
   status:string,
   appliedAt:Date,
   resume:{
@@ -52,4 +51,24 @@ export interface jobSeekerArr{
     questionTitle:string,
     answer:string
   }]
+}
+export interface JobSeeker{
+  _id:string,
+    user:string,
+    imgProfile:{
+      url:string,
+      publicId:string
+    },
+    resume:{
+      url:string,
+      publicId:string
+    },
+    skills:[string],
+    jobTitle:string,
+    yearsOfExp:string,
+    address:string,
+    age:number,
+    fullName:string,
+    viewCount:number,
+    about:string
 }

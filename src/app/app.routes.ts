@@ -25,6 +25,7 @@ import { seekerprofileGuard } from './core/guards/seekerprofile-guard';
 import { seekerGuard } from './core/guards/seeker-guard';
 import { Resetpassword } from './core/auth/components/resetpassword/resetpassword';
 import { Reset } from './core/auth/components/reset/reset';
+import { NotificationMain } from './features/Notifications/components/notification-main/notification-main';
 
 export const routes: Routes = [
   {path:'',redirectTo:'home',pathMatch:'full'},
@@ -33,7 +34,8 @@ export const routes: Routes = [
   {path:'jobview/:jobId',component:Jobview},
   {path:'message',canActivate:[authGuard],component:MessagesLayout,children:[
     {path:'conversation/:convId/:jobSeekerId',component:Conversation,title:'Chat Room',data:{conversationMode:'first'}},
-    {path:'inbox',component:Inbox,title:'Inbox'}
+    {path:'inbox',component:Inbox,title:'Inbox'},
+    {path:'notification',component:NotificationMain,title:"Notifications"}
   ]},
   {path:'auth',canActivate:[loggedGuard],component:Auth,children:[
     {path:'',redirectTo:'signup',pathMatch:'full'},

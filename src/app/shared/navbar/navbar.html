@@ -14,7 +14,6 @@
     <img src="/images/last.svg" class="w-full" alt="Quickbuck" />
   </a>
 
-
   <!-- Desktop Nav -->
   @if (checkRole() === 'jobseeker') {
     <div class="hidden md:flex items-center gap-4 lg:gap-8">
@@ -127,33 +126,57 @@
       </button>
     </div>
   } @else {
-    <div class="hidden md:flex items-center gap-4">
+    <div class="hidden md:flex items-center gap-6">
       @if (checkRole() === 'jobseeker' || checkRole() === 'jobprovider') {
-    <div class="relative cursor-pointer mt-2" routerLink="/message/inbox">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="1.5"
-        stroke="currentColor"
-        class="size-6 text-white"
-        [class.text-gray-700]="isScrolled"
-        [class.text-white]="!isScrolled"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
-        />
-      </svg>
+        <div class="relative cursor-pointer mt-2" routerLink="/message/inbox">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="size-6 text-white"
+            [class.text-gray-700]="isScrolled"
+            [class.text-white]="!isScrolled"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+            />
+          </svg>
 
-      <button
-        class="absolute -top-2 -right-3 text-xs text-white bg-indigo-500 w-[18px] h-[18px] rounded-full"
-      >
-        {{ unreadCounter() }}
-      </button>
-    </div>
-  }
+          <button
+            class="absolute -top-2 -right-3 text-xs text-white bg-indigo-500 w-[18px] h-[18px] rounded-full"
+          >
+            {{ unreadCounter() }}
+          </button>
+        </div>
+        <div class="relative cursor-pointer mt-2" routerLink="/message/notification">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="size-6 text-white"
+          [class.text-gray-700]="isScrolled"
+          [class.text-white]="!isScrolled"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5"
+          />
+        </svg>
+
+        <button
+          class="absolute -top-2 -right-3 text-xs text-white bg-indigo-500 w-[18px] h-[18px] rounded-full"
+        >
+          {{ unreadNotificationCounter() }}
+        </button>
+      </div>
+      }
       <!-- <svg
             class="h-6 w-6 text-white transition-all duration-500"
             [class.invert]="isScrolled"
@@ -221,104 +244,128 @@
       </svg>
     </button>
 
-     @if (checkRole() === 'jobseeker') {
-    <div class="flex flex-col items-center justify-center gap-4 lg:gap-8">
-      <a
-        routerLink="/home"
-        class="group flex flex-col gap-0.5 cursor-pointer"
-        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-        [class.text-gray-700]="isScrolled"
-        [class.text-slate-700]="!isScrolled"
-      >
-        Home
-      </a>
-      <a
-        routerLink="/jobfeed"
-        class="group flex flex-col gap-0.5 cursor-pointer"
-        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-        [class.text-gray-700]="isScrolled"
-        [class.text-slate-700]="!isScrolled"
-      >
-        Feed
-      </a>
-      <a
-        routerLink="/jobseeker/profile"
-        class="group flex flex-col gap-0.5 cursor-pointer"
-        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-        [class.text-gray-700]="isScrolled"
-        [class.text-slate-700]="!isScrolled"
-      >
-        Profile
-        <!-- <div
+    @if (checkRole() === 'jobseeker') {
+      <div class="flex flex-col items-center justify-center gap-4 lg:gap-8">
+        <a
+          routerLink="/home"
+          class="group flex flex-col gap-0.5 cursor-pointer"
+          routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+          [class.text-gray-700]="isScrolled"
+          [class.text-slate-700]="!isScrolled"
+        >
+          Home
+        </a>
+        <a
+          routerLink="/jobfeed"
+          class="group flex flex-col gap-0.5 cursor-pointer"
+          routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+          [class.text-gray-700]="isScrolled"
+          [class.text-slate-700]="!isScrolled"
+        >
+          Feed
+        </a>
+        <a
+          routerLink="/jobseeker/profile"
+          class="group flex flex-col gap-0.5 cursor-pointer"
+          routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+          [class.text-gray-700]="isScrolled"
+          [class.text-slate-700]="!isScrolled"
+        >
+          Profile
+          <!-- <div
                 class="h-0.5 w-0 group-hover:w-full transition-all duration-300"
                 [class.bg-gray-700]="isScrolled"
                 [class.bg-white]="!isScrolled"
               ></div> -->
-      </a>
-    </div>
-  }
-  @if (checkRole() === 'jobprovider') {
-    <div class="flex flex-col items-center justify-center gap-4 lg:gap-8">
-      <a
-        routerLink="/home"
-        class="group flex flex-col gap-0.5 cursor-pointer"
-        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-        [class.text-gray-700]="isScrolled"
-        [class.text-slate-700]="!isScrolled"
-      >
-        Home
-      </a>
-      <a
-        routerLink="/jobfeed"
-        class="group flex flex-col gap-0.5 cursor-pointer"
-        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-        [class.text-gray-700]="isScrolled"
-        [class.text-slate-700]="!isScrolled"
-      >
-        Feed
-      </a>
-      <a
-        routerLink="/jobprovider/main"
-        class="group flex flex-col gap-0.5 cursor-pointer"
-        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-        [class.text-gray-700]="isScrolled"
-        [class.text-slate-700]="!isScrolled"
-      >
-        Dashboard
-        <!-- <div
+        </a>
+      </div>
+    }
+    @if (checkRole() === 'jobprovider') {
+      <div class="flex flex-col items-center justify-center gap-4 lg:gap-8">
+        <a
+          routerLink="/home"
+          class="group flex flex-col gap-0.5 cursor-pointer"
+          routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+          [class.text-gray-700]="isScrolled"
+          [class.text-slate-700]="!isScrolled"
+        >
+          Home
+        </a>
+        <a
+          routerLink="/jobfeed"
+          class="group flex flex-col gap-0.5 cursor-pointer"
+          routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+          [class.text-gray-700]="isScrolled"
+          [class.text-slate-700]="!isScrolled"
+        >
+          Feed
+        </a>
+        <a
+          routerLink="/jobprovider/main"
+          class="group flex flex-col gap-0.5 cursor-pointer"
+          routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
+          [class.text-gray-700]="isScrolled"
+          [class.text-slate-700]="!isScrolled"
+        >
+          Dashboard
+          <!-- <div
                 class="h-0.5 w-0 group-hover:w-full transition-all duration-300"
                 [class.bg-gray-700]="isScrolled"
                 [class.bg-white]="!isScrolled"
               ></div> -->
-      </a>
-    </div>
-  }
-  @if (checkRole() === 'jobseeker' || checkRole() === 'jobprovider') {
-    <div class="relative cursor-pointer" routerLink="/message/inbox">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="1.5"
-        stroke="currentColor"
-        class="size-6 text-black"
-        [class.text-gray-700]="isScrolled"
-        [class.text-slate-700]="!isScrolled"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
-        />
-      </svg>
+        </a>
+      </div>
+    }
+    @if (checkRole() === 'jobseeker' || checkRole() === 'jobprovider') {
+      <div class="relative cursor-pointer" routerLink="/message/inbox">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="size-6 text-black"
+          [class.text-gray-700]="isScrolled"
+          [class.text-slate-700]="!isScrolled"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+          />
+        </svg>
 
-      <button
-        class="absolute -top-2 -right-3 text-xs text-white bg-indigo-500 w-[18px] h-[18px] rounded-full"
-      >
-        {{ unreadCounter() }}
-      </button>
-    </div>
-  }
+        <button
+          class="absolute -top-2 -right-3 text-xs text-white bg-indigo-500 w-[18px] h-[18px] rounded-full"
+        >
+          {{ unreadCounter() }}
+        </button>
+      </div>
+      <div class="relative cursor-pointer" routerLink="/message/notification">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="size-6 text-black"
+          [class.text-gray-700]="isScrolled"
+          [class.text-slate-700]="!isScrolled"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5"
+          />
+        </svg>
+
+        <button
+          class="absolute -top-2 -right-3 text-xs text-white bg-indigo-500 w-[18px] h-[18px] rounded-full"
+        >
+          {{ unreadNotificationCounter() }}
+        </button>
+      </div>
+    }
     @if (layout === 'auth' || !checkAuth()) {
       <button
         class="px-8 py-2.5 rounded-full ml-4 transition-all duration-500"
@@ -345,7 +392,7 @@
     } @else {
       <button
         (click)="logout()"
-        class="px-8 py-2.5 rounded-full ml-4 transition-all duration-500"
+        class="px-8 py-2.5 rounded-full ml-1 sm:ml-4 transition-all duration-500"
         [class.text-white]="isScrolled"
         [class.bg-black]="isScrolled"
         [class.bg-white]="!isScrolled"

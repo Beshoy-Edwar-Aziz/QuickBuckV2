@@ -341,6 +341,7 @@ export class Profile implements OnInit {
           this.getJobSeekerById(id!);
         },
       });
+
     } else if (this.mode === 'owner') {
       this.getCurrentJobSeeker();
     }

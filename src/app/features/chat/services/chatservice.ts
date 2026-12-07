@@ -44,6 +44,14 @@ export class Chatservice implements OnDestroy {
       })
     })
   }
+  notify():Observable<any>{
+      return new Observable<any>((subscriber)=>{
+        const handler = (notification:any)=>{subscriber.next(notification)};
+        console.log(handler);
+        this.socket!.on('Application Status Changed',handler);
+        return ()=>this.socket!.off('Application Status Changed',handler);
+      })
+  }
   send(convId:string,text:string){
     this.socket!.emit('message',{convId,text});
   }

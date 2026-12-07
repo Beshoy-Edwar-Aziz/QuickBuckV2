@@ -60,6 +60,11 @@ export class JobproviderService {
      jobId: jobId
     });
   }
+  updateSeekerStatus(status:string,jobSeekerUserId:string):Observable<any>{
+    return this.httpClient.put(`${this.baseUrl}/jobapplicant/updateSeekerStatus?status=${status}`,{
+      jobSeekerUserId:jobSeekerUserId
+    })
+  }
   deleteJobPost(jobId:string):Observable<any>{
     return this.httpClient.delete(`${this.baseUrl}/job/deleteJob/${jobId}`);
   }

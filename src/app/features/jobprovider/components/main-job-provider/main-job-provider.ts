@@ -34,6 +34,7 @@ export class MainJobProvider implements OnInit {
   viewJobSeeker = signal(false);
   seeker = signal({} as jobSeekerArr);
   stat= signal('');
+  seekerStat = signal('');
   confirmJobCreation(data:boolean){
     this.isFormOpen.set(data);
     this.getCurrentJobProviderJobs();
@@ -43,15 +44,30 @@ export class MainJobProvider implements OnInit {
   }
   updateJobStatus(jobId:string,event:Event){
     const status = event.currentTarget as HTMLSelectElement;
-    this.stat.set(status.value);
     this.jobProviderService.updateJobStatus(status.value,jobId)
     .pipe(takeUntilDestroyed(this.destroy))
     .subscribe({
       next:(res)=>{
         this.toastrService.success(res.message,"Success");
+        this.stat.set(res.status);
       },
       error:(err)=>{
         this.toastrService.error(err.error.message,"Error Occured")
+      }
+    })
+  }
+  updateSeekerStatus(jobSeekerUserId:string,event:Event){
+    const status = event.currentTarget as HTMLSelectElement;
+    console.log(status.value);
+    this.jobProviderService.updateSeekerStatus(status.value,jobSeekerUserId)
+    .pipe(takeUntilDestroyed(this.destroy))
+    .subscribe({
+      next:(res)=>{
+        this.toastrService.success(res.message,"Success");
+        this.seekerStat.set(res.status);
+      },
+      error:(err)=>{
+        this.toastrService.error(err.error.message,"Error Occured");
       }
     })
   }
