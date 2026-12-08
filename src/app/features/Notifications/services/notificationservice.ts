@@ -19,6 +19,14 @@ export class Notificationservice {
   getNotifications():Observable<any>{
     return this.httpClient.get(`${this.baseUrl}/notification/getNotifications`);
   }
+  readNotification(notificationId:string):Observable<any>{
+    return this.httpClient.post(`${this.baseUrl}/notification/readNotification`,{
+      notificationId:notificationId
+    })
+  }
+  deleteNotification(notificationId:string):Observable<any>{
+    return this.httpClient.delete(`${this.baseUrl}/notification/deleteNotification/${notificationId}`)
+  }
   refreshInit(){
     this.refreshUnreadNotification();
     this.chatService.notify().subscribe((n)=>{

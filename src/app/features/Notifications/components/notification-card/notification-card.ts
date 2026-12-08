@@ -1,6 +1,9 @@
-import { Component, Input } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 import { Notification } from '../../models/notification';
 import { TimeagoPipe } from '../../../../core/pipes/timeago-pipe';
+import { Notificationservice } from '../../services/notificationservice';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-notification-card',
@@ -8,6 +11,10 @@ import { TimeagoPipe } from '../../../../core/pipes/timeago-pipe';
   templateUrl: './notification-card.html',
   styleUrl: './notification-card.css',
 })
-export class NotificationCard {
+export class NotificationCard  {
   @Input({required:true}) notification!:Notification;
+  @Output() deleteNotification = new EventEmitter<string>();
+  selectNotification(){
+    this.deleteNotification.emit(this.notification._id);
+  }
 }

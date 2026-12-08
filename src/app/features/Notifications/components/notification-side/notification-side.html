@@ -9,6 +9,7 @@
   }
 </span>
 <article
+(click)="openNotification()"
   class="group rounded-2xl border bg-white transition cursor-pointer p-4 border-l-4 border-l-[#0DA89A] border-slate-200 hover:border-[#0DA89A]/60 shadow-2xs"
 >
   <div class="flex flex-wrap items-center gap-3 justify-between">
@@ -43,7 +44,7 @@
       <span class="font-medium text-xs text-slate-400">{{notification.createdAt|timeago}}</span>
     </div>
   </div>
-  <div class="flex justify-between px-3 items-center opacity-0 transition-opacity group-hover:opacity-100">
+  <div class="flex justify-between px-3 mt-3 items-center opacity-0 transition-opacity group-hover:opacity-100">
     <p class="text-[#0B8E82] font-bold text-xs cursor-pointer hover:underline">Mark as unread</p>
     <p class="text-slate-400 text-xs">Archive</p>
   </div>
