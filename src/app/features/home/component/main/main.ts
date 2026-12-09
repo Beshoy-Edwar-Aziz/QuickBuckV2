@@ -37,7 +37,6 @@ export class Main implements OnInit {
     .pipe(takeUntilDestroyed(this.destroy),finalize(()=>this.isLoading.set(false)))
     .subscribe({
       next:(res)=>{
-        console.log(res)
         this.jobs.set(res);
       },
       error:(err)=>{

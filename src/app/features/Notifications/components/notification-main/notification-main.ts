@@ -59,7 +59,6 @@ this.notificationService.getNotifications()
     })
   }
   ngOnInit(): void {
-    console.log(new Date(Date.now()).getDay());
     this.getNotifications()
   }
 }

@@ -96,7 +96,6 @@ export class Jobview implements OnInit {
       formData.append('resume',this.fileInput.value!)
       formData.append('answers',JSON.stringify(this.answerForm.value));
       formData.append('jobId',this.jobId());
-      console.log(this.fileInput.value);
       this.jobSeekerService.applyForJob(formData)
       .pipe(takeUntilDestroyed(this.destroy),finalize(()=>this.isLoading.set(false)))
       .subscribe({
