@@ -12,9 +12,9 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './notification-card.css',
 })
 export class NotificationCard  {
-  @Input({required:true}) notification!:Notification;
+  @Input({required:true}) notification!:Notification|undefined;
   @Output() deleteNotification = new EventEmitter<string>();
   selectNotification(){
-    this.deleteNotification.emit(this.notification._id);
+    this.deleteNotification.emit(this.notification?._id);
   }
 }

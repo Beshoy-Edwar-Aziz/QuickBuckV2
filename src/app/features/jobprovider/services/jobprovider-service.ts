@@ -60,9 +60,10 @@ export class JobproviderService {
      jobId: jobId
     });
   }
-  updateSeekerStatus(status:string,jobSeekerUserId:string):Observable<any>{
+  updateSeekerStatus(status:string,jobSeekerUserId:string,jobId:string):Observable<any>{
     return this.httpClient.put(`${this.baseUrl}/jobapplicant/updateSeekerStatus?status=${status}`,{
-      jobSeekerUserId:jobSeekerUserId
+      jobSeekerUserId:jobSeekerUserId,
+      jobId:jobId
     })
   }
   deleteJobPost(jobId:string):Observable<any>{
@@ -76,5 +77,19 @@ export class JobproviderService {
   }
   getJobSeekerById(jobSeekerId:string):Observable<any>{
     return this.httpClient.get(`${this.baseUrl}/jobseeker/getJobSeeker/${jobSeekerId}`)
+  }
+  interviewSchedule(data:any):Observable<any>{
+    return this.httpClient.post(`${this.baseUrl}/job/interviews/createInterview`,data)
+  }
+  interviewToken(interviewId:string):Observable<any>{
+    return this.httpClient.post(`${this.baseUrl}/job/interviews/createToken/${interviewId}`,{})
+  }
+  getInterviews():Observable<any>{
+    return this.httpClient.get(`${this.baseUrl}/job/interviews/getInterviews`);
+  }
+  endInterview(InterviewId:string,status:string):Observable<any>{
+    return this.httpClient.patch(`${this.baseUrl}/job/interviews/endInterview/${InterviewId}`,{
+      status:status
+    })
   }
 }

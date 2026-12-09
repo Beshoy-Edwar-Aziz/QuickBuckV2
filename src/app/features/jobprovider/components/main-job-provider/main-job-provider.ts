@@ -10,7 +10,8 @@ import { Router, RouterLink } from '@angular/router';
 import { Placeholder } from '../../../../shared/placeholder/placeholder';
 import { finalize, switchMap } from 'rxjs';
 import { Chatservice } from '../../../chat/services/chatservice';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Interview } from '../../models/interview';
 
 @Component({
   selector: 'app-main-job-provider',
@@ -22,6 +23,7 @@ export class MainJobProvider implements OnInit {
   private readonly jobProviderService = inject(JobproviderService);
   private readonly chatService = inject(Chatservice);
   private readonly toastrService = inject(ToastrService);
+  private readonly formBuilder = inject(FormBuilder);
   private readonly reroute = inject(Router);
   private destroy = inject(DestroyRef);
   jobProviderData:WritableSignal<JobProvider> = signal({} as JobProvider);
@@ -29,15 +31,42 @@ export class MainJobProvider implements OnInit {
   isFormOpen:WritableSignal<boolean> = signal(false);
   editJob:WritableSignal<boolean> = signal(false);
   jobId:WritableSignal<string> = signal('');
+  interviews:WritableSignal<Interview[]> = signal([]);
+  interviewForm!:FormGroup;
   unreadMsg = computed(()=>this.chatService.unreadCount())
   isLoading = signal(false);
   viewJobSeeker = signal(false);
   seeker = signal({} as jobSeekerArr);
   stat= signal('');
   seekerStat = signal('');
+  profileView = signal('profile')
   confirmJobCreation(data:boolean){
     this.isFormOpen.set(data);
     this.getCurrentJobProviderJobs();
+  }
+  forminit(){
+    this.interviewForm = this.formBuilder.group({
+      applicationId:this.formBuilder.control('',[Validators.required]),
+      scheduledAt: this.formBuilder.control(new Date(),[Validators.required]),
+      durationMinutes:this.formBuilder.control(30,[Validators.required])
+    })
+  }
+  createInterviewSchedule(applicationId:string){
+    this.interviewForm.patchValue({
+      applicationId:applicationId
+    })
+    if(this.interviewForm.valid){
+      this.jobProviderService.interviewSchedule(this.interviewForm.value)
+      .pipe(takeUntilDestroyed(this.destroy))
+      .subscribe({
+        next:(res)=>{
+          this.viewJobSeeker.set(false);
+        },
+        error:(err)=>{
+          console.log(err);
+        }
+      })
+    }
   }
   updateNewAppCount(jobSeekerId:string,jobId:string){
     this.jobProviderService.updateNewAppCount(jobSeekerId,jobId);
@@ -56,10 +85,10 @@ export class MainJobProvider implements OnInit {
       }
     })
   }
-  updateSeekerStatus(jobSeekerUserId:string,event:Event){
+  updateSeekerStatus(jobSeekerUserId:string,event:Event,jobId:string){
     const status = event.currentTarget as HTMLSelectElement;
     console.log(status.value);
-    this.jobProviderService.updateSeekerStatus(status.value,jobSeekerUserId)
+    this.jobProviderService.updateSeekerStatus(status.value,jobSeekerUserId,jobId)
     .pipe(takeUntilDestroyed(this.destroy))
     .subscribe({
       next:(res)=>{
@@ -96,7 +125,6 @@ export class MainJobProvider implements OnInit {
     .pipe(takeUntilDestroyed(this.destroy),finalize(()=>this.isLoading.set(false)))
     .subscribe({
       next:(res)=>{
-        console.log(res);
         this.jobProviderJobs.set(res);
       },
       error:(err)=>{
@@ -105,7 +133,6 @@ export class MainJobProvider implements OnInit {
     })
   }
   message(jobSeekerId:string) {
-      console.log('yes')
         this.jobProviderService.getJobProviderData().pipe(
           takeUntilDestroyed(this.destroy),
           switchMap((jobProvider: any) => {
@@ -122,13 +149,33 @@ export class MainJobProvider implements OnInit {
         });
 
     }
+    getInterviews(){
+      this.jobProviderService.getInterviews()
+      .pipe(takeUntilDestroyed(this.destroy))
+      .subscribe({
+        next:(res)=>{
+          this.interviews.set(res.interviews);
+        },
+        error:(err)=>{
+          console.log(err);
+        }
+      })
+    }
+    canJoin(i:Interview):boolean{
+      if(i.status!=='scheduled'){
+        return false;
+      }
+      const start = new Date(i.scheduledAt).getTime();
+      const end = start + i.durationMinutes *60*1000;
+      const now  = Date.now();
+      return now>=start -10 *60*1000&&now<=end
+    }
   ngOnInit(): void {
     this.isLoading.set(true);
     this.jobProviderService.getJobProviderData()
     .pipe(takeUntilDestroyed(this.destroy),finalize(()=>this.isLoading.set(false)))
     .subscribe({
       next:(res)=>{
-        console.log(res);
         this.jobProviderData.set(res.jobProvider);
       },
       error:(err)=>{
@@ -136,5 +183,7 @@ export class MainJobProvider implements OnInit {
       }
     })
     this.getCurrentJobProviderJobs();
+    this.forminit();
+    this.getInterviews();
   }
 }

@@ -42,6 +42,7 @@ export interface jobSeekerArr{
   jobSeeker:JobSeeker,
   status:string,
   appliedAt:Date,
+  appId:string,
   resume:{
     fileUrl:string,
     fileName:string

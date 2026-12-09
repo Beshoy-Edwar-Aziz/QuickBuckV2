@@ -1,0 +1,45 @@
+@if (message()) {
+  <p class="text-red-400 font-bold text-sm text-center">{{ message() }}</p>
+}
+<div class="relative mt-30 w-full h-[70dvh] bg-[#111]">
+  <div class="w-full h-full" #remote></div>
+  <video
+    #local
+    autoplay
+    muted
+    playsInline
+    class="absolute w-50 right-3 bottom-3 rounded-xl transform -scale-x-50"
+  ></video>
+</div>
+@if (room) {
+  <div class="flex gap-3 items-center flex-wrap">
+    <button
+      class="bg-[#0DA89A] px-3.5 py-1.5 rounded-xl text-white font-bold text-sm"
+      (click)="toggleMic()"
+    >
+      {{ micOn() ? 'Mute' : 'Unmute' }}
+    </button>
+    <button
+      class="bg-[#0DA89A] px-3.5 py-1.5 rounded-xl text-white font-bold text-sm"
+      (click)="toggleCam()"
+    >
+      {{ camOn() ? 'Camera Off' : 'Camera On' }}
+    </button>
+    <button
+      class="bg-[#0DA89A] px-3.5 py-1.5 rounded-xl text-white font-bold text-sm"
+      (click)="leave()"
+    >
+      Leave
+    </button>
+  </div>
+  <div class="flex justify-end items-center flex-wrap">
+    @if (checkRole() === 'jobprovider') {
+      <button
+        class="bg-[#0DA89A] px-3.5 py-1.5 rounded-xl text-white font-bold text-sm"
+        (click)="endInterview()"
+      >
+        End Interview
+      </button>
+    }
+  </div>
+}

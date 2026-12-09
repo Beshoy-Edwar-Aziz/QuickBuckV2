@@ -4,6 +4,7 @@
       <h1 class="font-bold text-slate-900 text-2xl">Welcome {{ jobProviderData().companyName }}</h1>
       <p class="text-slate-500 text-xs sm:text-sm">Track open roles, review incoming candidates.</p>
     </div>
+
     <div>
       <button
         class="bg-[#0DA89A] text-white border-2 border-[#0DA89A] rounded-full p-2 cursor-pointer hover:bg-[#0B8E82] hover:text-white transition-all"
@@ -13,326 +14,407 @@
       </button>
     </div>
   </section>
-  <section
-    class="flex flex-wrap md:text-base text-sm gap-5 mt-2 bg-[#0DA89A] rounded-xl p-3 text-white font-bold"
-  >
-    <div>
-      <p>{{ jobProviderJobs().newAppCount }} new applications to review</p>
-    </div>
-    <div>
-      <p>{{ unreadMsg() }} unread messages</p>
-    </div>
-  </section>
-  <section [class.grid]="!isLoading()" class="mt-5 grid-cols-1 sm:grid-cols-2 gap-4">
-    @if (isLoading()) {
-      <div class="grid grid-cols-2 gap-5">
-        <app-placeholder view="text"></app-placeholder>
-        <app-placeholder view="text"></app-placeholder>
-      </div>
-    } @else {
-      <div
-        class="p-5 shadow-2xs bg-white border border-slate-200/90 text-[#B8C2B7] rounded-2xl w-full"
+  <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
+    <div class="col-span-8 space-y-4">
+      <section
+        class="flex flex-wrap md:text-base text-sm gap-5 mt-2 bg-[#0DA89A] rounded-xl p-3 text-white font-bold"
       >
-        <div class="flex items-center justify-between">
-          <p class="text-sm font-semibold uppercase">Active Job Posts</p>
-          <div
-            class="w-9 h-9 rounded-xl bg-[#0DA89A]/10 text-[#0B8E82] flex md:flex-row flex-col items-center justify-center"
-          >
-            <svg
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2.2"
-              class="w-4 h-4"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-              ></path>
-            </svg>
-          </div>
+        <div>
+          <p>{{ jobProviderJobs().newAppCount }} new applications to review</p>
         </div>
-        <p class="text-xl font-extrabold text-slate-900 mt-3">{{ jobProviderJobs().jobCount }}</p>
-      </div>
-      <div
-        class="p-5 shadow-2xs bg-white border border-slate-200/90 text-[#B8C2B7] rounded-2xl w-full"
-      >
-        <div class="flex items-center justify-between">
-          <p class="text-sm font-semibold uppercase">Applicants</p>
-          <div
-            class="w-9 h-9 rounded-xl bg-[#0DA89A]/10 text-[#0B8E82] flex items-center justify-center"
-          >
-            <svg
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2.2"
-              class="w-4 h-4"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
-              ></path>
-            </svg>
-          </div>
+        <div>
+          <p>{{ unreadMsg() }} unread messages</p>
         </div>
-        <p class="text-xl font-extrabold text-slate-900 mt-3">
-          {{ jobProviderJobs().applicationCount }}
-        </p>
-      </div>
-    }
-  </section>
-  <section class="bg-white transition rounded-xl p-5 w-full border-2 border-slate-200/90">
-    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Active Job Postings</h2>
-    <p class="text-slate-500 text-xs sm:text-sm">
-      Manage role visibility and filter candidates by opening
-    </p>
-    <div class="space-y-3 px-5 mt-3">
-      @for (job of jobProviderJobs().jobs; track job._id) {
+      </section>
+      <section [class.grid]="!isLoading()" class="mt-5 grid-cols-1 sm:grid-cols-2 gap-4">
         @if (isLoading()) {
-          <div class="grid grid-cols-1">
-            <app-placeholder view="text"></app-placeholder>
-            <app-placeholder view="text"></app-placeholder>
+          <div class="grid grid-cols-2 gap-5">
             <app-placeholder view="text"></app-placeholder>
             <app-placeholder view="text"></app-placeholder>
           </div>
         } @else {
           <div
-            class="rounded-2xl border md:p-4 p-2 transition space-y-3 bg-white border-slate-200/90 hover:border-[#0DA89A]/50"
+            class="p-5 shadow-2xs bg-white border border-slate-200/90 text-[#B8C2B7] rounded-2xl w-full"
           >
-            <div
-              class="flex justify-between sm:items-center sm:gap-0 sm:flex-row flex-col items-start gap-3 relative after:content-[''] after:w-full after:absolute after:bg-slate-200/90 after:h-0.5 after:top-full after:left-0"
-            >
-              <div>
-                <h3 class="mt-2 text-base text-slate-900 font-bold">{{ job.title }}</h3>
-                <span class="text-xs text-slate-500 mb-2 pb-1"
-                  >Cairo,Egypt • Hybrid • Posted {{ job.createdAt | timeago }}</span
+            <div class="flex items-center justify-between">
+              <p class="text-sm font-semibold uppercase">Active Job Posts</p>
+              <div
+                class="w-9 h-9 rounded-xl bg-[#0DA89A]/10 text-[#0B8E82] flex md:flex-row flex-col items-center justify-center"
+              >
+                <svg
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  class="w-4 h-4"
                 >
-              </div>
-              <div class="flex items-center gap-4">
-                <select
-                  (change)="updateJobStatus(job._id, $event)"
-                  [class]="{
-                    'bg-[#0DA89A]/10': job.status === 'active' || stat() === 'active',
-                    'border-[#0DA89A]/30': job.status === 'active' || stat() === 'active',
-                    'text-[#0B8E82]': job.status === 'active' || stat() === 'active',
-                    'bg-amber-50': job.status === 'pause' || stat() === 'pause',
-                    'border-amber-200': job.status === 'pause' || stat() === 'pause',
-                    'text-amber-700': job.status === 'pause' || stat() === 'pause',
-                  }"
-                  class="pr-6 py-1 sm:mb-0 mb-2 rounded-xl border text-xs font-bold focus:outline-none cursor-pointer"
-                >
-                  <option value="active" [selected]="job.status === 'active'">● Active</option>
-                  <option value="pause" [selected]="job.status === 'pause'">❚❚ Paused</option>
-                </select>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  ></path>
+                </svg>
               </div>
             </div>
-            <div class="flex flex-col md:flex-row justify-between gap-5">
-              <div class="flex flex-wrap gap-5 items-center text-[11px] font-semibold">
-                <p class="bg-slate-200 text-slate-700 rounded-xl px-2.5 py-1">
-                  New: {{ job.jobCount[0].newAppPerJob }}
-                </p>
-                <p class="bg-cyan-50 text-cyan-800 rounded-xl px-2.5 py-1">
-                  Total Applicants: {{ job.jobCount[0].noOfApplicants }}
-                </p>
-              </div>
-              <div class="flex items-center text-white gap-5">
-                <button
-                  [disabled]="isLoading()"
-                  [class.bg-gray-500]="isLoading()"
-                  (click)="deleteJob(job._id)"
-                  class="bg-[#0DA89A] p-2 rounded cursor-pointer hover:bg-[#0B8E82] transition-shadow"
+            <p class="text-xl font-extrabold text-slate-900 mt-3">
+              {{ jobProviderJobs().jobCount }}
+            </p>
+          </div>
+          <div
+            class="p-5 shadow-2xs bg-white border border-slate-200/90 text-[#B8C2B7] rounded-2xl w-full"
+          >
+            <div class="flex items-center justify-between">
+              <p class="text-sm font-semibold uppercase">Applicants</p>
+              <div
+                class="w-9 h-9 rounded-xl bg-[#0DA89A]/10 text-[#0B8E82] flex items-center justify-center"
+              >
+                <svg
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  class="w-4 h-4"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="1.5"
-                    stroke="currentColor"
-                    class="size-4"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
-                    />
-                  </svg>
-                </button>
-                <button
-                  [disabled]="isLoading()"
-                  [class.bg-gray-500]="isLoading()"
-                  (click)="confirmEditJob(job._id)"
-                  class="bg-[#0DA89A] p-2 rounded cursor-pointer hover:bg-[#0B8E82] transition-shadow"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="1.5"
-                    stroke="currentColor"
-                    class="size-4"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"
-                    />
-                  </svg>
-                </button>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                  ></path>
+                </svg>
               </div>
             </div>
+            <p class="text-xl font-extrabold text-slate-900 mt-3">
+              {{ jobProviderJobs().applicationCount }}
+            </p>
           </div>
         }
-      } @empty {
-        <div class="p-5 bg-slate-50/70 border-2 rounded-2xl w-full border-dashed border-slate-200">
-          <div class="flex flex-col items-center">
-            <div
-              class="bg-[#E6F6F5] w-12 h-12 rounded-2xl flex justify-center items-center text-[#0B8E82]"
-            >
-              <svg
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-                class="w-6 h-6"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                ></path>
-              </svg>
-            </div>
-            <p class="text-sm font-bold text-slate-900">No Jobs added yet</p>
-            <p class="text-sm text-slate-500 mt-1 text-center md:text-start">
-              Add Jobs to boost your productivity.
-            </p>
-            <button
-              (click)="isFormOpen.set(true)"
-              class="bg-[#0B8E82] px-4 py-0.5 rounded-xl text-white font-bold mt-3 cursor-pointer transition-colors hover:bg-green-900"
-            >
-              + Post A New Job
-            </button>
-          </div>
-        </div>
-      }
-    </div>
-  </section>
-  <section class="bg-white transition rounded-xl p-5 w-full border-2 border-slate-200/90">
-    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Recent Candidates Pipeline</h2>
-    <p class="text-slate-500 text-xs sm:text-sm">
-      Update hiring stages in real time, message applicants.
-    </p>
-    <div class="space-y-3 px-5 mt-3">
-      @for (job of jobProviderJobs().jobs; track job._id) {
-        @for (jobSeeker of job.jobSeeker; track jobSeeker.jobSeeker._id) {
-          @if (isLoading()) {
-            <div class="grid grid-cols-1">
-              <app-placeholder view="text"></app-placeholder>
-              <app-placeholder view="text"></app-placeholder>
-              <app-placeholder view="text"></app-placeholder>
-              <app-placeholder view="text"></app-placeholder>
-            </div>
-          } @else {
-            <div
-              class="rounded-2xl border p-2 sm:p-4 transition space-y-3 bg-white border-slate-200/90 hover:border-[#0DA89A]/50"
-            >
-              <div
-                class="flex justify-between flex-wrap gap-5 items-center relative after:content-[''] after:w-full after:absolute after:bg-slate-200/90 after:h-0.5 after:top-full after:left-0"
-              >
-                <div class="flex flex-wrap gap-5 items-center">
-                  <div
-                    class="uppercase w-11 h-11 rounded-xl text-sm flex items-center justify-center font-bold text-white bg-linear-to-br from-[#0DA89A] to-[#09796F]"
-                  >
-                    {{ jobSeeker.jobSeeker.fullName.slice(0, 2) }}
-                  </div>
-                  <div>
-                    <h3 class="mt-2 text-base text-slate-900 font-bold">
-                      {{ jobSeeker.jobSeeker.fullName }}
-                    </h3>
-                    <span class="text-xs text-slate-500 mb-2 pb-1"
-                      >Applied for <span class="font-bold text-slate-800">{{ job.title }}</span> •
-                      {{ jobSeeker.appliedAt | timeago }}</span
-                    >
-                  </div>
-                </div>
-
-                <select
-                (change)="updateSeekerStatus(jobSeeker.jobSeeker.user,$event)"
-                  [class]="{
-                    'bg-[#0DA89A]/10': jobSeeker.status === 'accepted' || seekerStat() === 'accepted',
-                    'border-[#0DA89A]/30': jobSeeker.status === 'accepted' || seekerStat() === 'accepted',
-                    'text-[#0B8E82]': jobSeeker.status === 'accepted' || seekerStat() === 'accepted',
-                    'bg-amber-50': jobSeeker.status === 'pending' || seekerStat() === 'pending',
-                    'border-amber-200': jobSeeker.status === 'pending' || seekerStat() === 'pending',
-                    'text-amber-700': jobSeeker.status === 'pending' || seekerStat() === 'pending',
-                    'bg-red-300':jobSeeker.status==='rejected' || seekerStat()==='rejected',
-                    'text-red-500':jobSeeker.status === 'rejected' || seekerStat()==='rejected',
-                    'border-red-400':jobSeeker.status === 'rejected' || seekerStat() === 'rejected'
-                  }"
-                  class="pr-6 py-1 sm:mb-0 mb-2 rounded-xl border text-xs font-bold focus:outline-none cursor-pointer"
-                >
-                  <option value="accepted" [selected]="jobSeeker.status === 'accepted'">Accepted</option>
-                  <option value="pending" [selected]="jobSeeker.status === 'pending'">Pending</option>
-                  <option value="rejected" [selected]="jobSeeker.status === 'rejected'">Rejected</option>
-                </select>
-
+      </section>
+      <section class="bg-white transition rounded-xl p-5 w-full border-2 border-slate-200/90">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Active Job Postings</h2>
+        <p class="text-slate-500 text-xs sm:text-sm">
+          Manage role visibility and filter candidates by opening
+        </p>
+        <div class="space-y-3 px-5 mt-3">
+          @for (job of jobProviderJobs().jobs; track job._id) {
+            @if (isLoading()) {
+              <div class="grid grid-cols-1">
+                <app-placeholder view="text"></app-placeholder>
+                <app-placeholder view="text"></app-placeholder>
+                <app-placeholder view="text"></app-placeholder>
+                <app-placeholder view="text"></app-placeholder>
               </div>
-              <div class="flex flex-col md:flex-row justify-between gap-5">
+            } @else {
+              <div
+                class="rounded-2xl border md:p-4 p-2 transition space-y-3 bg-white border-slate-200/90 hover:border-[#0DA89A]/50"
+              >
                 <div
-                  class="grid grid-cols-2 sm:w-1/2 sm:flex flex-col sm:flex-row gap-5 items-center text-[11px] font-semibold"
+                  class="flex justify-between sm:items-center sm:gap-0 sm:flex-row flex-col items-start gap-3 relative after:content-[''] after:w-full after:absolute after:bg-slate-200/90 after:h-0.5 after:top-full after:left-0"
                 >
-                  @for (skill of jobSeeker.jobSeeker.skills; track $index) {
-                    <span
-                      class="capitalize px-2.5 py-0.5 rounded-md bg-slate-50 border border-slate-200/90 text-[11px] font-medium text-slate-600"
+                  <div>
+                    <h3 class="mt-2 text-base text-slate-900 font-bold">{{ job.title }}</h3>
+                    <span class="text-xs text-slate-500 mb-2 pb-1"
+                      >Cairo,Egypt • Hybrid • Posted {{ job.createdAt | timeago }}</span
                     >
-                      {{ skill }}
-                    </span>
-                  }
-                </div>
-                <div class="flex flex-wrap items-center text-white gap-5">
-                  <button
-                    [disabled]="isLoading()"
-                    [class.bg-gray-500]="isLoading()"
-                    (click)="message(jobSeeker.jobSeeker._id)"
-                    class="flex gap-2 items-center translate hover:border-[#0DA89A]/50 hover:bg-slate-50 justify-center px-3 text-xs font-bold text-slate-700 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition-shadow"
-                  >
-                    <svg
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="2.2"
-                      class="w-3.5 h-3.5 text-[#0DA89A]"
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <select
+                      (change)="updateJobStatus(job._id, $event)"
+                      [class]="{
+                        'bg-[#0DA89A]/10': job.status === 'active' || stat() === 'active',
+                        'border-[#0DA89A]/30': job.status === 'active' || stat() === 'active',
+                        'text-[#0B8E82]': job.status === 'active' || stat() === 'active',
+                        'bg-amber-50': job.status === 'pause' || stat() === 'pause',
+                        'border-amber-200': job.status === 'pause' || stat() === 'pause',
+                        'text-amber-700': job.status === 'pause' || stat() === 'pause',
+                      }"
+                      class="pr-6 py-1 sm:mb-0 mb-2 rounded-xl border text-xs font-bold focus:outline-none cursor-pointer"
                     >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                      ></path>
-                    </svg>
-                    Message
-                  </button>
-                  <button
-                    [disabled]="isLoading()"
-                    [class.bg-gray-500]="isLoading()"
-                    (click)="updateNewAppCount(jobSeeker.jobSeeker._id, job._id)"
-                    (click)="viewJobSeeker.set(!viewJobSeeker())"
-                    (click)="seeker.set(jobSeeker)"
-                    class="bg-[#0DA89A] p-2 rounded-xl text-xs font-bold cursor-pointer hover:bg-[#0B8E82] transition-shadow"
-                  >
-                    Review Profile
-                  </button>
+                      <option value="active" [selected]="job.status === 'active'">● Active</option>
+                      <option value="pause" [selected]="job.status === 'pause'">❚❚ Paused</option>
+                    </select>
+                  </div>
                 </div>
+                <div class="flex flex-col md:flex-row justify-between gap-5">
+                  <div class="flex flex-wrap gap-5 items-center text-[11px] font-semibold">
+                    <p class="bg-slate-200 text-slate-700 rounded-xl px-2.5 py-1">
+                      New: {{ job.jobCount[0].newAppPerJob }}
+                    </p>
+                    <p class="bg-cyan-50 text-cyan-800 rounded-xl px-2.5 py-1">
+                      Total Applicants: {{ job.jobCount[0].noOfApplicants }}
+                    </p>
+                  </div>
+                  <div class="flex items-center text-white gap-5">
+                    <button
+                      [disabled]="isLoading()"
+                      [class.bg-gray-500]="isLoading()"
+                      (click)="deleteJob(job._id)"
+                      class="bg-[#0DA89A] p-2 rounded cursor-pointer hover:bg-[#0B8E82] transition-shadow"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                        class="size-4"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
+                        />
+                      </svg>
+                    </button>
+                    <button
+                      [disabled]="isLoading()"
+                      [class.bg-gray-500]="isLoading()"
+                      (click)="confirmEditJob(job._id)"
+                      class="bg-[#0DA89A] p-2 rounded cursor-pointer hover:bg-[#0B8E82] transition-shadow"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                        class="size-4"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          } @empty {
+            <div
+              class="p-5 bg-slate-50/70 border-2 rounded-2xl w-full border-dashed border-slate-200"
+            >
+              <div class="flex flex-col items-center">
+                <div
+                  class="bg-[#E6F6F5] w-12 h-12 rounded-2xl flex justify-center items-center text-[#0B8E82]"
+                >
+                  <svg
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    class="w-6 h-6"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                </div>
+                <p class="text-sm font-bold text-slate-900">No Jobs added yet</p>
+                <p class="text-sm text-slate-500 mt-1 text-center md:text-start">
+                  Add Jobs to boost your productivity.
+                </p>
+                <button
+                  (click)="isFormOpen.set(true)"
+                  class="bg-[#0B8E82] px-4 py-0.5 rounded-xl text-white font-bold mt-3 cursor-pointer transition-colors hover:bg-green-900"
+                >
+                  + Post A New Job
+                </button>
               </div>
             </div>
           }
-        }
-      }
-    </div>
-  </section>
+        </div>
+      </section>
+      <section class="bg-white transition rounded-xl p-5 w-full border-2 border-slate-200/90">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+          Recent Candidates Pipeline
+        </h2>
+        <p class="text-slate-500 text-xs sm:text-sm">
+          Update hiring stages in real time, message applicants.
+        </p>
+        <div class="space-y-3 px-5 mt-3">
+          @for (job of jobProviderJobs().jobs; track job._id) {
+            @for (jobSeeker of job.jobSeeker; track jobSeeker.jobSeeker._id) {
+              @if (isLoading()) {
+                <div class="grid grid-cols-1">
+                  <app-placeholder view="text"></app-placeholder>
+                  <app-placeholder view="text"></app-placeholder>
+                  <app-placeholder view="text"></app-placeholder>
+                  <app-placeholder view="text"></app-placeholder>
+                </div>
+              } @else {
+                <div
+                  class="rounded-2xl border p-2 sm:p-4 transition space-y-3 bg-white border-slate-200/90 hover:border-[#0DA89A]/50"
+                >
+                  <div
+                    class="flex justify-between flex-wrap gap-5 items-center relative after:content-[''] after:w-full after:absolute after:bg-slate-200/90 after:h-0.5 after:top-full after:left-0"
+                  >
+                    <div class="flex flex-wrap gap-5 items-center">
+                      <div
+                        class="uppercase w-11 h-11 rounded-xl text-sm flex items-center justify-center font-bold text-white bg-linear-to-br from-[#0DA89A] to-[#09796F]"
+                      >
+                        {{ jobSeeker.jobSeeker.fullName.slice(0, 2) }}
+                      </div>
+                      <div>
+                        <h3 class="mt-2 text-base text-slate-900 font-bold">
+                          {{ jobSeeker.jobSeeker.fullName }}
+                        </h3>
+                        <span class="text-xs text-slate-500 mb-2 pb-1"
+                          >Applied for
+                          <span class="font-bold text-slate-800">{{ job.title }}</span> •
+                          {{ jobSeeker.appliedAt | timeago }}</span
+                        >
+                      </div>
+                    </div>
 
+                    <select
+                      (change)="updateSeekerStatus(jobSeeker.jobSeeker.user, $event, job._id)"
+                      [class]="{
+                        'bg-[#0DA89A]/10':
+                          jobSeeker.status === 'accepted' || seekerStat() === 'accepted',
+                        'border-[#0DA89A]/30':
+                          jobSeeker.status === 'accepted' || seekerStat() === 'accepted',
+                        'text-[#0B8E82]':
+                          jobSeeker.status === 'accepted' || seekerStat() === 'accepted',
+                        'bg-amber-50': jobSeeker.status === 'pending' || seekerStat() === 'pending',
+                        'border-amber-200':
+                          jobSeeker.status === 'pending' || seekerStat() === 'pending',
+                        'text-amber-700':
+                          jobSeeker.status === 'pending' || seekerStat() === 'pending',
+                        'bg-red-300':
+                          jobSeeker.status === 'rejected' || seekerStat() === 'rejected',
+                        'text-red-500':
+                          jobSeeker.status === 'rejected' || seekerStat() === 'rejected',
+                        'border-red-400':
+                          jobSeeker.status === 'rejected' || seekerStat() === 'rejected',
+                      }"
+                      class="pr-6 py-1 sm:mb-0 mb-2 rounded-xl border text-xs font-bold focus:outline-none cursor-pointer"
+                    >
+                      <option value="accepted" [selected]="jobSeeker.status === 'accepted'">
+                        Accepted
+                      </option>
+                      <option value="pending" [selected]="jobSeeker.status === 'pending'">
+                        Pending
+                      </option>
+                      <option value="rejected" [selected]="jobSeeker.status === 'rejected'">
+                        Rejected
+                      </option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col md:flex-row justify-between gap-5">
+                    <div
+                      class="grid grid-cols-2 sm:w-1/2 sm:flex flex-col flex-wrap sm:flex-row gap-5 items-center text-[11px] font-semibold"
+                    >
+                      @for (skill of jobSeeker.jobSeeker.skills; track $index) {
+                        <span
+                          class="capitalize px-2.5 py-0.5 rounded-md bg-slate-50 border border-slate-200/90 text-[11px] font-medium text-slate-600"
+                        >
+                          {{ skill }}
+                        </span>
+                      }
+                    </div>
+                    <div class="flex flex-wrap items-center text-white gap-5">
+                      <button
+                        [disabled]="isLoading()"
+                        [class.bg-gray-500]="isLoading()"
+                        (click)="message(jobSeeker.jobSeeker._id)"
+                        class="flex gap-2 items-center translate hover:border-[#0DA89A]/50 hover:bg-slate-50 justify-center px-3 text-xs font-bold text-slate-700 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition-shadow"
+                      >
+                        <svg
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          stroke-width="2.2"
+                          class="w-3.5 h-3.5 text-[#0DA89A]"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                          ></path>
+                        </svg>
+                        Message
+                      </button>
+                      <button
+                        [disabled]="isLoading()"
+                        [class.bg-gray-500]="isLoading()"
+                        (click)="updateNewAppCount(jobSeeker.jobSeeker._id, job._id)"
+                        (click)="viewJobSeeker.set(!viewJobSeeker())"
+                        (click)="seeker.set(jobSeeker)"
+                        class="bg-[#0DA89A] p-2 rounded-xl text-xs font-bold cursor-pointer hover:bg-[#0B8E82] transition-shadow"
+                      >
+                        Review Profile
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              }
+            }
+          }
+        </div>
+      </section>
+    </div>
+    <div class="col-span-4">
+      <section class="bg-white transition rounded-xl p-5 w-full border-2 border-slate-200/90">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Interviews</h2>
+        <p class="text-slate-500 text-xs sm:text-sm">
+          Manage your interviews and talk to your candidates live through video call
+        </p>
+        <div class="space-y-3 px-5 mt-3">
+          @for (i of interviews(); track i._id) {
+            <div class="flex justify-around items-center flex-wrap gap-3 border border-slate-200 p-4 rounded-2xl">
+              <p>{{ i.job.title }}</p>
+              @if (canJoin(i)) {
+                <button
+                  [routerLink]="'/message/interview/' + i._id"
+                  class="bg-[#0DA89A] transition-colors hover:bg-[#0B8E82] cursor-pointer px-3.5 py-1.5 rounded-xl text-white font-bold text-sm"
+                >
+                  Join Interview
+                </button>
+              } @else {
+                <button
+                  class="bg-gray-500 transition-colors cursor-pointer px-3.5 py-1.5 rounded-xl text-white font-bold text-sm"
+                >
+                  Interview Ended
+                </button>
+                <p class="text-slate-700 font-semibold text-xs">{{ i.scheduledAt | timeago }}</p>
+              }
+            </div>
+          } @empty {
+            <div
+              class="p-5 bg-slate-50/70 border-2 rounded-2xl w-full border-dashed border-slate-200"
+            >
+              <div class="flex flex-col items-center">
+                <div
+                  class="bg-[#E6F6F5] w-12 h-12 rounded-2xl flex justify-center items-center text-[#0B8E82]"
+                >
+                  <svg
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    class="w-6 h-6"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                </div>
+                <p class="text-sm font-bold text-slate-900">No Interviews added yet</p>
+                <p class="text-sm text-slate-500 mt-1 text-center md:text-start">
+                  Interview your future candidates.
+                </p>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
   @if (isFormOpen()) {
     @if (editJob()) {
       <app-create-job-form
@@ -379,7 +461,16 @@
         </div>
       </section>
       <div class="flex items-center px-4 gap-3">
-        <p class="bg-[#0B8E82] text-white text-xs rounded-2xl font-bold px-3 py-1.5">
+        <p
+          (click)="profileView.set('profile')"
+          [class]="{
+            'bg-[#0B8E82]': profileView() === 'profile',
+            'text-white': profileView() === 'profile',
+            'bg-white': profileView() !== 'profile',
+            'text-slate-700': profileView() !== 'profile',
+          }"
+          class="cursor-pointer text-xs rounded-2xl font-bold px-3 py-1.5"
+        >
           Profile & Screening
         </p>
         <p
@@ -388,57 +479,107 @@
         >
           Visit User Profile
         </p>
+        @if (seeker().status === 'accepted' || seekerStat() === 'accepted') {
+          <p
+            [class]="{
+              'bg-[#0B8E82]': profileView() === 'schedule',
+              'text-white': profileView() === 'schedule',
+              'bg-white': profileView() !== 'schedule',
+              'text-slate-700': profileView() !== 'schedule',
+            }"
+            (click)="profileView.set('schedule')"
+            class="cursor-pointer text-xs rounded-2xl font-bold px-3 py-1.5"
+          >
+            Schedule Interview
+          </p>
+        }
       </div>
-      <section class="bg-white transition p-5 w-full border-2 border-slate-200/90">
-        <div
-          class="rounded-2xl border border-[#0DA89A]/30 bg-[#0DA89A]/5 p-4 flex flex-wrap items-center justify-between"
-        >
-          <div class="flex items-center gap-3">
-            <div
-              class="uppercase w-11 h-11 rounded-xl text-sm flex items-center justify-center font-bold text-white bg-linear-to-br from-[#0DA89A] to-[#09796F]"
-            >
-              PDF
-            </div>
-            <div>
-              <p class="text-slate-700 font-bold text-lg">
-                {{ seeker().resume.fileName.split('/')[1] }}
-              </p>
-              <p class="text-[11px] text-slate-500">Verified Resume</p>
-            </div>
-          </div>
-          <a [href]="seeker().resume.fileUrl">
-            <button
-              type="button"
-              class="px-3.5 cursor-pointer py-2 rounded-xl bg-white hover:bg-slate-50 transition border border-slate-200 text-xs font-bold text-[#0B8E82]"
-            >
-              ↓ Download CV
-            </button>
-          </a>
-        </div>
-        <div class="pt-3">
-          <p class="font-extrabold text-slate-500 text-sm">Verified Skills</p>
-          <div class="grid grid-cols-2 md:flex flex-wrap items-center gap-4 mt-3">
-            @for (skill of seeker().jobSeeker.skills; track $index) {
-              <span
-                class="capitalize px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold"
+      @if (profileView() === 'profile') {
+        <section class="bg-white transition p-5 w-full border-2 border-slate-200/90">
+          <div
+            class="rounded-2xl border border-[#0DA89A]/30 bg-[#0DA89A]/5 p-4 flex flex-wrap items-center justify-between"
+          >
+            <div class="flex items-center gap-5">
+              <div
+                class="uppercase w-11 h-11 rounded-xl text-sm flex items-center justify-center font-bold text-white bg-linear-to-br from-[#0DA89A] to-[#09796F]"
               >
-                {{ skill }}
-              </span>
-            }
-          </div>
-          <p class="text-[#0B8E82] font-semibold text-sm py-2">Screening Question Responses</p>
-          <div class="space-y-3">
-            @for (answer of seeker().answers; track answer.questionId) {
-              <div class="p-4 rounded-2xl border border-slate-200/90 bg-slate-50/70 space-y-1.5">
-                <p class="text-slate-900 text-xs font-bold">
-                  {{ $index + 1 }} . {{ answer.questionTitle }}
-                </p>
-                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">{{ answer.answer }}</p>
+                PDF
               </div>
-            }
+              <div>
+                <p class="text-slate-700 font-bold text-sm">
+                  {{ seeker().resume.fileName.split('/')[1] }}
+                </p>
+                <p class="text-[11px] text-slate-500">Verified Resume</p>
+              </div>
+            </div>
+            <a [href]="seeker().resume.fileUrl">
+              <button
+                type="button"
+                class="px-3.5 cursor-pointer py-2 rounded-xl bg-white hover:bg-slate-50 transition border border-slate-200 text-xs font-bold text-[#0B8E82]"
+              >
+                ↓ Download CV
+              </button>
+            </a>
           </div>
-        </div>
-      </section>
+          <div class="pt-3">
+            <p class="font-extrabold text-slate-500 text-sm">Verified Skills</p>
+            <div class="grid grid-cols-2 md:flex flex-wrap items-center gap-4 mt-3">
+              @for (skill of seeker().jobSeeker.skills; track $index) {
+                <span
+                  class="capitalize px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold"
+                >
+                  {{ skill }}
+                </span>
+              }
+            </div>
+            <p class="text-[#0B8E82] font-semibold text-sm py-2">Screening Question Responses</p>
+            <div class="space-y-3">
+              @for (answer of seeker().answers; track answer.questionId) {
+                <div class="p-4 rounded-2xl border border-slate-200/90 bg-slate-50/70 space-y-1.5">
+                  <p class="text-slate-900 text-xs font-bold">
+                    {{ $index + 1 }} . {{ answer.questionTitle }}
+                  </p>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    {{ answer.answer }}
+                  </p>
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      } @else if (profileView() === 'schedule') {
+        <section class="bg-white transition p-5 w-full border-2 border-slate-200/90">
+          <h2 class="font-bold text-slate-800 text-xl my-2">Schedule Interview</h2>
+          <form
+            [formGroup]="interviewForm"
+            (ngSubmit)="createInterviewSchedule(seeker().appId)"
+            class="flex flex-col gap-3"
+          >
+            <label for="scheduledAt" class="mb-2">
+              <input
+                type="datetime-local"
+                formControlName="scheduledAt"
+                placeholder="Schedule Date"
+                class="w-full rounded-xl border border-[#0DA89A]"
+              />
+            </label>
+            <label for="durationMinutes" class="mb-2">
+              <input
+                type="number"
+                formControlName="durationMinutes"
+                placeholder="Interview Duration"
+                class="w-full rounded-xl border border-[#0DA89A]"
+              />
+            </label>
+            <button
+              type="submit"
+              class="transition-colors rounded-2xl px-3.5 py-1.5 bg-[#0DA89A] text-white font-bold text-sm hover:bg-[#066d65]"
+            >
+              Schedule Interview
+            </button>
+          </form>
+        </section>
+      }
     </div>
   }
 </main>

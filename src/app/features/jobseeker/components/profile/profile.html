@@ -254,7 +254,7 @@
                   </p>
                 }
               </div>
-              <div class="flex md:flex-row  flex-wrap items-center gap-3 justify-between">
+              <div class="flex md:flex-row flex-wrap items-center gap-3 justify-between">
                 <div class="flex gap-3 items-center">
                   <p class="text-slate-800 font-medium text-sm">{{ exp.companyName }}</p>
                   <p class="text-slate-400">.</p>
@@ -298,7 +298,7 @@
           @for (edu of education(); track edu._id) {
             <div class="md:pl-14 pl-5 bg-slate-100 rounded-xl py-2">
               <div>
-                <div class="flex md:flex-row flex-col gap-3 md:justify-between  md:items-start">
+                <div class="flex md:flex-row flex-col gap-3 md:justify-between md:items-start">
                   <div class="flex gap-2">
                     <svg
                       class="w-7 h-7 text-[#0DA89A] bg-slate-100 shadow rounded-lg p-1"
@@ -348,7 +348,7 @@
         </div>
         <div class="relative space-y-5 rounded-xl">
           @if (checkRole() === 'jobseeker') {
-            <div class="flex sm:flex-row flex-col  items-center gap-3">
+            <div class="flex sm:flex-row flex-col items-center gap-3">
               <input
                 #skill
                 id="skills"
@@ -396,6 +396,40 @@
           </ul>
         </div>
       </section>
+      @if (mode === 'owner') {
+        <section class="p-4 md:col-span-1 rounded-3xl mb-2 md:mb-0 shadow-lg">
+          <div class="flex justify-between">
+            <div class="flex flex-col">
+              <h2 class="text-xl font-bold">Interviews</h2>
+              <p class="text-xs text-slate-400">Your list of your upcoming interviews</p>
+            </div>
+          </div>
+          <div class="space-y-4">
+            @for (i of interviews(); track i._id) {
+              <div
+                class="flex justify-around items-center flex-wrap gap-3 border border-slate-200 p-4 rounded-2xl"
+              >
+                <p>{{ i.job.title }}</p>
+                @if (canJoin(i)) {
+                  <button
+                    [routerLink]="'/message/interview/' + i._id"
+                    class="bg-[#0DA89A] transition-colors hover:bg-[#0B8E82] cursor-pointer px-3.5 py-1.5 rounded-xl text-white font-bold text-sm"
+                  >
+                    Join Interview
+                  </button>
+                } @else {
+                  <button
+                    class="bg-gray-500 transition-colors cursor-pointer px-3.5 py-1.5 rounded-xl text-white font-bold text-sm"
+                  >
+                    Interview Ended
+                  </button>
+                  <p class="text-slate-700 font-semibold text-xs">{{ i.scheduledAt | timeago }}</p>
+                }
+              </div>
+            }
+          </div>
+        </section>
+      }
     </div>
   </div>
   @if (addExp()) {

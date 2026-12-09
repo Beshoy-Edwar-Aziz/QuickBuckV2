@@ -15,7 +15,7 @@ import { JobseekerService } from '../../services/jobseekerservice';
 import { Education, Jobseeker, WorkExperience } from '../../models/jobseeker';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { JobproviderService } from '../../../jobprovider/services/jobprovider-service';
 import { AppliedJob } from '../../models/job-applied';
 import { DatePipe, formatDate } from '@angular/common';
@@ -26,9 +26,11 @@ import { Chatservice } from '../../../chat/services/chatservice';
 import { JobProvider } from '../../../jobprovider/models/jobprovider';
 import { switchMap } from 'rxjs';
 import { Daterangepicker } from '../../../../core/Directives/daterangepicker';
+import { Interview } from '../../../jobprovider/models/interview';
+import { TimeagoPipe } from '../../../../core/pipes/timeago-pipe';
 @Component({
   selector: 'app-profile',
-  imports: [DatePipe, ReactiveFormsModule,Daterangepicker],
+  imports: [DatePipe, ReactiveFormsModule,Daterangepicker,TimeagoPipe,RouterLink],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
@@ -50,6 +52,7 @@ export class Profile implements OnInit {
   jobSeeker: WritableSignal<Jobseeker> = signal({} as Jobseeker);
   jobProvider: WritableSignal<JobProvider> = signal({} as JobProvider);
   appliedJobs: WritableSignal<[AppliedJob]> = signal([] as any);
+  interviews:WritableSignal<Interview[]> = signal([]);
   workExperience: WritableSignal<[WorkExperience]> = signal([] as any);
   education: WritableSignal<[Education]> = signal([] as any);
   jobId: WritableSignal<string> = signal('');
@@ -333,6 +336,27 @@ export class Profile implements OnInit {
       this.shareBtn.nativeElement.innerText = 'Share';
     }, 1000);
   }
+   getInterviews(){
+      this.jobProviderService.getInterviews()
+      .pipe(takeUntilDestroyed(this.destroy))
+      .subscribe({
+        next:(res)=>{
+          this.interviews.set(res.interviews);
+        },
+        error:(err)=>{
+          console.log(err);
+        }
+      })
+    }
+    canJoin(i:Interview):boolean{
+      if(i.status!=='scheduled'){
+        return false;
+      }
+      const start = new Date(i.scheduledAt).getTime();
+      const end = start + i.durationMinutes *60*1000;
+      const now  = Date.now();
+      return now>=start -10 *60*1000&&now<=end
+    }
   ngOnInit(): void {
     if (this.mode === 'viewer') {
       this.router.paramMap.subscribe({
@@ -344,6 +368,7 @@ export class Profile implements OnInit {
 
     } else if (this.mode === 'owner') {
       this.getCurrentJobSeeker();
+      this.getInterviews();
     }
   }
 
