@@ -11,7 +11,14 @@ export interface Job{
   postedBy:string,
   jobProvider: jobProvider[],
   requiredSkills:string[],
-  questions:Questions[]
+  questions:Questions[],
+  category: string
+  jobType: string
+  workMode: string
+  location: string
+  salaryMin: number
+  salaryMax: number
+  salaryCurrency: string
 }
 export interface Questions{
   _id:string,

@@ -4,7 +4,17 @@
 @import 'tailwindcss/utilities.css';
 /* You can add global styles to this file, and also import other style files */
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap&family=Geist:wght@100..900&display=swap');
-
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900
+           outline-none transition placeholder:text-slate-400
+           focus:border-[#0DA89A] focus:ring-4 focus:ring-[#0DA89A]/15;
+  }
+}
+@theme{
+  --color-branded:#0DA89A !important;
+  --color-branded-dark:#0b8f83 !important;
+}
 .plus-jakarta-sans {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-optical-sizing: auto;

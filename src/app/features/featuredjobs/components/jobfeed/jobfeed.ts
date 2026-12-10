@@ -33,6 +33,7 @@ export class Jobfeed implements OnInit {
     .pipe(takeUntilDestroyed(this.destroy),finalize(()=>this.isLoading.set(false)))
     .subscribe({
       next:(res)=>{
+        console.log(res);
         this.jobs.set(res);
         const lastPage = Math.ceil(res.total/5)
         this.lastPage.set(lastPage);

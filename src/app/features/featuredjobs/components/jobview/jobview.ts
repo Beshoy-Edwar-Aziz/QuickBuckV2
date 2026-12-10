@@ -14,10 +14,11 @@ import { Footer } from '../../../../shared/footer/footer';
 import { JobseekerService } from '../../../jobseeker/services/jobseekerservice';
 import { ToastrService } from 'ngx-toastr';
 import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { TitleCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-jobview',
-  imports: [Jobcard,TimeagoPipe,Placeholder,Navbar,Footer,RouterLink,ReactiveFormsModule],
+  imports: [Jobcard,TimeagoPipe,Placeholder,Navbar,Footer,RouterLink,ReactiveFormsModule,TitleCasePipe],
   templateUrl: './jobview.html',
   styleUrl: './jobview.css',
 })
@@ -37,6 +38,7 @@ export class Jobview implements OnInit {
   applyToJob = signal(false);
   layout = signal('');
   isUserLogged = signal(false);
+  isDragged = signal(false);
   answerForm!:FormGroup;
   fileInput = new FormControl('',[Validators.required]);
   booleanAnswer = signal('');
@@ -61,6 +63,28 @@ export class Jobview implements OnInit {
         console.log(err);
       }
     })
+  }
+  onDrag(event:DragEvent){
+    event.stopPropagation();
+    event.preventDefault();
+    this.isDragged.set(true);
+  }
+  onDragLeave(event:DragEvent){
+    event.stopPropagation();
+    event.preventDefault();
+    this.isDragged.set(false);
+  }
+  onDrop(event:any){
+    event.stopPropagation();
+    event.preventDefault();
+    this.isDragged.set(false);
+    if (event.dataTransfer?.files && event.dataTransfer?.files.length > 0) {
+      const file = event.dataTransfer?.files[0];
+
+      this.fileInput.patchValue(file);
+      this.fileInput.updateValueAndValidity();
+      this.resumeName.set(file.name);
+    }
   }
   setAnswer(event:Event,index:number){
     const button = event.currentTarget as HTMLButtonElement;

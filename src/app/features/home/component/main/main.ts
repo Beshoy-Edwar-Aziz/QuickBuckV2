@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { Navbar } from '../../../../shared/navbar/navbar';
 import { Footer } from '../../../../shared/footer/footer';
 import { AuthService } from '../../../../core/auth/services/authservice';
@@ -11,9 +11,10 @@ import { RouterLink } from '@angular/router';
 import { Jobcard } from '../../../featuredjobs/components/jobcard/jobcard';
 import { Placeholder } from '../../../../shared/placeholder/placeholder';
 import { finalize } from 'rxjs';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 @Component({
   selector: 'app-main',
-  imports: [Navbar,Footer,TimeagoPipe,RouterLink,Jobcard,Placeholder],
+  imports: [Navbar,Footer,TimeagoPipe,RouterLink,Jobcard,Placeholder,ReactiveFormsModule],
   templateUrl: './main.html',
   styleUrl: './main.css',
 })
@@ -25,6 +26,9 @@ export class Main implements OnInit {
   jobs:WritableSignal<Jobjobprovider> = signal({} as Jobjobprovider);
   showJobFeed = signal(false);
   isLoading:WritableSignal<boolean> = signal(false);
+  search = new FormControl('',{nonNullable:true})
+  popularTags = ['Remote','Developer','Design','Marketing'];
+  previewJobs = computed(()=>this.jobs().jobs.slice(0,3))
   checkUserAuthAndRole(){
     if(this.authService.getToken()){
       const user:any = jwtDecode(this.authService.getToken()!);

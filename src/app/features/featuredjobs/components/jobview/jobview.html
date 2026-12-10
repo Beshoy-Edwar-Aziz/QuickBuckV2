@@ -1,80 +1,126 @@
 <app-navbar [layout]="layout()"></app-navbar>
 <div class="content">
-  <main [class.flex]="!isLoading()" class="flex-col md:flex-row gap-3 mt-30 px-3">
+  <main class="mx-auto max-w-6xl px-4 pb-16 pt-28 lg:px-8">
     @if (isLoading()) {
-      <div class="grid grid-cols-4">
-        <div class="col-span-1">
+      <div class="grid grid-cols-1 sm:grid-cols-12 col-span-full gap-6">
+        <div class="lg:col-span-8">
           <app-placeholder view="card"></app-placeholder>
         </div>
-        <div class="col-span-3">
+        <div class="lg:col-span-4">
           <app-placeholder view="card"></app-placeholder>
         </div>
       </div>
     } @else {
-      <section class="md:block flex items-center flex-col">
-        <app-jobcard viewState="home" [job]="job()" [showBtn]="showBtn"></app-jobcard>
-        @if (checkRole() === 'jobseeker') {
-          <div class="flex w-full justify-center">
-            <button
-              (click)="openJob()"
-              [disabled]="isLoading()"
-              [class.bg-gray-500]="isLoading()"
-              [class.bg-[#0DA89A]]="!isLoading()"
-              class="w-full mt-3 cursor-pointer border-2 border-[#0DA89A] text-white p-2 hover:text-black hover:bg-transparent transition-colors"
-            >
-              Apply
-            </button>
-          </div>
-        } @else {
-          @if (checkRole() !== 'jobprovider') {
-            <button
-              (click)="isUserLogged.set(true)"
-              [disabled]="isLoading()"
-              [class.bg-gray-500]="isLoading()"
-              [class.bg-[#0DA89A]]="!isLoading()"
-              class="w-full mt-3 cursor-pointer border-2 border-[#0DA89A] text-white p-2 hover:text-black hover:bg-transparent transition-colors"
-            >
-              Apply
-            </button>
-          }
-        }
-      </section>
-      <section class="w-full md:m-0 my-5">
-        <div class="shadow-2xl p-5">
-          <div class="flex flex-wrap items-center justify-between">
-            <h2 class="text-3xl font-bold">{{ job().title }}</h2>
-            <span>{{ job().createdAt | timeago }}</span>
-          </div>
-          <p class="mt-3">{{ job().description }}</p>
-          <h3 class="text-xl font-semibold my-1">Required Skills</h3>
-          <ul class="flex flex-wrap gap-3">
-            @for (skill of job().requiredSkills; track $index) {
-              <li class="p-2 bg-slate-100 text-slate-500 rounded-lg">{{ skill }}</li>
-            }
-          </ul>
+      <header class="flex flex-wrap items-center gap-4">
+        <img
+          [src]="job().jobProvider[0].imgProfile.url"
+          [alt]="job().jobProvider[0].companyName"
+          class="shrink-0 size-16 rounded-2xl object-cover ring-1 ring-slate-200"
+        />
+        <div class="min-w-0 flex-1">
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            {{ job().title }}
+          </h1>
+          <p class="mt-1 text-sm text-slate-500">
+            {{ job().jobProvider[0].companyName }} <span aria-hidden="true" class="mx-1">·</span>
+            {{ job().createdAt | timeago }}
+          </p>
         </div>
-      </section>
+        <span class="rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-700"
+          >{{job().jobType??"full-time"|titlecase}}</span
+        >
+      </header>
+      <div class="mt-8 grid gap-6 lg:grid-cols-12">
+        <div
+          class="space-y-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-8"
+        >
+          <section>
+            <h2 class="text-lg font-semibold text-slate-900">About the role</h2>
+            <p class="mt-3 whitespace-pre-line leading-relaxed text-slate-600">
+              {{ job().description }}
+            </p>
+          </section>
+          <section>
+            <h2 class="text-lg font-semibold text-slate-900">Required skills</h2>
+            <ul class="mt-3 flex flex-wrap gap-3">
+              @for (skill of job().requiredSkills; track $index) {
+                <li class="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700">
+                  {{ skill }}
+                </li>
+              }
+            </ul>
+          </section>
+        </div>
+        <aside class="lg:col-span-4">
+          <div
+            class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:sticky lg:top-24"
+          >
+            @if (checkRole() !== 'jobprovider') {
+              <div class="fixed z-10 -bottom-3 inset-x-0 border-t border-slate-200 bg-white p-4 lg:static lg:border-0 lg:bg-transparent lg:p-0">
+              <button
+                type="button"
+                (click)="checkRole() === 'jobseeker' ? openJob() : isUserLogged.set(true)"
+                [disabled]="isLoading()"
+                class="w-full bg-[#0DA89A] rounded-xl px-5 py-3 font-semibold cursor-pointer border-2 border-[#0DA89A] text-white hover:bg-[#0b8f83] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0DA89A] transition"
+              >
+                Apply Now
+              </button>
+              </div>
+            }
+            <dl class="space-y-2">
+              <div class="flex justify-between">
+                <dt class="text-slate-500">Company</dt>
+                <dd class="font-medium text-slate-900">{{ job().jobProvider[0].companyName }}</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-slate-500">Created At</dt>
+                <dd class="font-medium text-slate-900">{{ job().createdAt | timeago }}</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-slate-500">Job type</dt>
+                <dd class="font-medium text-slate-900">{{job().jobType??"full-time"|titlecase}}</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
     }
     @if (isUserLogged()) {
-      <div class="bg-black/50 w-full h-screen fixed -translate-1/2 top-1/2 left-1/2">
-        <section
-          class="fixed top-1/2 left-1/2 -translate-1/2 flex flex-col items-center justify-center  max-w-5xl w-full text-center rounded-2xl py-20 md:py-24 bg-[url('https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/banners/image-1.png')] bg-cover bg-center bg-no-repeat"
+      <div
+        class="inset-0 z-50 fixed grid place-items-center bg-slate-900/50 p-4 backdrop-blur-sm"
+        (click)="isUserLogged.set(false)"
+      >
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="login-title"
+          (click)="$event.stopPropagation()"
+          class="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-xl"
         >
-          <h1 class="text-2xl md:text-3xl font-medium text-white max-w-2xl">
-            Empower Your Future With Infinite Possibilties. Here in QuickBuck
-          </h1>
-          <div class="h-0.75 w-32 my-1 bg-linear-to-l from-transparent to-indigo-600"></div>
-          <p class="text-sm md:text-base text-white max-w-xl">
-            Leverage Your Skills & Experience To Reach Your Future Job
+          <h2 class="text-xl font-semibold text-slate-900">Sign in to apply</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Create a free QuickBuck account to apply and track your applications.
           </p>
+          <div class="mt-6 flex gap-3">
+            <a
+              routerLink="/auth/login"
+              class="flex-1 rounded-xl bg-[#0DA89A] px-4 py-2.5 font-semibold text-white hover:bg-[#0b8f83]"
+              >log in</a
+            >
+            <a
+              routerLink="/auth/signup"
+              class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 font-semibold text-slate-700 hover:bg-slate-50"
+              >Sign up</a
+            >
+          </div>
           <button
+            type="button"
             (click)="isUserLogged.set(false)"
-            routerLink="/auth/login"
-            class="px-8 py-2.5 mt-4 text-sm bg-linear-to-r from-indigo-600 to-violet-500 hover:scale-105 transition duration-300 text-white rounded-full"
+            class="mt-4 text-sm text-slate-500 hover:text-slate-700"
           >
-            Get Started
+            Not now
           </button>
-        </section>
+        </div>
       </div>
     }
     @if (applyToJob()) {
@@ -172,6 +218,11 @@
           <h2 class="font-extrabold text-slate-900 text-lg">1. Resume</h2>
           <p class="font-light text-slate-500 text-sm mt-0.5">Upload your latest CV.</p>
           <div
+            (dragover)="onDrag($event)"
+            (dragleave)="onDragLeave($event)"
+            (drop)="onDrop($event)"
+            [class.border-blue-500]="isDragged()"
+            [class.bg-blue-50]="isDragged()"
             class="rounded-2xl border-2 border-dashed p-6 text-center transition bg-slate-50/80 border-slate-300 hover:bg-[#0DA89A]/[0.03] hover:border-[#0DA89A]"
           >
             <div
@@ -217,7 +268,8 @@
             2. Screening Questions & Final Review
           </h2>
           <p class="font-light text-slate-500 text-sm mt-0.5">
-            Answer TechCorp’s role-specific questions and review your application before submitting.
+            Answer {{ job().jobProvider[0].companyName }} role-specific questions and review your
+            application before submitting.
           </p>
           <form [formGroup]="answerForm" (ngSubmit)="applyForJob()">
             <div formArrayName="answers" class="space-y-2.5">
@@ -245,11 +297,11 @@
                       type="text"
                       formControlName="answer"
                       placeholder="Your Answer..."
-                      class="rounded-xl text-sm"
+                      class="field"
                     />
                   } @else if (job().questions[i].questionType === 'select') {
-                    <select formControlName="answer" class="rounded-xl text-sm">
-                      <option disabled selected>Select Option</option>
+                    <select formControlName="answer" class="field">
+                      <option value="" disabled>Select an option</option>
                       @for (opt of job().questions[i].options; track $index) {
                         <option [value]="opt">{{ opt }}</option>
                       }
@@ -304,12 +356,12 @@
             </div>
             <div class="flex justify-end">
               <button
-                [disabled]="answerForm.invalid && fileInput.invalid"
-                [class.opacity-50]="answerForm.invalid && fileInput.invalid"
+                [disabled]="answerForm.invalid || fileInput.invalid || !resumeName() ||isLoading()"
+                [class.opacity-50]="answerForm.invalid || fileInput.invalid || !resumeName() || isLoading()"
                 type="submit"
                 class="flex items-center justify-center gap-1 font-bold text-sm p-2 rounded-lg border-2 border-[#0DA89A] mt-3 text-white bg-[#0DA89A] cursor-pointer hover:bg-white hover:text-black transition-colors"
               >
-                Submit Application
+              {{isLoading()?'Submitting':'Submit Application'}}
                 <svg
                   fill="none"
                   viewBox="0 0 24 24"

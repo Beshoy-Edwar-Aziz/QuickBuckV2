@@ -4,10 +4,11 @@ import { JobproviderService } from '../../services/jobprovider-service';
 import { takeUntil } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ToastrService } from 'ngx-toastr';
+import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-create-job-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,TitleCasePipe],
   templateUrl: './create-job-form.html',
   styleUrl: './create-job-form.css',
 })
@@ -22,6 +23,9 @@ export class CreateJobForm implements OnInit{
   createJobForm!:FormGroup;
   skills:WritableSignal<string[]> = signal([]);
   skillInput = new FormControl();
+  categories = ['development', 'design', 'marketing', 'finance', 'sales', 'support', 'other'];
+  jobType = ['full-time','part-time','contract','internship','freelance'];
+  workMode = ['onsite','remote','hybrid'];
   get skillsArray():FormArray{
     return this.createJobForm.get('requiredSkills') as FormArray;
   }
@@ -66,7 +70,14 @@ export class CreateJobForm implements OnInit{
       requiredSkills:this.formBuilder.array([
       ]),
       questions:this.formBuilder.array([
-      ])
+      ]),
+      jobType:this.formBuilder.control('',[Validators.required]),
+      category:this.formBuilder.control('',[Validators.required]),
+      salaryMin:this.formBuilder.control(0),
+      salaryMax:this.formBuilder.control(0),
+      salaryCurrency:this.formBuilder.control('',{nonNullable:true}),
+      location:this.formBuilder.control('',{nonNullable:true}),
+      workMode:this.formBuilder.control('',[Validators.required])
     })
     if(this.isEdit()){
       this.jobProviderService.getJobById(this.jobId())

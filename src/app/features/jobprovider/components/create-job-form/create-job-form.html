@@ -6,9 +6,11 @@
       [formGroup]="createJobForm"
       (ngSubmit)="confirmEditJobPost(jobId())"
     >
-       <div class="flex justify-between items-center">
-      <h2 class="text-2xl font-semibold  text-center text-gray-800">Edit Job Form</h2>
-      <button class="text-slate-800 font-bold cursor-pointer" (click)="confirmCloseForm()">X</button>
+      <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-semibold text-center text-gray-800">Edit Job Form</h2>
+        <button class="text-slate-800 font-bold cursor-pointer" (click)="confirmCloseForm()">
+          X
+        </button>
       </div>
       <label for="title">Title</label>
       <input
@@ -70,13 +72,15 @@
   <div class="bg-black/50 h-dvh w-full fixed top-0 left-0 z-50" (click)="confirmCloseForm()">
     <form
       (click)="$event.stopPropagation()"
-      class="fixed top-1/2 left-1/2 space-y-3 -translate-x-1/2 h-screen overflow-auto -translate-y-1/2 w-full bg-slate-200 text-gray-500 md:p-6 p-4 text-left text-sm rounded-lg shadow-lg"
+      class="fixed top-1/2 left-1/2 space-y-3 -translate-x-1/2 h-screen overflow-auto -translate-y-1/2 w-full bg-[#F8FAFC] text-gray-500 md:p-6 p-4 text-left text-sm rounded-lg shadow-lg"
       [formGroup]="createJobForm"
       (ngSubmit)="confirmCreateJobPost()"
     >
       <div class="flex justify-between items-center">
-      <h2 class="text-2xl font-semibold  text-center text-gray-800">Create Job Form</h2>
-      <button class="text-slate-800 font-bold cursor-pointer" (click)="confirmCloseForm()">X</button>
+        <h2 class="text-2xl font-semibold text-center text-gray-800">Create Job Form</h2>
+        <button class="text-slate-800 font-bold cursor-pointer" (click)="confirmCloseForm()">
+          X
+        </button>
       </div>
       <section class="bg-white rounded-xl p-5 border-2 border-slate-200/90">
         <div class="flex items-center gap-4 mb-3">
@@ -86,15 +90,61 @@
             <p class="text-xs font-light">Core details candidates see first in the job feed</p>
           </div>
         </div>
-        <label for="title">Title*</label>
-        <input
-          formControlName="title"
-          id="title"
-          class="mb-2 w-full border mt-1 border-gray-500/30 outline-none rounded p-2"
-          type="text"
-          placeholder="Enter your job title.."
-          required
-        />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-3 items-center">
+          <div>
+            <label for="title" class="font-semibold text-slate-800">Title*</label>
+            <input
+              formControlName="title"
+              id="title"
+              class="field"
+              type="text"
+              placeholder="Enter your job title.."
+              required
+            />
+          </div>
+          <div>
+            <label for="category" class="font-semibold text-slate-800">Category*</label>
+            <select id="category" class="field" formControlName="category">
+              <option value="" disabled>Select an option</option>
+              @for (category of categories; track category) {
+                <option [value]="category">{{ category | titlecase }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center py-3">
+          <div>
+            <label for="workMode" class="font-semibold text-slate-800">Work mode*</label>
+            <select id="workMode" class="field" formControlName="workMode">
+              <option value="" disabled>Select an option</option>
+              @for (mode of workMode; track mode) {
+                <option [value]="mode">{{ mode | titlecase }}</option>
+              }
+            </select>
+          </div>
+          <div>
+            <label for="location" class="font-semibold text-slate-800">Location(City/Region)</label>
+            <input
+              formControlName="location"
+              id="location"
+              class="field"
+              type="text"
+              placeholder="e.g. Cairo,Egypt, EMEA Remote"
+              required
+            />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center py-3">
+          <div>
+            <label for="workMode" class="font-semibold text-slate-800">Employment type*</label>
+            <select id="workMode" class="field" formControlName="jobType">
+              <option value="" disabled>Select an option</option>
+              @for (type of jobType; track type) {
+                <option [value]="type">{{ type | titlecase }}</option>
+              }
+            </select>
+          </div>
+        </div>
       </section>
       <section class="bg-white rounded-xl p-5 border-2 border-slate-200/90">
         <div class="flex items-center gap-4 mb-3">
@@ -200,6 +250,25 @@
             <p class="text-xs font-light">
               Transparent salary ranges attract 3x more qualified applicants
             </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center py-3">
+          <div>
+            <label for="workMode" class="font-semibold text-slate-800">Currency</label>
+            <select id="workMode" class="field" formControlName="currency">
+              <option value="" disabled>Select an option</option>
+              <option value="EGP">EGP</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </div>
+          <div>
+            <label for="salaryMin" class="font-semibold text-slate-800">Minimum salary</label>
+            <input type="number" formControlName="salaryMin" id="salaryMin" class="field">
+          </div>
+          <div>
+            <label for="salaryMax" class="font-semibold text-slate-800">Maximum salary</label>
+            <input type="number" id="salaryMax" formControlName="salaryMax" class="field">
           </div>
         </div>
       </section>

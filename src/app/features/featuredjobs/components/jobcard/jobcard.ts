@@ -2,10 +2,11 @@ import { Component, computed, Input, signal, WritableSignal } from '@angular/cor
 import { Job, Jobjobprovider } from '../../../jobprovider/models/jobjobprovider';
 import { TimeagoPipe } from '../../../../core/pipes/timeago-pipe';
 import { RouterLink } from '@angular/router';
+import { TitleCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-jobcard',
-  imports: [TimeagoPipe,RouterLink],
+  imports: [TimeagoPipe,RouterLink,TitleCasePipe],
   templateUrl: './jobcard.html',
   styleUrl: './jobcard.css',
 })

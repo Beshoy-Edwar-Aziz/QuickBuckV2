@@ -15,7 +15,14 @@ export interface JobArr {
     status:string,
     jobCount: [JobCount],
     jobSeeker:[jobSeekerArr],
-    questions:Questions[]
+    questions:Questions[],
+    category: string
+  jobType: string
+  workMode: string
+  location: string
+  salaryMin: number
+  salaryMax: number
+  salaryCurrency: string
 }
 export interface Questions{
   _id:string,
