@@ -47,7 +47,7 @@ export class MainJobProvider implements OnInit {
   forminit(){
     this.interviewForm = this.formBuilder.group({
       applicationId:this.formBuilder.control('',[Validators.required]),
-      scheduledAt: this.formBuilder.control(new Date(),[Validators.required]),
+      scheduledAt: this.formBuilder.control('',[Validators.required]),
       durationMinutes:this.formBuilder.control(30,[Validators.required])
     })
   }
@@ -56,11 +56,21 @@ export class MainJobProvider implements OnInit {
       applicationId:applicationId
     })
     if(this.interviewForm.valid){
-      this.jobProviderService.interviewSchedule(this.interviewForm.value)
+      const raw = this.interviewForm.value;
+      const when  = new Date(raw.scheduledAt);
+      if(isNaN(when.getTime())){
+        return ;
+      }
+      const payload={
+        ...raw,
+        scheduledAt:when.toISOString()
+      }
+      this.jobProviderService.interviewSchedule(payload)
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe({
         next:(res)=>{
           this.viewJobSeeker.set(false);
+          this.getInterviews();
         },
         error:(err)=>{
           console.log(err);
@@ -165,6 +175,7 @@ export class MainJobProvider implements OnInit {
       if(i.status!=='scheduled'){
         return false;
       }
+      
       const start = new Date(i.scheduledAt).getTime();
       const end = start + i.durationMinutes *60*1000;
       const now  = Date.now();
