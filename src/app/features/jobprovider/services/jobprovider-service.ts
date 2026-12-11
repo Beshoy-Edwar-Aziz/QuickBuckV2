@@ -24,14 +24,17 @@ export class JobproviderService {
       }
     })
   }
-  getJobs(page:number,query:string=''):Observable<any>{
-    return this.httpClient.get(`${this.baseUrl}/job/jobs?page=${page}&search=${query}`);
+  getJobs(page:number,query:string='',category:string=''):Observable<any>{
+    return this.httpClient.get(`${this.baseUrl}/job/jobs?page=${page}&search=${query}&cat=${category}`);
   }
   getJobProviderById(jobProviderId:string):Observable<any>{
     return this.httpClient.get(`${this.baseUrl}/getJobProvider/${jobProviderId}`)
   }
   getJobProviderData():Observable<any>{
     return this.httpClient.get(`${this.baseUrl}/jobprovider/getJobProvider`);
+  }
+  getCategories():Observable<any>{
+    return this.httpClient.get(`${this.baseUrl}/job/categories/getCount`);
   }
   getCurrentProviderJobs():Observable<any>{
     return this.httpClient.get(`${this.baseUrl}/job/getCurrentProviderJobs`);

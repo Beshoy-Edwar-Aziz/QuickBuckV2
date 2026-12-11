@@ -29,7 +29,7 @@ export class Jobfeed implements OnInit {
   currentPage = computed(()=>this.jobProviderService.currentPage());
   lastPage = signal(1);
   searchInput = new FormControl('');
-  getJobs(search:string=''){
+  getJobs(){
     this.isLoading.set(true);
     this.jobProviderService.getJobs(this.currentPage())
     .pipe(takeUntilDestroyed(this.destroy),finalize(()=>this.isLoading.set(false)))
@@ -46,7 +46,6 @@ export class Jobfeed implements OnInit {
     })
   }
   ngOnInit(): void {
-    this.getJobs();
     this.layout.set(this.authService.checkRole());
     this.searchInput.valueChanges.pipe(
       debounceTime(500),
@@ -63,13 +62,15 @@ export class Jobfeed implements OnInit {
       }
     })
     this.activatedRoute.queryParamMap.pipe(takeUntilDestroyed(this.destroy),
+    debounceTime(0),
     switchMap((value)=>{
-      console.log(value.get('q'))
-      return this.jobProviderService.getJobs(1,value.get('q')!)
+
+      return this.jobProviderService.getJobs(1,value.get('q')??'',value.get('cat')??'')
     }))
     .subscribe({
       next:(res)=>{
         this.jobs.set(res)
+
       },
       error:(err)=>{
         console.log(err);

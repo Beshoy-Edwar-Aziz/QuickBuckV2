@@ -26,6 +26,12 @@
     } @else {
       @for (job of jobs().jobs; track job._id) {
         <app-jobcard viewState="feed" [job]="job" [showBtn]="showJobFeed"></app-jobcard>
+      }@empty{
+          <p
+            class="col-span-full rounded-2xl border border-dashed border-slate-300 py-16 text-center text-slate-500"
+          >
+            No jobs posted yet. Check back soon!
+          </p>
       }
       <div class="flex justify-center pb-3">
       <div class="flex items-center justify-center gap-5 w-full max-w-80 text-gray-500 font-medium">
