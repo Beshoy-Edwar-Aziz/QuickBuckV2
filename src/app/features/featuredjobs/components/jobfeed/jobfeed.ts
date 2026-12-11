@@ -9,6 +9,7 @@ import { AuthService } from '../../../../core/auth/services/authservice';
 import { Navbar } from '../../../../shared/navbar/navbar';
 import { Footer } from '../../../../shared/footer/footer';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-jobfeed',
@@ -19,6 +20,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 export class Jobfeed implements OnInit {
   private readonly jobProviderService = inject(JobproviderService);
   private readonly authService = inject(AuthService);
+  private readonly activatedRoute = inject(ActivatedRoute);
   private destroy = inject(DestroyRef);
   jobs:WritableSignal<Jobjobprovider> = signal({} as Jobjobprovider);
   showJobFeed = signal(true);
@@ -55,6 +57,19 @@ export class Jobfeed implements OnInit {
     ).subscribe({
       next:(res)=>{
         this.jobs.set(res);
+      },
+      error:(err)=>{
+        console.log(err);
+      }
+    })
+    this.activatedRoute.queryParamMap.pipe(takeUntilDestroyed(this.destroy),
+    switchMap((value)=>{
+      console.log(value.get('q'))
+      return this.jobProviderService.getJobs(1,value.get('q')!)
+    }))
+    .subscribe({
+      next:(res)=>{
+        this.jobs.set(res)
       },
       error:(err)=>{
         console.log(err);
