@@ -1,405 +1,213 @@
-<nav
-  class="fixed top-0 left-0 bg-black w-full flex items-center justify-between px-4 md:px-16 lg:px-24 xl:px-32 transition-all duration-500 z-50"
-  [class.bg-white/80]="isScrolled"
-  [class.shadow-md]="isScrolled"
-  [class.text-gray-700]="isScrolled"
-  [class.backdrop-blur-lg]="isScrolled"
-  [class.py-3]="isScrolled"
-  [class.md:py-4]="isScrolled"
-  [class.py-4]="!isScrolled"
-  [class.md:py-6]="!isScrolled"
+<header
+  class="fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300"
+  [class]="
+    isScrolled()
+      ? 'border-slate-200 bg-white/80 shadow-sm backdrop-blur-lg'
+      : 'border-transparent bg-white'
+  "
 >
-  <!-- Logo -->
-  <a class="flex w-10 h-10" routerLink="/home">
-    <img src="/images/last.svg" class="w-full" alt="Quickbuck" />
-  </a>
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <!-- Logo -->
+    <a class="flex items-center" routerLink="/home">
+      <img src="/images/last.svg" class="w-auto h-9" alt="Quickbuck" />
+    </a>
 
-  <!-- Desktop Nav -->
-  @if (checkRole() === 'jobseeker') {
-    <div class="hidden md:flex items-center gap-4 lg:gap-8">
-      <a
-        routerLink="/home"
-        class="group flex flex-col gap-0.5 cursor-pointer"
-        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-        [class.text-gray-700]="isScrolled"
-        [class.text-white]="!isScrolled"
-      >
-        Home
-      </a>
-      <a
-        routerLink="/jobfeed"
-        class="group flex flex-col gap-0.5 cursor-pointer"
-        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-        [class.text-gray-700]="isScrolled"
-        [class.text-white]="!isScrolled"
-      >
-        Feed
-      </a>
-      <a
-        routerLink="/jobseeker/profile"
-        class="group flex flex-col gap-0.5 cursor-pointer"
-        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-        [class.text-gray-700]="isScrolled"
-        [class.text-white]="!isScrolled"
-      >
-        Profile
-        <!-- <div
-                class="h-0.5 w-0 group-hover:w-full transition-all duration-300"
-                [class.bg-gray-700]="isScrolled"
-                [class.bg-white]="!isScrolled"
-              ></div> -->
-      </a>
-    </div>
-  }
-  @if (checkRole() === 'jobprovider') {
-    <div class="hidden md:flex items-center gap-4 lg:gap-8">
-      <a
-        routerLink="/home"
-        class="group flex flex-col gap-0.5 cursor-pointer"
-        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-        [class.text-gray-700]="isScrolled"
-        [class.text-white]="!isScrolled"
-      >
-        Home
-      </a>
-      <a
-        routerLink="/jobfeed"
-        class="group flex flex-col gap-0.5 cursor-pointer"
-        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-        [class.text-gray-700]="isScrolled"
-        [class.text-white]="!isScrolled"
-      >
-        Feed
-      </a>
-      <a
-        routerLink="/jobprovider/main"
-        class="group flex flex-col gap-0.5 cursor-pointer"
-        routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-        [class.text-gray-700]="isScrolled"
-        [class.text-white]="!isScrolled"
-      >
-        Dashboard
-        <!-- <div
-                class="h-0.5 w-0 group-hover:w-full transition-all duration-300"
-                [class.bg-gray-700]="isScrolled"
-                [class.bg-white]="!isScrolled"
-              ></div> -->
-      </a>
-    </div>
-  }
+    <!-- Desktop Nav -->
+    <ul class="hidden items-center gap-1 md:flex">
+      @for(l of navLinks;track l.path){
+        <li>
+          <a [routerLink]="l.path" routerLinkActive="bg-teal-50 !text-branded"
+          class="rounded-full px-4 py-2 text-sm font-medium text-slate-600 transition hover:text-branded">{{l.label}}</a>
+        </li>
+      }
+    </ul>
+    <!-- Desktop Right -->
+    <div class="hidden md:flex items-center gap-2">
+      @if (layout === 'auth' || !checkAuth()) {
 
-  <!-- Desktop Right -->
-  @if (layout === 'auth' || !checkAuth()) {
-    <div class="hidden md:flex items-center gap-4">
-      <!-- <svg
-            class="h-6 w-6 text-white transition-all duration-500"
-            [class.invert]="isScrolled"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
+        <a
+          class="px-4 py-2 text-sm font-semibold text-slate-700 rounded-full hover:bg-slate-100"
+          routerLink="/auth/login"
+        >
+          Login
+        </a>
+        <a
+          class="px-5 py-2 bg-branded text-sm font-semibold text-white hover:bg-branded-dark rounded-full"
+          routerLink="/auth/signup"
+        >
+          Sign Up
+        </a>
+      } @else {
+        @if (checkRole() === 'jobseeker' || checkRole() === 'jobprovider') {
+          <a
+            class="relative grid size-10 place-items-center rounded-full text-slate-600 hover:bg-slate-100"
+            routerLink="/message/inbox"
           >
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg> -->
-      <button
-        class="px-8 py-2.5 rounded-full ml-4 transition-all duration-500"
-        routerLink="/auth/login"
-        routerLinkActive="invert-[.25]"
-        [class.text-white]="isScrolled"
-        [class.bg-black]="isScrolled"
-        [class.bg-white]="!isScrolled"
-        [class.text-black]="!isScrolled"
-      >
-        Login
-      </button>
-      <button
-        class="px-8 py-2.5 rounded-full ml-4 transition-all for duration-500"
-        routerLink="/auth/signup"
-        routerLinkActive="invert-[.25]"
-        [class.text-white]="isScrolled"
-        [class.bg-black]="isScrolled"
-        [class.bg-white]="!isScrolled"
-        [class.text-black]="!isScrolled"
-      >
-        Sign Up
-      </button>
-    </div>
-  } @else {
-    <div class="hidden md:flex items-center gap-6">
-      @if (checkRole() === 'jobseeker' || checkRole() === 'jobprovider') {
-        <div class="relative cursor-pointer mt-2" routerLink="/message/inbox">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="size-6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+              />
+            </svg>
+
+            <span
+              class="absolute right-0.5 top-0.5 grid size-4.5 place-items-center rounded-full bg-branded text-[10px] font-semibold text-white"
+            >
+              {{ unreadCounter() }}
+            </span>
+          </a>
+          <a
+            class="relative grid size-10 place-items-center rounded-full text-slate-600 hover:bg-slate-100"
+            routerLink="/message/notification"
+            aria-label="Notifications"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="size-6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5"
+              />
+            </svg>
+
+            <button
+              class="absolute right-0.5 top-0.5 grid size-4.5 place-items-center rounded-full bg-branded text-[10px] font-semibold text-white"
+            >
+              {{ unreadNotificationCounter() }}
+            </button>
+          </a>
+        }
+
+        <button
+          (click)="logout()"
+          class="grid size-10 place-items-center rounded-full text-slate-600 hover:bg-slate-100"
+          type="button"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
             stroke-width="1.5"
             stroke="currentColor"
-            class="size-6 text-white"
-            [class.text-gray-700]="isScrolled"
-            [class.text-white]="!isScrolled"
+            class="size-5"
           >
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
-              d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+              d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15"
             />
           </svg>
-
-          <button
-            class="absolute -top-2 -right-3 text-xs text-white bg-teal-500 w-[18px] h-[18px] rounded-full"
-          >
-            {{ unreadCounter() }}
-          </button>
-        </div>
-        <div class="relative cursor-pointer mt-2" routerLink="/message/notification">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="currentColor"
-          class="size-6 text-white"
-          [class.text-gray-700]="isScrolled"
-          [class.text-white]="!isScrolled"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5"
-          />
-        </svg>
-
-        <button
-          class="absolute -top-2 -right-3 text-xs text-white bg-teal-500 w-[18px] h-[18px] rounded-full"
-        >
-          {{ unreadNotificationCounter() }}
         </button>
-      </div>
       }
-      <!-- <svg
-            class="h-6 w-6 text-white transition-all duration-500"
-            [class.invert]="isScrolled"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg> -->
-      <button
-        (click)="logout()"
-        class="px-4 py-2.5 rounded-full ml-4 transition-all cursor-pointer duration-500"
-        [class.text-white]="isScrolled"
-        [class.bg-black]="isScrolled"
-        [class.bg-white]="!isScrolled"
-        [class.text-black]="!isScrolled"
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button
+      type="button"
+      aria-label="Log out"
+      class="grid size-10 place-items-center rounded-full text-slate-700 hover:bg-slate-100 md:hidden"
+    >
+      <svg
+        (click)="isMenuOpen.set(!isMenuOpen())"
+        class="h-6 w-6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="currentColor"
-          class="size-5"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15m-3 0-3-3m0 0 3-3m-3 3H15"
-          />
+        <line x1="4" y1="6" x2="20" y2="6" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="18" x2="20" y2="18" />
+      </svg>
+    </button>
+  </nav>
+</header>
+@if (isMenuOpen()) {
+  <!-- Mobile Menu -->
+  <div
+    class="fixed inset-0 z-50 bg-white p-6 md:hidden"
+    role="dialog"
+    [class.translate-x-0]="isMenuOpen()"
+    [class.-translate-x-full]="!isMenuOpen()"
+    animate.enter="fade-in"
+    animate.leave="fade-out"
+  >
+    <div class="flex items-center justify-between">
+      <img src="/images/last.svg" alt="QuickBuck" class="h-9 w-auto" />
+      <button
+        class="grid size-10 place-items-center rounded-full hover:bg-slate-100"
+        (click)="isMenuOpen.set(false)"
+      >
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
     </div>
-  }
 
-  <!-- Mobile Menu Button -->
-  <div class="flex items-center md:ms-0 ms-5 gap-3 md:hidden">
-    <svg
-      (click)="isMenuOpen = !isMenuOpen"
-      class="h-6 w-6 cursor-pointer text-white"
-      [class.invert]="isScrolled"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      viewBox="0 0 24 24"
-    >
-      <line x1="4" y1="6" x2="20" y2="6" />
-      <line x1="4" y1="12" x2="20" y2="12" />
-      <line x1="4" y1="18" x2="20" y2="18" />
-    </svg>
-  </div>
-
-  <!-- Mobile Menu -->
-  <div
-    class="fixed top-0 left-0 w-full h-screen bg-white text-base flex flex-col md:hidden items-center justify-center gap-6 font-medium text-gray-800 transition-all duration-500"
-    [class.translate-x-0]="isMenuOpen"
-    [class.-translate-x-full]="!isMenuOpen"
-  >
-    <button class="absolute top-4 right-4" (click)="isMenuOpen = false">
-      <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <line x1="18" y1="6" x2="6" y2="18" />
-        <line x1="6" y1="6" x2="18" y2="18" />
-      </svg>
-    </button>
-
-    @if (checkRole() === 'jobseeker') {
-      <div class="flex flex-col items-center justify-center gap-4 lg:gap-8">
-        <a
-          routerLink="/home"
-          class="group flex flex-col gap-0.5 cursor-pointer"
-          routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-          [class.text-gray-700]="isScrolled"
-          [class.text-slate-700]="!isScrolled"
-        >
-          Home
-        </a>
-        <a
-          routerLink="/jobfeed"
-          class="group flex flex-col gap-0.5 cursor-pointer"
-          routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-          [class.text-gray-700]="isScrolled"
-          [class.text-slate-700]="!isScrolled"
-        >
-          Feed
-        </a>
-        <a
-          routerLink="/jobseeker/profile"
-          class="group flex flex-col gap-0.5 cursor-pointer"
-          routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-          [class.text-gray-700]="isScrolled"
-          [class.text-slate-700]="!isScrolled"
-        >
-          Profile
-          <!-- <div
-                class="h-0.5 w-0 group-hover:w-full transition-all duration-300"
-                [class.bg-gray-700]="isScrolled"
-                [class.bg-white]="!isScrolled"
-              ></div> -->
-        </a>
-      </div>
-    }
-    @if (checkRole() === 'jobprovider') {
-      <div class="flex flex-col items-center justify-center gap-4 lg:gap-8">
-        <a
-          routerLink="/home"
-          class="group flex flex-col gap-0.5 cursor-pointer"
-          routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-          [class.text-gray-700]="isScrolled"
-          [class.text-slate-700]="!isScrolled"
-        >
-          Home
-        </a>
-        <a
-          routerLink="/jobfeed"
-          class="group flex flex-col gap-0.5 cursor-pointer"
-          routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-          [class.text-gray-700]="isScrolled"
-          [class.text-slate-700]="!isScrolled"
-        >
-          Feed
-        </a>
-        <a
-          routerLink="/jobprovider/main"
-          class="group flex flex-col gap-0.5 cursor-pointer"
-          routerLinkActive="bg-[#0DA89A] p-2 rounded-full"
-          [class.text-gray-700]="isScrolled"
-          [class.text-slate-700]="!isScrolled"
-        >
-          Dashboard
-          <!-- <div
-                class="h-0.5 w-0 group-hover:w-full transition-all duration-300"
-                [class.bg-gray-700]="isScrolled"
-                [class.bg-white]="!isScrolled"
-              ></div> -->
-        </a>
-      </div>
-    }
-    @if (checkRole() === 'jobseeker' || checkRole() === 'jobprovider') {
-      <div class="relative cursor-pointer" routerLink="/message/inbox">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="currentColor"
-          class="size-6 text-black"
-          [class.text-gray-700]="isScrolled"
-          [class.text-slate-700]="!isScrolled"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
-          />
-        </svg>
-
+    <ul class="mt-8 space-y-1">
+      @for (l of navLinks; track l.path) {
+        <li>
+          <a
+            [routerLink]="l.path"
+            routerLinkActive="bg-teal-50 !text-branded"
+            (click)="isMenuOpen.set(false)"
+            class="block rounded-xl px-4 py-3 text-lg font-medium text-slate-700"
+            >{{ l.label }}</a
+          >
+        </li>
+      }
+    </ul>
+    <div class="mt-8 flex flex-col gap-3">
+      @if (layout === 'auth' || !checkAuth()) {
         <button
-          class="absolute -top-2 -right-3 text-xs text-white bg-teal-500 w-[18px] h-[18px] rounded-full"
+          (click)="isMenuOpen.set(false)"
+          class="rounded-xl border border-slate-300 px-4 py-3 text-center font-semibold text-slate-700"
+          routerLink="/auth/login"
         >
-          {{ unreadCounter() }}
+          Log in
         </button>
-      </div>
-      <div class="relative cursor-pointer" routerLink="/message/notification">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="currentColor"
-          class="size-6 text-black"
-          [class.text-gray-700]="isScrolled"
-          [class.text-slate-700]="!isScrolled"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5"
-          />
-        </svg>
-
         <button
-          class="absolute -top-2 -right-3 text-xs text-white bg-teal-500 w-[18px] h-[18px] rounded-full"
+          (click)="isMenuOpen.set(false)"
+          class="rounded-xl bg-branded px-4 py-3 text-center font-semibold text-white"
+          routerLink="/auth/signup"
         >
-          {{ unreadNotificationCounter() }}
+          Sign Up
         </button>
-      </div>
-    }
-    @if (layout === 'auth' || !checkAuth()) {
-      <button
-        class="px-8 py-2.5 rounded-full ml-4 transition-all duration-500"
-        routerLink="/auth/login"
-        routerLinkActive="invert-[.25]"
-        [class.text-white]="isScrolled"
-        [class.bg-black]="isScrolled"
-        [class.bg-white]="!isScrolled"
-        [class.text-black]="!isScrolled"
-      >
-        Login
-      </button>
-      <button
-        class="px-8 py-2.5 rounded-full ml-4 transition-all for duration-500"
-        routerLink="/auth/signup"
-        routerLinkActive="invert-[.25]"
-        [class.text-white]="isScrolled"
-        [class.bg-black]="isScrolled"
-        [class.bg-white]="!isScrolled"
-        [class.text-black]="!isScrolled"
-      >
-        Sign Up
-      </button>
-    } @else {
-      <button
-        (click)="logout()"
-        class="px-8 py-2.5 rounded-full ml-1 sm:ml-4 transition-all duration-500"
-        [class.text-white]="isScrolled"
-        [class.bg-black]="isScrolled"
-        [class.bg-white]="!isScrolled"
-        [class.text-black]="!isScrolled"
-      >
-        Logout
-      </button>
-    }
+      } @else {
+        <a
+          routerLink="/message/inbox"
+          (click)="isMenuOpen.set(false)"
+          class="rounded-xl px-4 py-3 text-slate-700"
+          >Messages {{ unreadCounter() }}</a
+        >
+        <a
+          routerLink="/message/inbox"
+          (click)="isMenuOpen.set(false)"
+          class="rounded-xl px-4 py-3 text-slate-700"
+          >Notifications {{ unreadNotificationCounter() }}</a
+        >
+        <button
+          (click)="logout()"
+          class="rounded-xl border border-slate-300 px-4 py-3 font-semibold text-slate-700"
+        >
+          Log out
+        </button>
+      }
+    </div>
   </div>
-</nav>
+}

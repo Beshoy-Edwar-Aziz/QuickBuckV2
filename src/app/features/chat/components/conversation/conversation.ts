@@ -7,6 +7,7 @@ import { ChatMessage, Other } from '../../models/chatmessage';
 import { TimeagoPipe } from '../../../../core/pipes/timeago-pipe';
 import { AuthService } from '../../../../core/auth/services/authservice';
 import { JobproviderService } from '../../../jobprovider/services/jobprovider-service';
+import { jwtDecode } from 'jwt-decode';
 
 @Component({
   selector: 'app-conversation',
@@ -40,6 +41,10 @@ export class Conversation implements OnInit,OnDestroy {
   }
   checkRole(){
     return this.authService.checkRole();
+  }
+  checkSenderId(){
+    const decoded:any = jwtDecode(this.authService.getToken()!);
+    return decoded.userId;
   }
   getUserInfoOnFirstView(jobSeekerId:string){
         this.jobProviderService.getJobSeekerById(jobSeekerId)

@@ -33,6 +33,6 @@
     }
   </aside>
   <main class="col-span-8">
-    <app-notification-card [notification]="notification()" (deleteNotification)="deleteNotification($event)"></app-notification-card>
+    <app-notification-card class="sm:sticky sm:top-24" [notification]="notification()" (deleteNotification)="deleteNotification($event)"></app-notification-card>
   </main>
 </main>

@@ -1,4 +1,4 @@
-<main class="mt-13 space-y-4">
+<main class="mt-13">
   <div class="flex max-md:flex-col items-center justify-center gap-15 p-10 Geist">
     <div
       class="w-full max-w-[415px] bg-white rounded-2xl border border-zinc-300 shadow-[0px_5px_20px_0px_rgba(0,0,0,0.10)] flex flex-col overflow-hidden"
@@ -55,10 +55,15 @@
 
       <div class="px-5 pt-5 w-full max-w-sm h-96 overflow-y-auto">
         @for(message of messages();track message._id){
+          @if(checkSenderId()===message.senderId){
+            <div class="bg-branded rounded-2xl p-6 text-sm text-white">
+          <p>{{message.text}}</p>
+        </div>
+          }@else{
         <div class="bg-zinc-100 rounded-2xl p-6 text-sm text-zinc-600">
           <p>{{message.text}}</p>
         </div>
-
+      }
         <p class="text-right text-xs text-zinc-500 mt-2 pr-4">{{message.createdAt|timeago}}</p>
         }
       </div>
@@ -99,39 +104,6 @@
       </div>
     </div>
 
-    <!-- <div
-      class="w-full max-w-[340px] bg-white rounded-2xl border border-zinc-300 shadow-[0px_5px_20px_0px_rgba(0,0,0,0.10)] p-4 flex flex-col relative"
-    >
-      <button
-        class="absolute -top-2 -right-2 cursor-pointer size-6 border border-zinc-200 flex items-center justify-center rounded-full bg-white"
-      >
-        <svg width="7" height="7" viewBox="0 0 7 7" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path stroke="#71717b" stroke-linecap="round" d="m.707.5 4.95 4.95M1 5.449 5.95.499" />
-        </svg>
-      </button>
-      <div class="flex items-center gap-2.5 mb-2.5">
-        <img
-          src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200"
-          alt="Smith"
-          class="size-7.5 rounded-full object-cover"
-        />
-        <p class="text-[13px] text-zinc-600">Glad to have you here! 👍</p>
-      </div>
-      <p class="text-sm text-zinc-600 mb-3 max-w-61 ml-10">
-        Do you need more help? Send your questions to our support team and we will be happy to hep
-        you out!
-      </p>
-      <p class="text-sm text-zinc-600 max-w-67 ml-10">
-        Send an email to
-        <a href="mailto:contact@prebuiltui.com" class="text-zinc-800 underline"
-          >contact@prebuiltui.com</a
-        >
-        and we will reply as soon as possible.
-      </p>
-      <div class="flex items-center gap-1.5 mt-2.5 ml-10">
-        <span class="text-xs text-zinc-500">Smith</span>
-        <span class="size-1.5 rounded-full bg-green-600"></span>
-      </div>
-    </div> -->
+
   </div>
 </main>

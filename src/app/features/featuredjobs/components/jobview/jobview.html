@@ -146,8 +146,8 @@
             <button
               (click)="openSecondTab()"
               [class]="{
-                'bg-[#0DA89A]/[0.07]': selectedTab() === 'step2',
-                'border-[#0DA89A]': selectedTab() === 'step2',
+                'bg-branded/[0.07]': selectedTab() === 'step2',
+                'border-branded': selectedTab() === 'step2',
                 'border-slate-200/90': selectedTab() !== 'step2',
                 'bg-slate-50/90': selectedTab() !== 'step2',
               }"
@@ -155,7 +155,7 @@
             >
               <span
                 [class]="{
-                  'bg-[#0DA89A]': selectedTab() === 'step2',
+                  'bg-branded': selectedTab() === 'step2',
                   'bg-slate-200': selectedTab() !== 'step2',
                   'text-white': selectedTab() === 'step2',
                   'text-slate-600': selectedTab() !== 'step2',
@@ -168,7 +168,7 @@
                 <p
                   [class]="{
                     'text-slate-700': selectedTab() !== 'step2',
-                    'text-[#0DA89A]': selectedTab() === 'step2',
+                    'text-branded': selectedTab() === 'step2',
                   }"
                   class="text-xs sm:text-sm font-semibold"
                 >
@@ -179,8 +179,8 @@
             <button
               (click)="openThirdTab()"
               [class]="{
-                'bg-[#0DA89A]/[0.07]': selectedTab() === 'questions',
-                'border-[#0DA89A]': selectedTab() === 'questions',
+                'bg-branded/[0.07]': selectedTab() === 'questions',
+                'border-branded': selectedTab() === 'questions',
                 'border-slate-200/90': selectedTab() !== 'questions',
                 'bg-slate-50/90': selectedTab() !== 'questions',
               }"
@@ -188,7 +188,7 @@
             >
               <span
                 [class]="{
-                  'bg-[#0DA89A]': selectedTab() === 'questions',
+                  'bg-branded': selectedTab() === 'questions',
                   'bg-slate-200': selectedTab() !== 'questions',
                   'text-white': selectedTab() === 'questions',
                   'text-slate-600': selectedTab() !== 'questions',
@@ -201,7 +201,7 @@
                 <p
                   [class]="{
                     'text-slate-700': selectedTab() !== 'questions',
-                    'text-[#0DA89A]': selectedTab() === 'questions',
+                    'text-branded': selectedTab() === 'questions',
                   }"
                   class="text-xs sm:text-sm font-semibold"
                 >
@@ -223,10 +223,10 @@
             (drop)="onDrop($event)"
             [class.border-blue-500]="isDragged()"
             [class.bg-blue-50]="isDragged()"
-            class="rounded-2xl border-2 border-dashed p-6 text-center transition bg-slate-50/80 border-slate-300 hover:bg-[#0DA89A]/[0.03] hover:border-[#0DA89A]"
+            class="rounded-2xl border-2 border-dashed p-6 text-center transition bg-slate-50/80 border-slate-300 hover:bg-branded/[0.03] hover:border-branded"
           >
             <div
-              class="w-11 h-11 rounded-2xl bg-[#0DA89A]/15 text-[#0B8E82] mx-auto flex items-center justify-center mb-3"
+              class="w-11 h-11 rounded-2xl bg-branded/15 text-branded mx-auto flex items-center justify-center mb-3"
             >
               <svg
                 fill="none"
@@ -314,14 +314,14 @@
                         (click)="setAnswer($event, i)"
                         name="yes"
                         [class]="{
-                          'bg-[#0DA89A]': booleanAnswer() === 'yes',
+                          'bg-branded': booleanAnswer() === 'yes',
                           'bg-white': booleanAnswer() !== 'yes',
-                          'border-[#0DA89A]': booleanAnswer() === 'yes',
+                          'border-branded': booleanAnswer() === 'yes',
                           'border-slate-200': booleanAnswer() !== 'yes',
                           'text-white': booleanAnswer() === 'yes',
                           'text-slate-700': booleanAnswer() !== 'yes',
                         }"
-                        class="px-6 py-2.5 rounded-xl hover:border-[#0DA89A]/50 cursor-pointer transition border font-semibold"
+                        class="px-6 py-2.5 rounded-xl hover:border-branded/50 cursor-pointer transition border font-semibold"
                       >
                         Yes
                       </button>
@@ -331,14 +331,14 @@
                         name="no"
                         value="false"
                         [class]="{
-                          'bg-[#0DA89A]': booleanAnswer() === 'no',
+                          'bg-branded': booleanAnswer() === 'no',
                           'bg-white': booleanAnswer() !== 'no',
-                          'border-[#0DA89A]': booleanAnswer() === 'no',
+                          'border-branded': booleanAnswer() === 'no',
                           'border-slate-200': booleanAnswer() !== 'no',
                           'text-white': booleanAnswer() === 'no',
                           'text-slate-700': booleanAnswer() !== 'no',
                         }"
-                        class="px-6 py-2.5 rounded-xl hover:border-[#0DA89A]/50 cursor-pointer transition border font-semibold"
+                        class="px-6 py-2.5 rounded-xl hover:border-branded/50 cursor-pointer transition border font-semibold"
                       >
                         No
                       </button>
