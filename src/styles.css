@@ -10,6 +10,9 @@
            outline-none transition placeholder:text-slate-400
            focus:border-[#0DA89A] focus:ring-4 focus:ring-[#0DA89A]/15;
   }
+  .card{
+    @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm;
+  }
 }
 @theme{
   --color-branded:#0DA89A !important;

@@ -1,4 +1,4 @@
-<div class="flex h-[700px] w-full px-5 mt-20">
+<div class="flex h-175 max-w-7xl mx-auto px-4  sm:px-6 lg:px-8 pt-28">
     <div class="w-full hidden md:inline-block">
         <img class="h-full" src="/images/job-platform-side.svg" alt="job platform">
     </div>
@@ -38,10 +38,10 @@
                 <a class="text-sm underline" routerLink="/auth/resetpassword">Forgot password?</a>
             </div>
 
-            <button [disabled]="loginForm.invalid" [class.bg-indigo-500]="!loginForm.invalid" [class.bg-gray-200]="loginForm.invalid" type="submit" class="mt-8 w-full h-11 rounded-full text-white  hover:opacity-90 transition-opacity">
+            <button [disabled]="loginForm.invalid" [class.bg-branded]="!loginForm.invalid" [class.bg-gray-200]="loginForm.invalid" type="submit" class="mt-8 w-full h-11 rounded-full text-white  hover:opacity-90 transition-opacity">
                 Login
             </button>
-            <p class="text-gray-500/90 text-sm mt-4" routerLink="/auth/signup">Don’t have an account? <a class="text-indigo-400 hover:underline cursor-pointer">Sign up</a></p>
+            <p class="text-gray-500/90 text-sm mt-4" routerLink="/auth/signup">Don’t have an account? <a class="text-branded hover:underline cursor-pointer">Sign up</a></p>
         </form>
     </div>
 </div>

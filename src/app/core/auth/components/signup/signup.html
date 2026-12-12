@@ -1,4 +1,4 @@
-<div class="flex h-[700px] w-full px-5 mt-20">
+<div class="flex h-175 max-w-7xl mx-auto px-4  sm:px-6 lg:px-8 pt-28">
     <div class="w-full hidden md:inline-block">
         <img class="h-full" src="/images/job-platform-side.svg" alt="leftSideImage">
     </div>
@@ -26,12 +26,12 @@
                 <div class="flex items-center justify-between mt-6 w-full bg-transparent rounded overflow-hidden gap-2">
                  <label class="flex gap-3 items-center cursor-pointer">
         <input type="radio" name="role" value="jobseeker" formControlName="role" class="hidden peer">
-        <span class="w-5 h-5 border border-slate-300 rounded-full relative flex items-center justify-center peer-checked:after:content-[''] peer-checked:after:w-2.5 peer-checked:after:h-2.5 peer-checked:after:bg-blue-600 peer-checked:after:rounded-full peer-checked:after:absolute"></span>
+        <span class="w-5 h-5 border border-slate-300 rounded-full relative flex items-center justify-center peer-checked:after:content-[''] peer-checked:after:w-2.5 peer-checked:after:h-2.5 peer-checked:after:bg-branded peer-checked:after:rounded-full peer-checked:after:absolute"></span>
         <span class="text-gray-700 select-none">Job Seeker</span>
     </label>
                   <label class="flex gap-3 items-center cursor-pointer">
         <input type="radio" name="role" value="jobprovider" formControlName="role" class="hidden peer">
-        <span class="w-5 h-5 border border-slate-300 rounded-full relative flex items-center justify-center peer-checked:after:content-[''] peer-checked:after:w-2.5 peer-checked:after:h-2.5 peer-checked:after:bg-blue-600 peer-checked:after:rounded-full peer-checked:after:absolute"></span>
+        <span class="w-5 h-5 border border-slate-300 rounded-full relative flex items-center justify-center peer-checked:after:content-[''] peer-checked:after:w-2.5 peer-checked:after:h-2.5 peer-checked:after:bg-branded peer-checked:after:rounded-full peer-checked:after:absolute"></span>
         <span class="text-gray-700 select-none">Job Provider</span>
     </label>
               </div>
@@ -50,7 +50,7 @@
                 <input type="password" formControlName="confirmPassword" placeholder="Confirm Password" class="border-0 bg-transparent text-gray-500/80 placeholder-gray-500/80 outline-none text-sm w-full h-full" required>
             </div>
             <app-validation-messages [controls]="signupForm.get('confirmPassword')"></app-validation-messages>
-            <button [disabled]="signupForm.invalid" [class.bg-indigo-500]="!signupForm.invalid" [class.bg-gray-200]="signupForm.invalid" type="submit" class="mt-8 w-full h-11 rounded-full text-white  hover:opacity-90 transition-opacity">
+            <button [disabled]="signupForm.invalid" [class.bg-branded]="!signupForm.invalid" [class.bg-gray-200]="signupForm.invalid" type="submit" class="mt-8 w-full h-11 rounded-full text-white  hover:opacity-90 transition-opacity">
                 Signup
             </button>
         </form>
