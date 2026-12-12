@@ -111,7 +111,7 @@
       <section class="md:col-span-1 card">
         <div class="flex justify-between">
           <h2 class="text-xl font-bold">About</h2>
-          @if (checkRole() === 'jobseeker') {
+          @if (checkRole() === 'jobseeker' && mode==='owner') {
             <button
               (click)="editPart('about')"
               class="text-xs font-medium p-2 text-[#0DA89A] hover:bg-indigo-50 transition-colors rounded-lg cursor-pointer"
@@ -151,7 +151,7 @@
       <section class="md:col-span-1 card">
         <div class="flex justify-between">
           <h2 class="text-xl font-bold">Experience</h2>
-          @if (checkRole() === 'jobseeker') {
+          @if (checkRole() === 'jobseeker' && mode==='owner') {
             <button
               (click)="addJobExperience()"
               class="text-xs font-medium p-2 text-branded hover:bg-indigo-50 transition-colors rounded-lg cursor-pointer"
@@ -213,7 +213,7 @@
       <section class="md:col-span-1 card">
         <div class="flex justify-between">
           <h2 class="text-xl font-bold">Education</h2>
-          @if (checkRole() === 'jobseeker') {
+          @if (checkRole() === 'jobseeker' && mode==='owner') {
             <button
               (click)="addEducation()"
               class="text-xs font-medium p-2 text-branded hover:bg-indigo-50 transition-colors rounded-lg cursor-pointer"
