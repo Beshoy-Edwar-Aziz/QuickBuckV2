@@ -28,6 +28,7 @@ import { switchMap } from 'rxjs';
 import { Daterangepicker } from '../../../../core/Directives/daterangepicker';
 import { Interview } from '../../../jobprovider/models/interview';
 import { TimeagoPipe } from '../../../../core/pipes/timeago-pipe';
+import { env } from '../../../../../enviroments/enviroments';
 @Component({
   selector: 'app-profile',
   imports: [DatePipe, ReactiveFormsModule,Daterangepicker,TimeagoPipe,RouterLink],
@@ -66,7 +67,7 @@ export class Profile implements OnInit {
   addEduc = signal(false);
   editMainProfileInfo = signal(false);
   field = signal('');
-  baseUrl: string = 'http://localhost:4200';
+  baseUrl: string = env.base_url;
   getCurrentJobSeeker(): void {
     this.jobSeekerService
       .getJobSeeker()
