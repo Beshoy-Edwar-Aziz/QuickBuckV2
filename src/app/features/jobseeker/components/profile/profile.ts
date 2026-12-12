@@ -67,7 +67,7 @@ export class Profile implements OnInit {
   addEduc = signal(false);
   editMainProfileInfo = signal(false);
   field = signal('');
-  baseUrl: string = "https://https://quick-buck-v2.vercel.app";
+  baseUrl: string = "https://quick-buck-v2.vercel.app";
   getCurrentJobSeeker(): void {
     this.jobSeekerService
       .getJobSeeker()
