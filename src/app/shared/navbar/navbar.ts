@@ -54,7 +54,7 @@ export class Navbar implements OnInit {
   logout(){
     this.authService.logout();
     this.chatService.disconnect();
-    this.router.navigate(['/auth']);
+
   }
   ngOnInit(): void {
     this.onWindowScroll();
