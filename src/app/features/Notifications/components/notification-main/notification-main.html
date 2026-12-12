@@ -1,4 +1,4 @@
-<main class="pt-30 grid sm:grid-cols-12 grid-cols-1 py-3 min-h-dvh gap-4 px-2 bg-[#F8FAFC]">
+<main class=" grid sm:grid-cols-12 grid-cols-1  gap-4  max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-24">
   <aside class="col-span-4">
     @for(notif of notifications(); track notif._id){
     <app-notification-side [notification]="notif" (selectNotification)="assignNotificationToCard($event)"></app-notification-side>
