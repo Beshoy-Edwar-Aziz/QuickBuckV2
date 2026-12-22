@@ -30,26 +30,88 @@ export class MainJobProvider implements OnInit {
   jobProviderJobs:WritableSignal<Jobs> = signal({} as Jobs);
   isFormOpen:WritableSignal<boolean> = signal(false);
   editJob:WritableSignal<boolean> = signal(false);
+  editProfileForm = signal(false);
   jobId:WritableSignal<string> = signal('');
   interviews:WritableSignal<Interview[]> = signal([]);
   interviewForm!:FormGroup;
+  editProfile!:FormGroup;
   unreadMsg = computed(()=>this.chatService.unreadCount())
   isLoading = signal(false);
   viewJobSeeker = signal(false);
   seeker = signal({} as jobSeekerArr);
   stat= signal('');
   seekerStat = signal('');
-  profileView = signal('profile')
+  profileView = signal('profile');
+  isDragged = signal(false);
+  imgName = signal('');
   confirmJobCreation(data:boolean){
     this.isFormOpen.set(data);
     this.getCurrentJobProviderJobs();
+  }
+  openEditProfileForm(){
+    this.editProfileForm.set(true);
+    this.editProfile.patchValue({
+      companyName:this.jobProviderData().companyName
+    })
   }
   forminit(){
     this.interviewForm = this.formBuilder.group({
       applicationId:this.formBuilder.control('',[Validators.required]),
       scheduledAt: this.formBuilder.control('',[Validators.required]),
       durationMinutes:this.formBuilder.control(30,[Validators.required])
+    });
+    this.editProfile = this.formBuilder.group({
+      companyName:this.formBuilder.control('',[Validators.required]),
+      imgProfile:this.formBuilder.control(null)
     })
+
+  }
+  onDrag(event:DragEvent){
+    event.stopPropagation();
+    event.preventDefault();
+    this.isDragged.set(true);
+  }
+  onDragLeave(event:DragEvent){
+    event.stopPropagation();
+    event.preventDefault();
+    this.isDragged.set(false);
+  }
+  onDrop(event:any){
+    event.stopPropagation();
+    event.preventDefault();
+    this.isDragged.set(false);
+    if (event.dataTransfer?.files && event.dataTransfer?.files.length > 0) {
+      const file = event.dataTransfer?.files[0];
+
+      this.editProfile.patchValue({ imgProfile: file });
+      this.editProfile.get('imgProfile')?.updateValueAndValidity();
+      this.imgName.set(file.name);
+    }
+  }
+  confirmEditingProviderDetails(){
+    const formInfo = new FormData();
+    formInfo.append("companyName",this.editProfile.get('companyName')?.value);
+    formInfo.append("imgProfile",this.editProfile.get('imgProfile')?.value);
+    if(this.editProfile.valid){
+    this.jobProviderService.editProviderProfile(formInfo)
+    .pipe(takeUntilDestroyed(this.destroy))
+    .subscribe({
+      next:(res:any)=>{
+        this.toastrService.success(res.message,"Profile updated successfully!");
+      },
+      error:(err)=>{
+        console.log(err);
+      }
+    })
+    }
+  }
+  onImgPicked(event: any) {
+    if (event.target.files && event.target.files.length > 0) {
+      const file = event.target.files[0];
+      this.editProfile.patchValue({ imgProfile: file });
+      this.editProfile.get('imgProfile')?.updateValueAndValidity();
+      this.imgName.set(file.name);
+    }
   }
   createInterviewSchedule(applicationId:string){
     this.interviewForm.patchValue({
@@ -175,7 +237,7 @@ export class MainJobProvider implements OnInit {
       if(i.status!=='scheduled'){
         return false;
       }
-      
+
       const start = new Date(i.scheduledAt).getTime();
       const end = start + i.durationMinutes *60*1000;
       const now  = Date.now();

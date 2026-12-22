@@ -95,4 +95,7 @@ export class JobproviderService {
       status:status
     })
   }
+  editProviderProfile(editData:FormData){
+    return this.httpClient.put(`${this.baseUrl}/jobProvider/editProvider`,editData);
+  }
 }
