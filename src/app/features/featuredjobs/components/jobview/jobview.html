@@ -133,7 +133,7 @@
         animate.leave="fade-out"
         class="fixed z-20 top-0 right-0 w-full h-screen overflow-y-auto bg-slate-200 text-base flex flex-col items-start px-2 space-y-4 pt-40 gap-6 font-medium text-gray-800 transition-all duration-500"
       >
-        <button class="absolute top-1/6 right-0 cursor-pointer" (click)="applyToJob.set(false)">
+        <button class="absolute top-1/6 right-7 cursor-pointer" (click)="applyToJob.set(false)">
           <svg
             class="h-6 w-6"
             fill="none"
@@ -145,8 +145,8 @@
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
-        <section class="bg-white rounded-xl p-5 w-full border-2 border-slate-200/90">
-          <div class="flex gap-3 items-center">
+        <section class="bg-white rounded-xl w-full border-2 border-slate-200/90 max-w-7xl px-4 sm:px-6 lg:px-8 py-12 mx-auto">
+          <div class="flex gap-3 items-center flex-wrap sm:flex-nowrap">
             <button
               (click)="openSecondTab()"
               [class]="{
@@ -217,7 +217,7 @@
         </section>
         <section
           [class.hidden]="selectedTab() !== 'step2'"
-          class="bg-white transition rounded-xl p-5 w-full border-2 border-slate-200/90"
+          class="bg-white max-w-7xl px-4 sm:px-6 lg:px-8 py-15 mx-auto transition rounded-xl w-full border-2 border-slate-200/90"
         >
           <h2 class="font-extrabold text-slate-900 text-lg">1. Resume</h2>
           <p class="font-light text-slate-500 text-sm mt-0.5">Upload your latest CV.</p>
@@ -266,7 +266,7 @@
         </section>
         <section
           [class.hidden]="selectedTab() !== 'questions'"
-          class="bg-white transition rounded-xl p-5 w-full border-2 border-slate-200/90"
+          class="bg-white transition rounded-xl w-full border-2 border-slate-200/90 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-15"
         >
           <h2 class="font-extrabold text-slate-900 text-lg">
             2. Screening Questions & Final Review
