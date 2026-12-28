@@ -125,6 +125,7 @@ export class Jobview implements OnInit {
       .subscribe({
         next:(res)=>{
           this.toastrService.success("Applied successfully",res.message);
+          this.applyToJob.set(false);
         },
         error:(err)=>{
           this.toastrService.error(err.error.message,"Error Occured");

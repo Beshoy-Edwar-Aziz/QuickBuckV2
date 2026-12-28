@@ -12,6 +12,7 @@ import { finalize, switchMap } from 'rxjs';
 import { Chatservice } from '../../../chat/services/chatservice';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Interview } from '../../models/interview';
+import { AI } from '../../models/ai';
 
 @Component({
   selector: 'app-main-job-provider',
@@ -30,6 +31,7 @@ export class MainJobProvider implements OnInit {
   jobProviderJobs:WritableSignal<Jobs> = signal({} as Jobs);
   isFormOpen:WritableSignal<boolean> = signal(false);
   editJob:WritableSignal<boolean> = signal(false);
+  aiSummary:WritableSignal<AI> = signal({} as AI);
   editProfileForm = signal(false);
   jobId:WritableSignal<string> = signal('');
   interviews:WritableSignal<Interview[]> = signal([]);
@@ -104,6 +106,20 @@ export class MainJobProvider implements OnInit {
       }
     })
     }
+  }
+  AiSummarizeSeeker(jobApplicantId:string,regenerate?:boolean){
+    console.log(regenerate);
+    this.jobProviderService.AiSummarizeSeeker(jobApplicantId,regenerate)
+    .pipe(takeUntilDestroyed(this.destroy))
+    .subscribe({
+      next:(res:any)=>{
+        console.log(res);
+        this.aiSummary.set(res);
+      },
+      error:(err)=>{
+        console.log(err);
+      }
+    })
   }
   onImgPicked(event: any) {
     if (event.target.files && event.target.files.length > 0) {

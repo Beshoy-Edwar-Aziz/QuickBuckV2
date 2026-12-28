@@ -98,4 +98,7 @@ export class JobproviderService {
   editProviderProfile(editData:FormData){
     return this.httpClient.put(`${this.baseUrl}/jobProvider/editProvider`,editData);
   }
+  AiSummarizeSeeker(jobApplicantId:string,regenerate:boolean=false){
+    return this.httpClient.post(`${this.baseUrl}/jobProvider/ai/summarizeSeeker/${jobApplicantId}?regenerate=${regenerate}`,{});
+  }
 }
