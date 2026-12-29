@@ -1,89 +1,101 @@
-# QuickBuckv2
+QuickBuckv2
 
-A job platform where employers post openings and job seekers search and apply.
-This is a rebuilt, improved version of my original QuickBuck project.
+A job platform where employers post openings and job seekers search and apply, with real-time chat, notifications, live video interviews and an AI applicant summary. This is a rebuilt, improved version of my original QuickBuck graduation project.
 
-![Demo](docs/demo.gif)
+Demo
 
-**Live demo:**  https://quick-buck-v2.vercel.app
+Live demo: https://quick-buck-v2.vercel.app
 
-## Features
-**Authentication**
-- Secure JWT-based sessions
-- Single sign-on with Google via Auth0
+Features
 
-**For employers (job providers)**
-- Create, edit, and delete job posts
-- Pause a post to hide it from the job feed, and reactivate it anytime
-- Specify required skills for each job
-- Build custom screening questions: choose the question type and mark each as required or optional
+Authentication
 
-**For job seekers**
-- Search jobs by title
-- Apply and answer the employer's screening questions
+Secure JWT-based sessions
+Single sign-on with Google via Auth0
 
-**Real-time chat (Socket.IO)**
-- Employers can message candidates who applied to their jobs
-- Seekers can reply in real time
-- Unread message counter in the navbar
+For employers (job providers)
 
+Create, edit, and delete job posts
+Pause a post to hide it from the job feed, and reactivate it anytime
+Specify required skills for each job
+Build custom screening questions: choose the question type and mark each as required or optional
+Review applicants and their screening answers in a dashboard
+Update each application's status (pending, accepted, or rejected)
+Generate an AI applicant summary (Gemini) to review candidates faster
+Schedule live video interviews with candidates
 
+For job seekers
 
-## Tech Stack
-- **Frontend:** Angular 22
-- **Backend:** Node.js (Express)
-- **Database:** MongoDB with Mongoose
+Search jobs by title
+Apply with a resume and answer the employer's screening questions
+Track the status of each application
+Get notified when an application status changes or an interview is scheduled
+Join the scheduled video interview
 
-## What's New in v2
-- The Performance has been optimized greatly in compare to v1 which had older version of Angular as well also created reusable components that enhanced the site's rendering on front end.
-- The chatting system has been greatly overhauled in compare to v1 which had a lot of visual and logical errors and bugs, as well as fixing connection issues.
-- The site has been redesigned to suit the site's main aesthetic and to create a more visually appealing job platform.
+Real-time chat (Socket.IO)
 
-## Getting Started
-  **Live demo:** https://quick-buck-v2.vercel.app
-  **Demo accounts**
-  | Role | Email | Password |
-  |------|-------|----------|
-  | Job provider | JobProvider@demo.com | beshoyEdwar@22 |
-  | Job seeker | JobSeeker@demo.com | beshoyEdwar@22 |
+Employers can message candidates who applied to their jobs
+Seekers can reply in real time
+Conversations are private between the two people involved
+Unread message counter in the navbar
 
-  > The backend runs on a free tier, so the first request may take a few seconds to wake up.
-  > Token expires within an hour.
-### Prerequisites
-- Node.js and npm
-- MongoDB (local or Atlas)
+Notifications
 
-### Setup
-```bash
+Employers are notified when someone applies to their job
+Seekers are notified when their application status changes or an interview is scheduled
+Tech Stack
+Frontend: Angular 22
+Backend: Node.js (Express), see the backend README
+Database: MongoDB with Mongoose
+Real-time: Socket.IO
+AI: Google Gemini API (called from the backend only)
+Auth: JWT and Auth0 (Google sign-in)
+What's New in v2
+Performance: moved to a newer Angular version and built reusable components, which improved rendering on the front end compared to v1.
+Chat: the chat system was overhauled. v1 had visual and logical bugs and connection issues, and messages could appear in the wrong users' chats. v2 keeps conversations private and fixes the connection issues.
+New features: notifications, live video interviews and the AI applicant summary were not in v1.
+Design: the site was redesigned to give the platform a more consistent and visually appealing look.
+Getting Started
+
+Live demo: https://quick-buck-v2.vercel.app
+
+Demo accounts
+
+Role	Email	Password
+Job provider	JobProvider@demo.com	beshoyEdwar@22
+Job seeker	JobSeeker@demo.com	beshoyEdwar@22
+
+The backend runs on a free tier, so the first request may take a few seconds to wake up. The login token expires within an hour.
+
+Prerequisites
+Node.js and npm
+MongoDB (local or Atlas)
+A Gemini API key (only needed for the AI applicant summary)
+Setup
+bash
 git clone https://github.com/your-username/QuickBuckv2.git
 cd QuickBuckv2
 
 # Backend
 cd server
 npm install
-cp .env.example .env   # add your MongoDB URI and JWT secret
+cp .env.example .env   # add your MongoDB URI, JWT secret and Gemini API key
 npm start
 
 # Frontend (in a new terminal)
 cd client
 npm install
 npm start
-```
 
 The app runs at http://localhost:4200
 
-## What I Learned
-- Dealing with MongoDB felt like a true eye-opening experience and trying to optimize the response time for each query and request was quite challenging and knowing your way around Mongoose as well was not easy to master as it comes with a huge set of options.
-- Learned the importance of reusable components and functions as well in both Node and Angular and that proven to be way more essential than just being lazy.
-- The true challenge was optimizing the response time for each request.
+What I Learned
+MongoDB and Mongoose: working with MongoDB was eye-opening. Optimizing the response time of each query and request was challenging, and Mongoose comes with a huge set of options that took time to learn.
+Reusable code: reusable components and functions, in both Angular and Node, turned out to be far more essential than I expected, and they save time instead of adding work.
+Performance: the real challenge was optimizing the response time of each request.
+Using an LLM API safely: keeping the API key on the server, caching responses to avoid repeat calls, and rate limiting the endpoint.
+Roadmap
+Send job offers to candidates
+License
 
-## Roadmap
-**For employers (job providers)**
-- Review applicants and update each application's status (pending, accepted, or rejected)
-- Sending job offers. 
-
-**For job seekers**
-- Track the status of each application (pending, accepted, or rejected)
-
-## License
 MIT
